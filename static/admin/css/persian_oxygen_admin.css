@@ -1,0 +1,246 @@
+/* =========================================================
+   Persian Oxygen - Django Admin
+   Custom visual layer
+   ========================================================= */
+
+/* ---------- Global ---------- */
+
+:root {
+    --po-radius: 12px;
+    --po-radius-small: 8px;
+    --po-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    --po-transition: 0.2s ease;
+}
+
+/* ---------- Header ---------- */
+
+#header {
+    min-height: 64px;
+    display: flex;
+    align-items: center;
+    padding: 0 24px;
+}
+
+#branding {
+    display: flex;
+    align-items: center;
+}
+
+#branding h1 {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+}
+
+/* ---------- Content ---------- */
+
+#content {
+    padding: 24px;
+}
+
+.dashboard #content {
+    max-width: 1600px;
+}
+
+/* ---------- Module cards ---------- */
+
+.module,
+.inline-group {
+    border-radius: var(--po-radius);
+    overflow: hidden;
+    box-shadow: var(--po-shadow);
+}
+
+.module h2,
+.module caption {
+    border-radius: var(--po-radius) var(--po-radius) 0 0;
+    font-weight: 700;
+}
+
+/* ---------- Tables ---------- */
+
+#changelist {
+    border-radius: var(--po-radius);
+    overflow: hidden;
+}
+
+#changelist table {
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+#changelist table thead th {
+    font-weight: 700;
+}
+
+#changelist table tbody tr {
+    transition: background-color var(--po-transition);
+}
+
+#changelist table tbody tr:hover {
+    background-color: color-mix(
+        in srgb,
+        var(--primary) 7%,
+        var(--body-bg)
+    );
+}
+
+/* ---------- Buttons ---------- */
+
+.button,
+input[type="submit"],
+input[type="button"],
+.submit-row input,
+button {
+    border-radius: var(--po-radius-small);
+    transition:
+        transform var(--po-transition),
+        opacity var(--po-transition),
+        background-color var(--po-transition);
+}
+
+.button:hover,
+input[type="submit"]:hover,
+input[type="button"]:hover,
+.submit-row input:hover,
+button:hover {
+    transform: translateY(-1px);
+}
+
+/* ---------- Form fields ---------- */
+
+input,
+textarea,
+select {
+    border-radius: var(--po-radius-small);
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    outline: none;
+}
+
+/* ---------- Breadcrumbs ---------- */
+
+div.breadcrumbs {
+    padding: 12px 24px;
+}
+
+/* ---------- Dashboard ---------- */
+
+.dashboard .module {
+    margin-bottom: 20px;
+}
+
+/* ---------- Recent actions ---------- */
+
+#content-related {
+    border-radius: var(--po-radius);
+}
+
+#recent-actions-module {
+    border-radius: var(--po-radius);
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 767px) {
+    #content {
+        padding: 16px;
+    }
+
+    #header {
+        padding: 0 16px;
+    }
+}
+
+
+/* =========================================================
+   Genre / Model List
+   ========================================================= */
+
+#changelist-form .results {
+    border-radius: var(--po-radius);
+    overflow: hidden;
+}
+
+#changelist-form .results table {
+    width: 100%;
+}
+
+#changelist-form .results th {
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+#changelist-form .results td,
+#changelist-form .results th {
+    vertical-align: middle;
+}
+
+#changelist-form .results tbody tr {
+    transition:
+        background-color 0.18s ease,
+        transform 0.18s ease;
+}
+
+#changelist-form .results tbody tr:hover {
+    background-color: color-mix(
+        in srgb,
+        var(--primary) 6%,
+        var(--body-bg)
+    );
+}
+
+#changelist-form .results tbody td:first-child {
+    font-weight: 600;
+}
+
+#changelist-filter {
+    border-radius: var(--po-radius);
+}
+
+#changelist-filter h2 {
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   Movie Admin
+   ========================================================= */
+
+#changelist-form .results img {
+    display: block;
+    object-fit: cover;
+}
+
+#changelist-form .results tbody td {
+    vertical-align: middle;
+}
+
+#changelist-form .results tbody td:first-child {
+    width: 70px;
+}
+
+#changelist-form .results tbody tr {
+    transition:
+        background-color 0.18s ease,
+        transform 0.18s ease;
+}
+
+#changelist-form .results tbody tr:hover {
+    background-color: color-mix(
+        in srgb,
+        var(--primary) 6%,
+        var(--body-bg)
+    );
+}
+
+#changelist-form .results tbody td:nth-child(2) {
+    font-weight: 700;
+}
+
+#changelist-form .results tbody td:nth-child(6) {
+    font-weight: 600;
+}
