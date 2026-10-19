@@ -1,0 +1,3544 @@
+/* PERSIAN OXYGEN
+   MOVIE DETAIL PAGE */
+
+/* MAIN */
+.oxygen-movie-detail {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+/* SECTION 1 — HERO */
+.oxygen-detail-hero {
+    position: relative;
+    width: 100%;
+    height: 680px;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    border: none !important;
+    outline: none !important;
+}
+
+/* HERO BACKDROP */
+.oxygen-detail-backdrop {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    transform: scale(1.02);
+}
+
+/* HERO OVERLAY */
+.oxygen-detail-overlay {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    background:
+        linear-gradient(
+            to right,
+            rgba(8, 9, 11, 0.96) 0%,
+            rgba(8, 9, 11, 0.72) 35%,
+            rgba(8, 9, 11, 0.28) 70%,
+            rgba(8, 9, 11, 0.48) 100%
+        ),
+        linear-gradient(
+            to top,
+            rgba(8, 9, 11, 0.96) 0%,
+            rgba(8, 9, 11, 0.25) 50%,
+            rgba(8, 9, 11, 0.10) 100%
+        );
+}
+
+/* HERO CONTENT */
+.oxygen-detail-content {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    max-width: 1250px;
+    height: 100%;
+    margin: 0 auto;
+    padding: 0 40px 70px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-start;
+}
+
+/* HERO TITLE */
+.oxygen-detail-title {
+    margin: 0 0 18px;
+    color: #ffffff;
+    font-size: clamp(40px, 5vw, 72px);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -1px;
+    text-shadow:
+        0 3px 20px rgba(0, 0, 0, 0.65);
+}
+
+/* HERO META */
+.oxygen-detail-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 28px;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 500;
+    text-shadow:
+        0 2px 10px rgba(0, 0, 0, 0.65);
+}
+
+.oxygen-detail-separator {
+    color: rgba(255, 255, 255, 0.55);
+}
+
+/* HERO BUTTONS*/
+.oxygen-detail-buttons {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.oxygen-detail-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 135px;
+    height: 48px;
+    padding: 0 24px;
+    box-sizing: border-box;
+    border: none;
+    border-radius: 999px;
+    background: #000000;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    box-shadow:
+        0 8px 25px rgba(0, 0, 0, 0.35);
+    transition:
+        background 0.25s ease,
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.oxygen-detail-btn:hover {
+    background: #171717;
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow:
+        0 12px 30px rgba(0, 0, 0, 0.45);
+}
+
+.oxygen-detail-btn-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 8px;
+    font-size: 16px;
+    line-height: 1;
+}
+
+/* SECTION 2
+   POSTER + INFORMATION + VISUAL AREA */
+.oxygen-detail-section-2 {
+    width: 100%;
+    max-width: 1250px;
+    margin: 0 auto;
+    padding: 70px 40px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: flex-start;
+    gap: 70px;
+}
+
+/* POSTER COLUMN */
+.oxygen-detail-poster-wrapper {
+    width: 250px;
+    flex: 0 0 250px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* POSTER */
+.oxygen-detail-poster {
+    position: relative;
+    width: 250px;
+    flex-shrink: 0;
+}
+
+.oxygen-detail-poster img {
+    display: block;
+    width: 250px;
+    height: auto;
+    border-radius: 14px;
+    object-fit: cover;
+}
+
+/* POSTER ACTIONS */
+.oxygen-detail-poster-actions {
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    z-index: 5;
+}
+
+.oxygen-detail-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 42px;
+    box-sizing: border-box;
+    border-radius: 999px;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    color: #ffffff !important;
+    text-decoration: none;
+    box-shadow:
+        0 6px 20px rgba(0, 0, 0, 0.25);
+    transition:
+        background 0.25s ease,
+        border-color 0.25s ease,
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+/* FAVORITES */
+.oxygen-detail-favorites {
+    padding: 0 15px;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+/* PLUS */
+.oxygen-detail-plus {
+    font-size: 18px;
+    line-height: 1;
+}
+
+/* HEART */
+.oxygen-detail-heart {
+    width: 42px;
+    flex-shrink: 0;
+    font-size: 20px;
+    line-height: 1;
+}
+
+/* ACTION HOVER*/
+.oxygen-detail-action:hover {
+    background: rgba(255, 255, 255, 0.10);
+    border-color: rgba(255, 255, 255, 0.55);
+    color: #ffffff !important;
+    transform: translateY(-2px);
+    text-decoration: none;
+    box-shadow:
+        0 10px 28px rgba(0, 0, 0, 0.35);
+}
+
+/* RATING — 5 STARS */
+.oxygen-detail-rating {
+    width: 100%;
+    margin-top: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.oxygen-rating-stars {
+    position: relative;
+    width: 125px;
+    height: 24px;
+    display: block;
+    font-size: 21px;
+    line-height: 24px;
+    letter-spacing: 2px;
+    white-space: nowrap;
+}
+
+.oxygen-rating-stars-empty {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 170px;
+    height: 24px;
+    display: block;
+    overflow: hidden;
+    color: #6f7379 !important;
+    font-size: 21px;
+    line-height: 24px;
+    letter-spacing: 2px;
+    white-space: nowrap;
+}
+
+.oxygen-rating-stars-filled {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 24px;
+    display: block;
+    overflow: hidden;
+    color: #f5c542 !important;
+    font-size: 21px;
+    line-height: 24px;
+    letter-spacing: 2px;
+    white-space: nowrap;
+    z-index: 2;
+}
+
+/* RIGHT AREA
+   INFORMATION + VISUALS */
+.oxygen-detail-right-area {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 55px;
+}
+
+/* MOVIE INFORMATION */
+.oxygen-detail-info {
+    flex: 1;
+    min-width: 0;
+    padding-top: 5px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    max-height: 375px;
+    overflow: hidden;
+}
+
+/* INFORMATION ITEM*/
+.oxygen-detail-info-item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-bottom: 18px;
+}
+
+/* INFORMATION LABEL */
+.oxygen-detail-info-label {
+    margin-bottom: 6px;
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.3;
+}
+
+/* INFORMATION VALUE */
+.oxygen-detail-info-value {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    max-width: 100%;
+    padding: 0 14px;
+    box-sizing: border-box;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 999px;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.88);
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.4;
+    white-space: normal;
+}
+
+/* GENRES */
+.oxygen-detail-genres {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    max-width: 100%;
+}
+
+.oxygen-detail-genre {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    padding: 0 14px;
+    box-sizing: border-box;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 999px;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.88);
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.4;
+}
+
+/* VISUAL AREA */
+.oxygen-detail-visual-area {
+    flex: 0 0 460px;
+    width: 460px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 55px;
+}
+
+/* POPULARITY */
+.oxygen-detail-popularity {
+    width: 125px;
+    flex: 0 0 125px;
+    padding-top: 0;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+}
+
+/* POPULARITY CIRCLE */
+.oxygen-popularity-circle {
+    position: relative;
+    width: 125px;
+    height: 125px;
+    flex-shrink: 0;
+}
+
+/* POPULARITY SVG */
+.oxygen-popularity-ring {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+}
+
+/* DARK RING*/
+.oxygen-popularity-ring-bg {
+    fill: none;
+    stroke: rgba(0, 0, 0, 0.85);
+    stroke-width: 20;
+}
+
+/* GREEN RING */
+.oxygen-popularity-ring-fill {
+    fill: none;
+    stroke: #35d06f;
+    stroke-width: 20;
+    stroke-linecap: round;
+    stroke-dasharray: 100;
+    stroke-dashoffset:
+        calc(100 - var(--popularity-percent));
+    transition:
+        stroke-dashoffset 0.7s ease;
+}
+
+/* POPULARITY CONTENT */
+.oxygen-popularity-content {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #ffffff;
+    pointer-events: none;
+}
+
+.oxygen-popularity-star {
+    margin-bottom: 2px;
+    color: #ffffff;
+    font-size: 19px;
+    line-height: 1;
+}
+
+.oxygen-popularity-value {
+    color: #ffffff;
+    font-size: 25px;
+    font-weight: 600;
+    line-height: 1;
+    margin-bottom: 5px;
+}
+
+.oxygen-popularity-label {
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 8px;
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+}
+
+/* MOVIE ARTWORK */
+.oxygen-movie-artwork {
+    position: relative;
+    width: 190px;
+    height: 125px;
+    flex-shrink: 0;
+}
+
+.oxygen-artwork-circle {
+    position: absolute;
+    left: 65px;
+    top: 0;
+    width: 125px;
+    height: 125px;
+    border: 40px solid #111111;
+    border-radius: 50%;
+    background: transparent;
+    box-sizing: border-box;
+    z-index: 1;
+}
+
+.oxygen-artwork-square {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 125px;
+    height: 125px;
+    padding: 14px;
+    background: #111111;
+    border: none;
+    box-sizing: border-box;
+    overflow: hidden;
+    z-index: 3;
+}
+
+.oxygen-artwork-image {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #050505;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.oxygen-artwork-image img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: center;
+}
+
+.oxygen-artwork-circle-inner {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100%;
+    height: 100%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: transparent;
+}
+
+/* NO EXTRA BORDERS */
+.oxygen-movie-detail,
+.oxygen-detail-hero {
+    border: none !important;
+    outline: none !important;
+}
+
+/* SECTION 3 — DETAIL TABS*/
+.oxygen-detail-tabs {
+    width: 100%;
+    max-width: 1250px;
+    margin: 0 auto;
+    padding: 0 40px;
+    box-sizing: border-box;
+}
+
+.oxygen-detail-tabs-inner {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 250px 1fr 1fr;
+    column-gap: 70px;
+    align-items: start;
+}
+
+.oxygen-detail-tab {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-start;
+    height: 48px;
+    padding: 0 0 12px;
+    box-sizing: border-box;
+    color: rgba(255, 255, 255, 0.65);
+    background: transparent;
+    border: none;
+    text-decoration: none;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 400;
+    cursor: pointer;
+    transition:
+        color 0.25s ease;
+}
+
+.oxygen-detail-tab.active {
+    color: #ffffff;
+}
+
+.oxygen-detail-tab.active::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 2px;
+    background: #c9a7ff;
+    border-radius: 999px;
+}
+
+.oxygen-detail-tab:hover {
+    color: #c9a7ff;
+}
+
+.oxygen-detail-tab.active:hover {
+    color: #ffffff;
+}
+
+
+/* TAB CONTENT */
+.oxygen-detail-tab-content {
+    width: 100%;
+}
+
+.oxygen-tab-panel {
+    display: none;
+}
+
+.oxygen-tab-panel.active {
+    display: block;
+}
+
+/* EMPTY TAB CONTENT */
+.oxygen-empty-tab-content {
+    width: 100%;
+    max-width: 1250px;
+    margin: 0 auto;
+    padding: 70px 40px;
+    box-sizing: border-box;
+}
+
+.oxygen-empty-tab-content h2 {
+    margin: 0;
+    color: #ffffff;
+    font-size: 20px;
+    font-weight: 400;
+}
+
+/* SECTION 4 — FILM INFORMATION */
+.oxygen-film-information {
+    width: 100%;
+    max-width: 1250px;
+    margin: 0 auto;
+    padding: 65px 40px 90px;
+    box-sizing: border-box;
+}
+
+/* DESCRIPTION */
+.oxygen-film-description {
+    width: 100%;
+}
+
+.oxygen-film-section-title {
+    margin: 0 0 20px;
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.5;
+}
+
+.oxygen-film-description-text {
+    max-width: 950px;
+    color: rgba(255, 255, 255, 0.62);
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.9;
+}
+
+.oxygen-film-description-text p {
+    margin: 0 0 10px;
+}
+
+/* SEPARATOR*/
+.oxygen-film-separator {
+    width: 100%;
+    height: 1px;
+    margin: 35px 0;
+    background: rgba(255, 255, 255, 0.10);
+}
+
+/* FILM INFORMATION TABLE — 4 COLUMNS */
+.oxygen-film-information-table {
+    width: 100%;
+    display: grid;
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    box-sizing: border-box;
+}
+
+/* INFORMATION CELL */
+.oxygen-film-information-row {
+    min-width: 0;
+    min-height: 76px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 12px 14px;
+    box-sizing: border-box;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 7px;
+    background: rgba(255, 255, 255, 0.025);
+}
+
+/* INFORMATION LABEL */
+.oxygen-film-information-label {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
+    margin-bottom: 7px;
+    color: #8d969c;
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 1.2;
+}
+
+/* INFORMATION VALUE */
+.oxygen-film-information-value {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: #e3e7e9;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.3;
+}
+
+/* INFORMATION ICON */
+.oxygen-film-info-icon {
+    width: 15px;
+    height: 15px;
+    flex: 0 0 15px;
+    stroke: #8d969c;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* PEOPLE BOXES
+   CAST / CREATOR / DIRECTOR*/
+.oxygen-people-box {
+    position: relative;
+    width: 100%;
+    margin-top: 28px;
+    padding: 22px 16px 16px;
+    box-sizing: border-box;
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.018);
+}
+
+/* PEOPLE BOX TITLE*/
+.oxygen-people-box-title {
+    position: absolute;
+    top: -9px;
+    left: 18px;
+    padding: 0 9px;
+    background: #0f1113;
+    color: #aab2b7;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+    line-height: 18px;
+    white-space: nowrap;
+}
+
+/* PEOPLE BOX CONTENT */
+.oxygen-people-box-content {
+    width: 100%;
+}
+
+/* PEOPLE LIST */
+.oxygen-cast-list {
+    width: 100%;
+    display: grid;
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+    gap: 10px;
+}
+
+/* PERSON CARD */
+.oxygen-cast-member {
+    min-width: 0;
+    display: grid;
+    grid-template-columns:
+        42px minmax(0, 1fr);
+    grid-template-rows:
+        auto auto;
+    column-gap: 10px;
+    align-items: center;
+    padding: 8px;
+    box-sizing: border-box;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.025);
+}
+
+/* PERSON PHOTO */
+.oxygen-cast-photo {
+    width: 42px;
+    height: 52px;
+    grid-row: 1 / 3;
+    overflow: hidden;
+    border-radius: 5px;
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.oxygen-cast-photo img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+/* PERSON ROLE */
+.oxygen-cast-character {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: #8d969c;
+    font-size: 11px;
+    font-weight: 400;
+}
+
+/* PERSON NAME */
+.oxygen-cast-actor {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: #dce1e4;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* DIRECTOR BOX */
+.oxygen-director-box {
+    margin-top: 22px;
+}
+
+/* CREATOR BOX */
+.oxygen-creator-box {
+    margin-top: 22px;
+}
+
+/* PERSON NAME — DIRECTOR / CREATOR */
+.oxygen-director-name,
+.oxygen-creator-name {
+    display: block;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: #dce1e4;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* SECTION 5 — DOWNLOAD BOX */
+.oxygen-download-box-panel {
+    width: 100%;
+    max-width: 1250px;
+    margin: 0 auto;
+    padding: 60px 40px 80px;
+    box-sizing: border-box;
+}
+
+/* DOWNLOAD BOX */
+.oxygen-download-box {
+    position: relative;
+    width: 100%;
+    padding: 55px 35px 45px;
+    box-sizing: border-box;
+    background: #252525;
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    border-radius: 18px;
+}
+
+/* DOWNLOAD BOX TITLE */
+.oxygen-download-box-title {
+    position: absolute;
+    top: 0;
+    left: 30px;
+    transform: translateY(-50%);
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 0 10px;
+    box-sizing: border-box;
+    background: #252525;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.4;
+    white-space: nowrap;
+    z-index: 10;
+}
+
+.oxygen-download-dot {
+    display: inline-block;
+    color: #ffffff;
+    font-size: 17px;
+    line-height: 1;
+}
+
+/* DOWNLOAD NOTICES */
+.oxygen-download-notices {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.oxygen-download-notice {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-sizing: border-box;
+}
+
+.oxygen-download-notice-icon {
+    width: 24px;
+    height: 24px;
+    flex: 0 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    border-radius: 50%;
+    background: #b99ae8;
+    color: #eadcff;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.oxygen-download-notice-text {
+    flex: 1;
+    min-width: 0;
+    color: rgba(255, 255, 255, 0.62);
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.9;
+}
+
+/* DOWNLOAD ACTIONS */
+.oxygen-download-actions {
+    width: 100%;
+    display: flex;
+    align-items: stretch;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 18px;
+    box-sizing: border-box;
+}
+
+.oxygen-download-action {
+    flex: 1 1 0;
+    min-width: 0;
+    width: auto;
+    min-height: 56px;
+    padding: 10px 14px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+        background-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.oxygen-download-action-content {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    white-space: nowrap;
+    line-height: 1;
+}
+
+.oxygen-download-icon {
+    display: block;
+    width: 18px;
+    height: 18px;
+    flex: 0 0 18px;
+    stroke: #b8c0c5;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    fill: none;
+}
+
+/* SHARE */
+.oxygen-share-button {
+    background: #123c52;
+    color: #b8d9e8;
+}
+
+.oxygen-share-button:hover {
+    background: #164b64;
+}
+
+.oxygen-share-button:active {
+    transform: translateY(1px);
+}
+
+/* REPORT*/
+.oxygen-report-button {
+    background: #641f2d;
+    color: #e4a0aa;
+}
+
+.oxygen-report-button:hover {
+    background: #762536;
+}
+
+.oxygen-report-button:active {
+    transform: translateY(1px);
+}
+
+/* RESPONSIVE — 900px */
+@media (max-width: 900px) {
+    .oxygen-detail-section-2 {
+        gap: 45px;
+    }
+
+    .oxygen-detail-right-area {
+        gap: 30px;
+    }
+
+    .oxygen-detail-visual-area {
+        flex-basis: 400px;
+        width: 400px;
+        gap: 45px;
+    }
+
+    .oxygen-detail-popularity {
+        flex-basis: 110px;
+        width: 110px;
+    }
+
+    .oxygen-popularity-circle {
+        width: 110px;
+        height: 110px;
+    }
+
+    .oxygen-movie-artwork {
+        width: 175px;
+        height: 115px;
+    }
+
+    .oxygen-artwork-square {
+        width: 115px;
+        height: 115px;
+        padding: 12px;
+    }
+
+    .oxygen-artwork-circle {
+        left: 60px;
+        width: 115px;
+        height: 115px;
+        border-width: 17px;
+    }
+
+    .oxygen-detail-tabs {
+        padding: 0 40px;
+    }
+
+    .oxygen-detail-tabs-inner {
+        grid-template-columns: 220px 1fr 1fr;
+        column-gap: 45px;
+    }
+
+    /* FILM INFORMATION */
+    .oxygen-film-information-table {
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+    }
+
+    /* PEOPLE */
+    .oxygen-cast-list {
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+    }
+}
+
+/* RESPONSIVE — 768px */
+@media (max-width: 768px) {
+    /* HERO */
+    .oxygen-detail-hero {
+        height: 600px;
+    }
+
+    .oxygen-detail-content {
+        padding: 0 22px 50px;
+    }
+
+    .oxygen-detail-title {
+        font-size: 42px;
+        margin-bottom: 15px;
+    }
+
+    .oxygen-detail-meta {
+        font-size: 14px;
+        gap: 8px;
+        margin-bottom: 24px;
+    }
+
+    .oxygen-detail-buttons {
+        gap: 10px;
+    }
+
+    .oxygen-detail-btn {
+        min-width: 120px;
+        height: 45px;
+        padding: 0 18px;
+        font-size: 14px;
+    }
+
+    /* SECTION 2 */
+    .oxygen-detail-section-2 {
+        padding: 55px 22px;
+        gap: 40px;
+    }
+
+    /* POSTER */
+    .oxygen-detail-poster-wrapper {
+        width: 210px;
+        flex-basis: 210px;
+    }
+
+    .oxygen-detail-poster {
+        width: 210px;
+    }
+
+    .oxygen-detail-poster img {
+        width: 210px;
+    }
+
+    /* FAVORITES */
+    .oxygen-detail-favorites {
+        padding: 0 12px;
+        font-size: 12px;
+    }
+
+    .oxygen-detail-heart {
+        width: 38px;
+    }
+
+    /* INFO */
+    .oxygen-detail-info {
+        max-height: 330px;
+    }
+
+    .oxygen-detail-info-label {
+        font-size: 11px;
+    }
+
+    .oxygen-detail-info-value,
+    .oxygen-detail-genre {
+        font-size: 11px;
+    }
+
+    /* VISUAL AREA */
+    .oxygen-detail-visual-area {
+        flex-basis: 340px;
+        width: 340px;
+        gap: 35px;
+    }
+
+    /* POPULARITY */
+    .oxygen-detail-popularity {
+        flex-basis: 95px;
+        width: 95px;
+    }
+
+    .oxygen-popularity-circle {
+        width: 95px;
+        height: 95px;
+    }
+
+    .oxygen-popularity-ring-bg,
+    .oxygen-popularity-ring-fill {
+        stroke-width: 6;
+    }
+
+    .oxygen-popularity-star {
+        font-size: 14px;
+    }
+
+    .oxygen-popularity-value {
+        font-size: 19px;
+    }
+
+    .oxygen-popularity-label {
+        font-size: 6px;
+    }
+
+    /* ARTWORK */
+    .oxygen-movie-artwork {
+        width: 155px;
+        height: 105px;
+    }
+
+    .oxygen-artwork-square {
+        width: 105px;
+        height: 105px;
+        padding: 10px;
+    }
+
+    .oxygen-artwork-circle {
+        left: 50px;
+        width: 105px;
+        height: 105px;
+        border-width: 15px;
+    }
+
+    /* TABS */
+    .oxygen-detail-tabs {
+        padding: 0 22px;
+    }
+
+    .oxygen-detail-tabs-inner {
+        grid-template-columns: 210px 1fr 1fr;
+        column-gap: 40px;
+    }
+
+    .oxygen-detail-tab {
+        font-size: 13px;
+    }
+
+    /* FILM INFORMATION */
+    .oxygen-film-information {
+        padding: 55px 22px 70px;
+    }
+
+    .oxygen-film-information-table {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    /* PEOPLE */
+    .oxygen-cast-list {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    /* DOWNLOAD */
+    .oxygen-download-box-panel {
+        padding: 55px 22px 70px;
+    }
+
+    .oxygen-download-box {
+        padding: 50px 28px 42px;
+        border-radius: 17px;
+    }
+
+    .oxygen-download-box-title {
+        left: 25px;
+        padding: 0 9px;
+        font-size: 14px;
+    }
+
+    .oxygen-download-notices {
+        gap: 17px;
+    }
+
+    .oxygen-download-notice {
+        gap: 11px;
+    }
+
+    .oxygen-download-notice-icon {
+        width: 23px;
+        height: 23px;
+        flex-basis: 23px;
+        font-size: 13px;
+    }
+
+    .oxygen-download-notice-text {
+        font-size: 12px;
+        line-height: 1.85;
+    }
+
+    /* DOWNLOAD ACTIONS */
+    .oxygen-download-actions {
+        gap: 8px;
+    }
+
+    .oxygen-download-action {
+        min-height: 52px;
+        padding: 9px 9px;
+        font-size: 12px;
+    }
+
+    .oxygen-download-action-content {
+        gap: 7px;
+    }
+
+    .oxygen-download-icon {
+        width: 17px;
+        height: 17px;
+        flex-basis: 17px;
+    }
+}
+
+/* RESPONSIVE — 600px */
+@media (max-width: 600px) {
+    /* HERO */
+    .oxygen-detail-hero {
+        height: 580px;
+    }
+
+    .oxygen-detail-content {
+        padding: 0 20px 42px;
+    }
+
+    .oxygen-detail-title {
+        width: 100%;
+        font-size: 38px;
+        line-height: 1.08;
+        letter-spacing: -0.5px;
+        margin-bottom: 14px;
+    }
+
+    .oxygen-detail-meta {
+        font-size: 13px;
+        gap: 7px;
+        margin-bottom: 22px;
+    }
+
+    .oxygen-detail-buttons {
+        width: 100%;
+        gap: 8px;
+    }
+
+    .oxygen-detail-btn {
+        min-width: 0;
+        width: 100%;
+        height: 44px;
+        padding: 0 12px;
+        font-size: 13px;
+    }
+
+    /* SECTION 2 */
+    .oxygen-detail-section-2 {
+        width: 100%;
+        flex-direction: column;
+        align-items: center;
+        gap: 35px;
+        padding: 45px 20px;
+    }
+
+    /* POSTER */
+    .oxygen-detail-poster-wrapper {
+        width: 220px;
+        flex-basis: auto;
+    }
+
+    .oxygen-detail-poster {
+        width: 220px;
+    }
+
+    .oxygen-detail-poster img {
+        width: 220px;
+        border-radius: 13px;
+    }
+
+    /* POSTER ACTIONS */
+    .oxygen-detail-poster-actions {
+        left: 10px;
+        right: 10px;
+        bottom: 10px;
+        gap: 8px;
+    }
+
+    .oxygen-detail-favorites {
+        padding: 0 12px;
+        font-size: 12px;
+    }
+
+    .oxygen-detail-heart {
+        width: 38px;
+        font-size: 18px;
+    }
+
+    /* RATING */
+    .oxygen-detail-rating {
+        margin-top: 12px;
+    }
+
+    .oxygen-rating-stars {
+        width: 115px;
+        height: 22px;
+        font-size: 19px;
+        line-height: 22px;
+    }
+
+    .oxygen-rating-stars-empty {
+        width: 115px;
+        height: 22px;
+        font-size: 19px;
+        line-height: 22px;
+    }
+
+    .oxygen-rating-stars-filled {
+        height: 22px;
+        font-size: 19px;
+        line-height: 22px;
+    }
+
+    /* RIGHT AREA */
+    .oxygen-detail-right-area {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 35px;
+    }
+
+    /* INFO */
+    .oxygen-detail-info {
+        width: 100%;
+        flex: none;
+        max-height: none;
+        padding-top: 0;
+    }
+
+    .oxygen-detail-info-item {
+        width: 100%;
+        margin-bottom: 16px;
+    }
+
+    .oxygen-detail-info-label {
+        font-size: 11px;
+    }
+
+    .oxygen-detail-info-value {
+        min-height: 34px;
+        padding: 0 12px;
+        font-size: 11px;
+    }
+
+    .oxygen-detail-genres {
+        gap: 6px;
+    }
+
+    .oxygen-detail-genre {
+        min-height: 34px;
+        padding: 0 12px;
+        font-size: 11px;
+    }
+
+    /* VISUAL AREA */
+    .oxygen-detail-visual-area {
+        width: 100%;
+        max-width: 340px;
+        flex-basis: auto;
+        gap: 35px;
+    }
+
+    /* POPULARITY */
+    .oxygen-detail-popularity {
+        flex: 0 0 90px;
+        width: 90px;
+    }
+
+    .oxygen-popularity-circle {
+        width: 90px;
+        height: 90px;
+    }
+
+    .oxygen-popularity-ring-bg,
+    .oxygen-popularity-ring-fill {
+        stroke-width: 6;
+    }
+
+    .oxygen-popularity-star {
+        font-size: 13px;
+    }
+
+    .oxygen-popularity-value {
+        font-size: 17px;
+    }
+
+    .oxygen-popularity-label {
+        font-size: 6px;
+    }
+
+    /* ARTWORK */
+    .oxygen-movie-artwork {
+        width: 160px;
+        height: 110px;
+    }
+
+    .oxygen-artwork-square {
+        width: 110px;
+        height: 110px;
+        padding: 10px;
+    }
+
+    .oxygen-artwork-circle {
+        left: 52px;
+        width: 110px;
+        height: 110px;
+        border-width: 16px;
+    }
+
+    /* TABS */
+    .oxygen-detail-tabs {
+        width: 100%;
+        padding: 0 20px;
+    }
+
+    .oxygen-detail-tabs-inner {
+        grid-template-columns: 1fr;
+        row-gap: 6px;
+    }
+
+    .oxygen-detail-tab {
+        width: 100%;
+        height: 44px;
+        padding-bottom: 10px;
+        font-size: 13px;
+    }
+
+    /* FILM INFORMATION */
+    .oxygen-film-information {
+        width: 100%;
+        padding: 45px 20px 60px;
+    }
+
+    .oxygen-film-section-title {
+        margin-bottom: 16px;
+        font-size: 17px;
+    }
+
+    .oxygen-film-description-text {
+        max-width: 100%;
+        font-size: 12px;
+        line-height: 1.8;
+    }
+
+    .oxygen-film-separator {
+        margin: 30px 0;
+    }
+
+    /* TABLE */
+    .oxygen-film-information-table {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+        gap: 7px;
+    }
+
+    .oxygen-film-information-row {
+        min-height: 70px;
+        padding: 10px 11px;
+    }
+
+    .oxygen-film-information-label {
+        font-size: 10px;
+        margin-bottom: 6px;
+    }
+
+    .oxygen-film-information-value {
+        font-size: 12px;
+    }
+
+    /* PEOPLE BOX */
+    .oxygen-people-box {
+        margin-top: 26px;
+        padding: 20px 12px 12px;
+        border-radius: 8px;
+    }
+
+    .oxygen-people-box-title {
+        left: 14px;
+        font-size: 11px;
+    }
+
+    .oxygen-cast-list {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+        gap: 7px;
+    }
+
+    .oxygen-cast-member {
+        grid-template-columns:
+            38px minmax(0, 1fr);
+        column-gap: 8px;
+        padding: 7px;
+    }
+
+    .oxygen-cast-photo {
+        width: 38px;
+        height: 48px;
+    }
+
+    .oxygen-cast-character {
+        font-size: 10px;
+    }
+
+    .oxygen-cast-actor {
+        font-size: 11px;
+    }
+
+    /* DOWNLOAD BOX */
+    .oxygen-download-box-panel {
+        width: 100%;
+        padding: 45px 20px 60px;
+    }
+
+    .oxygen-download-box {
+        width: 100%;
+        padding: 48px 20px 38px;
+        border-radius: 15px;
+    }
+
+    .oxygen-download-box-title {
+        top: 0;
+        left: 20px;
+        transform: translateY(-50%);
+        gap: 6px;
+        padding: 0 8px;
+        font-size: 14px;
+    }
+
+    .oxygen-download-dot {
+        font-size: 16px;
+    }
+
+    .oxygen-download-notices {
+        gap: 17px;
+    }
+
+    .oxygen-download-notice {
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .oxygen-download-notice-icon {
+        width: 22px;
+        height: 22px;
+        flex: 0 0 22px;
+        margin-top: 1px;
+        font-size: 13px;
+    }
+
+    .oxygen-download-notice-text {
+        font-size: 12px;
+        line-height: 1.8;
+    }
+
+    /* DOWNLOAD ACTIONS */
+    .oxygen-download-actions {
+        gap: 8px;
+        margin-top: 20px;
+    }
+
+    .oxygen-download-action {
+        min-height: 50px;
+        padding: 9px 6px;
+        border-radius: 8px;
+        font-size: 10px;
+    }
+
+    .oxygen-download-action-content {
+        gap: 5px;
+    }
+
+    .oxygen-download-icon {
+        width: 15px;
+        height: 15px;
+        flex-basis: 15px;
+    }
+}
+
+/* RESPONSIVE — 480px */
+@media (max-width: 480px) {
+    /* HERO */
+    .oxygen-detail-hero {
+        height: 550px;
+    }
+
+    .oxygen-detail-content {
+        padding: 0 18px 38px;
+    }
+
+    .oxygen-detail-title {
+        font-size: 33px;
+        line-height: 1.08;
+    }
+
+    .oxygen-detail-meta {
+        font-size: 12px;
+        gap: 6px;
+        margin-bottom: 20px;
+    }
+
+    .oxygen-detail-buttons {
+        gap: 7px;
+    }
+
+    .oxygen-detail-btn {
+        height: 43px;
+        padding: 0 10px;
+        font-size: 12px;
+    }
+
+    .oxygen-detail-btn-icon {
+        margin-right: 6px;
+        font-size: 14px;
+    }
+    /* SECTION 2 */
+    .oxygen-detail-section-2 {
+        padding: 40px 18px;
+    }
+    /* POSTER */
+    .oxygen-detail-poster-wrapper {
+        width: 100%;
+        max-width: 220px;
+    }
+
+    .oxygen-detail-poster {
+        width: 100%;
+    }
+
+    .oxygen-detail-poster img {
+        width: 100%;
+    }
+
+    /* POSTER BUTTONS */
+    .oxygen-detail-poster-actions {
+        left: 9px;
+        right: 9px;
+        bottom: 9px;
+        gap: 7px;
+    }
+
+    .oxygen-detail-favorites {
+        padding: 0 10px;
+        font-size: 11px;
+    }
+
+    .oxygen-detail-heart {
+        width: 36px;
+        font-size: 17px;
+    }
+
+    /* RATING */
+    .oxygen-rating-stars {
+        width: 115px;
+        height: 22px;
+        font-size: 19px;
+        line-height: 22px;
+    }
+
+    .oxygen-rating-stars-empty {
+        width: 115px;
+        height: 22px;
+        font-size: 19px;
+        line-height: 22px;
+    }
+
+    .oxygen-rating-stars-filled {
+        height: 22px;
+        font-size: 19px;
+        line-height: 22px;
+    }
+    /* RIGHT AREA */
+    .oxygen-detail-right-area {
+        gap: 30px;
+    }
+    /* INFO */
+    .oxygen-detail-info-item {
+        margin-bottom: 14px;
+    }
+
+    .oxygen-detail-info-label {
+        font-size: 11px;
+    }
+
+    .oxygen-detail-info-value {
+        min-height: 32px;
+        padding: 0 11px;
+        font-size: 11px;
+    }
+
+    .oxygen-detail-genre {
+        min-height: 32px;
+        padding: 0 11px;
+        font-size: 11px;
+    }
+
+    /* VISUAL AREA */
+    .oxygen-detail-visual-area {
+        width: 100%;
+        max-width: 300px;
+        gap: 30px;
+    }
+
+    /* POPULARITY */
+    .oxygen-detail-popularity {
+        flex: 0 0 80px;
+        width: 80px;
+    }
+
+    .oxygen-popularity-circle {
+        width: 80px;
+        height: 80px;
+    }
+
+    .oxygen-popularity-ring-bg,
+    .oxygen-popularity-ring-fill {
+        stroke-width: 5;
+    }
+
+    .oxygen-popularity-star {
+        font-size: 11px;
+    }
+
+    .oxygen-popularity-value {
+        font-size: 15px;
+        margin-bottom: 4px;
+    }
+
+    .oxygen-popularity-label {
+        font-size: 5px;
+        letter-spacing: 0.3px;
+    }
+
+    /* ARTWORK */
+    .oxygen-movie-artwork {
+        width: 150px;
+        height: 100px;
+    }
+
+    .oxygen-artwork-square {
+        width: 100px;
+        height: 100px;
+        padding: 9px;
+    }
+
+    .oxygen-artwork-circle {
+        left: 47px;
+        width: 100px;
+        height: 100px;
+        border-width: 14px;
+    }
+
+    /* TABS */
+    .oxygen-detail-tabs {
+        padding: 0 18px;
+    }
+    .oxygen-detail-tab {
+        font-size: 12px;
+        height: 42px;
+    }
+
+    /* FILM INFORMATION */
+    .oxygen-film-information {
+        padding: 40px 18px 55px;
+    }
+
+    .oxygen-film-section-title {
+        font-size: 16px;
+    }
+
+    .oxygen-film-description-text {
+        font-size: 12px;
+        line-height: 1.75;
+    }
+
+    .oxygen-film-information-label {
+        font-size: 10px;
+    }
+
+    .oxygen-film-information-value {
+        font-size: 11px;
+    }
+
+    /* FILM INFORMATION TABLE */
+    .oxygen-film-information-table {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+        gap: 6px;
+    }
+
+    .oxygen-film-information-row {
+        min-height: 66px;
+        padding: 9px 9px;
+    }
+
+    .oxygen-film-information-label {
+        font-size: 10px;
+        margin-bottom: 5px;
+    }
+
+    .oxygen-film-information-value {
+        font-size: 11px;
+    }
+
+    .oxygen-film-info-icon {
+        width: 13px;
+        height: 13px;
+        flex-basis: 13px;
+    }
+
+    /* PEOPLE */
+    .oxygen-people-box {
+        margin-top: 22px;
+        padding: 18px 9px 9px;
+        border-radius: 7px;
+    }
+
+    .oxygen-people-box-title {
+        left: 12px;
+        padding: 0 7px;
+        font-size: 10px;
+    }
+
+    .oxygen-cast-list {
+        grid-template-columns:
+            1fr;
+        gap: 6px;
+    }
+
+    .oxygen-cast-member {
+        grid-template-columns:
+            40px minmax(0, 1fr);
+        column-gap: 9px;
+        padding: 7px;
+    }
+
+    .oxygen-cast-photo {
+        width: 40px;
+        height: 50px;
+    }
+
+    .oxygen-cast-character {
+        font-size: 10px;
+    }
+
+    .oxygen-cast-actor {
+        font-size: 11px;
+    }
+
+    /* DOWNLOAD BOX */
+    .oxygen-download-box-panel {
+        width: 100%;
+        padding: 40px 18px 50px;
+    }
+
+    .oxygen-download-box {
+        padding: 44px 16px 34px;
+        border-radius: 14px;
+    }
+
+    .oxygen-download-box-title {
+        top: 0;
+        left: 16px;
+        transform: translateY(-50%);
+        gap: 6px;
+        padding: 0 7px;
+        font-size: 13px;
+    }
+
+    .oxygen-download-dot {
+        font-size: 15px;
+    }
+
+    .oxygen-download-notices {
+        gap: 15px;
+    }
+
+    .oxygen-download-notice {
+        gap: 9px;
+    }
+
+    .oxygen-download-notice-icon {
+        width: 21px;
+        height: 21px;
+        flex: 0 0 21px;
+        font-size: 12px;
+    }
+
+    .oxygen-download-notice-text {
+        font-size: 12px;
+        line-height: 1.75;
+    }
+
+    /* DOWNLOAD ACTIONS */
+    .oxygen-download-actions {
+        gap: 6px;
+        margin-top: 20px;
+    }
+
+    .oxygen-download-action {
+        min-height: 50px;
+        padding: 8px 5px;
+        border-radius: 8px;
+        font-size: 10px;
+    }
+
+    .oxygen-download-action-content {
+        gap: 5px;
+    }
+
+    .oxygen-download-icon {
+        width: 15px;
+        height: 15px;
+        flex-basis: 15px;
+        stroke-width: 1.7;
+    }
+}
+
+/* DOWNLOAD LINKS */
+.oxygen-download-links-section {
+    width: 100%;
+    margin-top: 28px;
+}
+
+/* DOWNLOAD INTRO */
+.oxygen-download-links-intro {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    color: #bdbdbd;
+    font-size: 14px;
+    line-height: 1.7;
+    text-align: left;
+}
+
+/* DOWNLOAD INTRO ICON */
+.oxygen-download-links-intro-icon {
+    width: 34px;
+    height: 34px;
+    flex: 0 0 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #b69cff;
+    box-sizing: border-box;
+}
+
+.oxygen-download-links-intro-icon svg {
+    width: 18px;
+    height: 18px;
+    display: block;
+    stroke: #ffffff;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.oxygen-download-links-intro-text {
+    min-width: 0;
+    color: #bdbdbd;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.7;
+}
+
+/* DOWNLOAD LIST */
+.oxygen-download-links-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: 100%;
+}
+
+/* DOWNLOAD ITEM */
+.oxygen-download-item {
+    width: 100%;
+    padding: 18px 20px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.025);
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    transition:
+        border-color 0.25s ease,
+        background 0.25s ease,
+        transform 0.25s ease;
+}
+
+.oxygen-download-item:hover {
+    border-color: rgba(190, 160, 255, 0.35);
+    background: rgba(190, 160, 255, 0.045);
+    transform: translateY(-1px);
+}
+
+/* DOWNLOAD INFORMATION */
+.oxygen-download-item-info {
+    min-width: 0;
+    flex: 1;
+}
+
+.oxygen-download-details {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 0;
+}
+
+.oxygen-download-detail {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+}
+
+.oxygen-download-detail-label {
+    color: #8f8f8f;
+    font-size: 12px;
+    font-weight: 400;
+}
+
+.oxygen-download-detail-value {
+    color: #c9a7ff;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+/* DOWNLOAD BUTTONS */
+.oxygen-download-item-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.oxygen-download-version-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 145px;
+    min-height: 42px;
+    padding: 10px 18px;
+    box-sizing: border-box;
+    border: none;
+    border-radius: 9px;
+    background: #b69cff;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+        background 0.25s ease,
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.oxygen-download-version-button:hover {
+    background: #a586f0;
+    color: #ffffff;
+    text-decoration: none;
+    transform: translateY(-1px);
+    box-shadow:
+        0 7px 18px rgba(182, 156, 255, 0.18);
+}
+
+.oxygen-download-version-button:active {
+    transform: translateY(0);
+}
+
+/* EMPTY DOWNLOAD STATE */
+.oxygen-download-empty {
+    width: 100%;
+    padding: 18px 20px;
+    box-sizing: border-box;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    background: rgba(255, 255, 255, 0.02);
+    color: #999999;
+    font-size: 14px;
+    text-align: center;
+}
+
+/* DOWNLOAD LINKS RESPONSIVE — 900px */
+@media (max-width: 900px) {
+    .oxygen-download-item {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .oxygen-download-item-actions {
+        width: 100%;
+    }
+
+    .oxygen-download-version-button {
+        flex: 1;
+        min-width: 0;
+    }
+}
+
+/* DOWNLOAD LINKS RESPONSIVE — 520px */
+@media (max-width: 520px) {
+    .oxygen-download-links-section {
+        margin-top: 22px;
+    }
+
+    .oxygen-download-links-intro {
+        align-items: flex-start;
+        gap: 10px;
+        margin-bottom: 18px;
+    }
+
+    .oxygen-download-links-intro-icon {
+        width: 30px;
+        height: 30px;
+        flex-basis: 30px;
+    }
+
+    .oxygen-download-links-intro-icon svg {
+        width: 16px;
+        height: 16px;
+    }
+
+    .oxygen-download-links-intro-text {
+        font-size: 12px;
+        line-height: 1.75;
+    }
+
+    .oxygen-download-item {
+        padding: 16px;
+    }
+
+    .oxygen-download-details {
+        gap: 9px 12px;
+    }
+
+    .oxygen-download-detail-label,
+    .oxygen-download-detail-value {
+        font-size: 11px;
+    }
+
+    .oxygen-download-item-actions {
+        gap: 8px;
+    }
+
+    .oxygen-download-version-button {
+        min-height: 40px;
+        padding: 9px 10px;
+        font-size: 12px;
+    }
+}
+
+/* SHARE — COPIED STATE */
+.oxygen-share-button.is-copied {
+    background: #b69cff;
+    color: #ffffff;
+}
+
+/* REPORT BROKEN LINK MODAL */
+.oxygen-report-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    box-sizing: border-box;
+    background: rgba(0, 0, 0, 0.58);
+    backdrop-filter: blur(7px);
+    -webkit-backdrop-filter: blur(7px);
+}
+
+.oxygen-report-modal-overlay.is-open {
+    display: flex;
+}
+
+/* MODAL */
+.oxygen-report-modal {
+    width: min(520px, 100%);
+    padding: 22px;
+    box-sizing: border-box;
+    background: #111111;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 14px;
+    box-shadow:
+        0 24px 70px rgba(0, 0, 0, 0.50);
+}
+
+/* MODAL HEADER */
+.oxygen-report-modal-header {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 18px;
+}
+
+.oxygen-report-modal-header h3 {
+    margin: 0;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+/* CLOSE BUTTON */
+.oxygen-report-modal-close {
+    width: 32px;
+    height: 32px;
+    flex: 0 0 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: #a0a0a0;
+    font-family: inherit;
+    font-size: 24px;
+    font-weight: 300;
+    line-height: 1;
+    cursor: pointer;
+    transition:
+        background 0.25s ease,
+        color 0.25s ease;
+}
+
+.oxygen-report-modal-close:hover {
+    background: #b69cff;
+    color: #ffffff;
+}
+
+/* TEXTAREA */
+.oxygen-report-modal-body {
+    width: 100%;
+}
+
+.oxygen-report-textarea {
+    width: 100%;
+    min-height: 150px;
+    display: block;
+    padding: 14px;
+    box-sizing: border-box;
+    resize: vertical;
+    border: 1px solid #ffffff;
+    border-radius: 10px;
+    outline: none;
+    background: #3a3a3a;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.7;
+}
+
+.oxygen-report-textarea::placeholder {
+    color: #d0d0d0;
+    opacity: 1;
+}
+
+.oxygen-report-textarea:focus {
+    border-color: #b69cff;
+}
+
+/* MODAL ACTIONS */
+.oxygen-report-modal-actions {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+/* MODAL BUTTONS */
+.oxygen-report-modal-button {
+    min-width: 110px;
+    min-height: 40px;
+    padding: 9px 16px;
+    box-sizing: border-box;
+    border: none;
+    border-radius: 8px;
+    background: #3a3a3a;
+    color: #a7a7a7;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition:
+        background 0.25s ease,
+        color 0.25s ease,
+        transform 0.25s ease;
+}
+
+.oxygen-report-modal-button:hover {
+    background: #b69cff;
+    color: #ffffff;
+}
+
+.oxygen-report-modal-button:active {
+    transform: translateY(1px);
+}
+
+/* PREVENT PAGE SCROLL WHILE MODAL IS OPEN */
+body.oxygen-report-modal-open {
+    overflow: hidden;
+}
+
+/* MODAL RESPONSIVE — 520px*/
+@media (max-width: 520px) {
+    .oxygen-report-modal-overlay {
+        padding: 14px;
+    }
+
+    .oxygen-report-modal {
+        padding: 18px;
+        border-radius: 12px;
+    }
+
+    .oxygen-report-modal-header {
+        margin-bottom: 16px;
+    }
+
+    .oxygen-report-modal-header h3 {
+        font-size: 15px;
+    }
+
+    .oxygen-report-textarea {
+        min-height: 130px;
+        padding: 12px;
+        font-size: 12px;
+    }
+
+    .oxygen-report-modal-actions {
+        gap: 8px;
+        margin-top: 16px;
+    }
+
+    .oxygen-report-modal-button {
+        min-width: 96px;
+        min-height: 38px;
+        padding: 8px 12px;
+        font-size: 12px;
+    }
+
+}
+
+/* =========================================================
+   USER REVIEWS HEADER
+========================================================= */
+
+.oxygen-comments-reviews-header {
+    width: 100%;
+    max-width: 1250px;
+    margin: 55px auto 24px;
+    padding: 0 40px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+/* USER REVIEWS TITLE */
+.oxygen-comments-reviews-title {
+    margin: 0;
+    color: #ffffff;
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+/* COMMENT COUNT */
+.oxygen-comments-count {
+    flex-shrink: 0;
+    color: #a9a9a9;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.4;
+}
+
+/* =========================================================
+   COMMENTS LIST
+========================================================= */
+.oxygen-comments-list {
+    width: 100%;
+    max-width: 1250px;
+    margin: 0 auto 55px;
+    padding: 0 40px;
+    box-sizing: border-box;
+}
+
+.oxygen-comment-item {
+    width: 100%;
+    margin-bottom: 22px;
+}
+
+.oxygen-comment-item:last-child {
+    margin-bottom: 0;
+}
+
+.oxygen-comment-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.oxygen-comment-author {
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.oxygen-comment-date {
+    color: #a9a9a9;
+    font-size: 12px;
+}
+
+.oxygen-comment-content {
+    position: relative;
+    width: 100%;
+    padding: 20px;
+    box-sizing: border-box;
+    border-radius: 10px;
+    background: #303030;
+    border: 1px solid rgba(255, 255, 255, 0.10);
+}
+
+.oxygen-comment-content p {
+    margin: 0;
+    color: #eeeeee;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* =========================================================
+   NO COMMENTS
+========================================================= */
+.oxygen-no-comments {
+    width: 100%;
+    padding: 30px;
+    box-sizing: border-box;
+    text-align: center;
+    color: #a9a9a9;
+    font-size: 13px;
+    background: #303030;
+    border-radius: 10px;
+}
+
+/* =========================================================
+   WRITE COMMENT BOX
+========================================================= */
+.oxygen-comments-box {
+    position: relative;
+    width: 100%;
+    max-width: 1250px;
+    margin: 0 auto;
+    padding: 60px 40px 80px;
+    box-sizing: border-box;
+    background: #252525;
+    border: 1px solid #ffffff;
+    border-radius: 18px;
+}
+
+/* =========================================================
+   WRITE YOUR COMMENT TITLE
+   The title sits directly on the form border.
+========================================================= */
+.oxygen-comments-title {
+    position: relative;
+    z-index: 5;
+    width: fit-content;
+    margin: 0 0 -9px 18px;
+    padding: 0 10px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #252525;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+.oxygen-comments-title-dot {
+    color: #ffffff;
+    font-size: 17px;
+    line-height: 1;
+}
+
+/* =========================================================
+   COMMENTS FORM BORDER
+========================================================= */
+.oxygen-comments-form {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 30px 20px 20px;
+    box-sizing: border-box;
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    border-radius: 12px;
+    background: transparent;
+}
+
+/* =========================================================
+   COMMENT INPUT FIELDS
+========================================================= */
+.oxygen-comment-field {
+    position: relative;
+    width: 100%;
+}
+
+.oxygen-comment-field input {
+    width: 100%;
+    height: 48px;
+    padding: 0 48px 0 15px;
+    box-sizing: border-box;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 8px;
+    outline: none;
+    background: #3a3a3a;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1;
+}
+
+.oxygen-comment-field input::placeholder {
+    color: #bdbdbd;
+    opacity: 1;
+}
+
+.oxygen-comment-field input:focus {
+    border-color: #b69cff;
+}
+
+/* =========================================================
+   COMMENT FIELD ICON
+========================================================= */
+.oxygen-comment-field-icon {
+    position: absolute;
+    top: 50%;
+    right: 15px;
+    width: 18px;
+    height: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+.oxygen-comment-field-icon svg {
+    width: 18px;
+    height: 18px;
+    display: block;
+    stroke: #bdbdbd;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* =========================================================
+   SPOILER ROW
+========================================================= */
+.oxygen-comment-spoiler-row {
+    width: 100%;
+    min-height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 0 2px;
+    box-sizing: border-box;
+}
+
+.oxygen-comment-spoiler-label {
+    color: #d0d0d0;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.4;
+}
+
+/* =========================================================
+   SPOILER SWITCH
+========================================================= */
+.oxygen-comment-switch {
+    position: relative;
+    width: 44px;
+    height: 24px;
+    flex: 0 0 44px;
+    display: inline-block;
+    cursor: pointer;
+}
+
+.oxygen-comment-switch input {
+    width: 0;
+    height: 0;
+    opacity: 0;
+}
+
+.oxygen-comment-switch-slider {
+    position: absolute;
+    inset: 0;
+    border-radius: 999px;
+    background: #4a4a4a;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    transition:
+        background 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.oxygen-comment-switch-slider::before {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #ffffff;
+    transition:
+        transform 0.25s ease;
+}
+
+.oxygen-comment-switch input:checked +
+.oxygen-comment-switch-slider {
+    background: #b69cff;
+    border-color: #b69cff;
+}
+
+.oxygen-comment-switch input:checked +
+.oxygen-comment-switch-slider::before {
+    transform: translateX(20px);
+}
+
+/* =========================================================
+   COMMENT MESSAGE
+========================================================= */
+.oxygen-comment-message {
+    width: 100%;
+    min-height: 180px;
+    display: flex;
+    align-items: stretch;
+    gap: 12px;
+}
+
+/* =========================================================
+   COMMENT TEXTAREA
+========================================================= */
+.oxygen-comment-message textarea {
+    flex: 1;
+    min-width: 0;
+    min-height: 180px;
+    padding: 15px;
+    box-sizing: border-box;
+    resize: vertical;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 8px;
+    outline: none;
+    background: #3a3a3a;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.7;
+}
+
+.oxygen-comment-message textarea::placeholder {
+    color: #bdbdbd;
+    opacity: 1;
+}
+
+.oxygen-comment-message textarea:focus {
+    border-color: #b69cff;
+}
+
+/* =========================================================
+   SUBMIT BUTTON
+========================================================= */
+.oxygen-comment-submit {
+    align-self: flex-end;
+    flex: 0 0 145px;
+    min-height: 44px;
+    padding: 10px 18px;
+    box-sizing: border-box;
+    border: none;
+    border-radius: 8px;
+    background: #b69cff;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+        background 0.25s ease,
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.oxygen-comment-submit:hover {
+    background: #a586f0;
+    color: #ffffff;
+    transform: translateY(-1px);
+    box-shadow:
+        0 7px 18px rgba(182, 156, 255, 0.18);
+}
+
+.oxygen-comment-submit:active {
+    transform: translateY(0);
+}
+
+.oxygen-comment-submit:disabled {
+    cursor: default;
+    opacity: 0.7;
+    transform: none;
+    box-shadow: none;
+}
+
+/* =========================================================
+   SUCCESS / ERROR MESSAGE
+========================================================= */
+.oxygen-comment-status {
+    width: 100%;
+    min-height: 0;
+    margin-top: 2px;
+    color: #b69cff;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.6;
+    opacity: 1;
+    transition:
+        opacity 0.5s ease;
+}
+
+.oxygen-comment-status.is-fading {
+    opacity: 0;
+}
+
+/* =========================================================
+   SPOILER COMMENT
+========================================================= */
+.oxygen-comment-content-spoiler p {
+    filter: blur(7px);
+    user-select: none;
+}
+
+.oxygen-comment-spoiler-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: rgba(48, 48, 48, 0.25);
+}
+
+.oxygen-comment-spoiler-button {
+    min-width: 180px;
+    min-height: 42px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    background: #b69cff;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+        background 0.25s ease,
+        transform 0.25s ease;
+}
+
+.oxygen-comment-spoiler-button:hover {
+    background: #a586f0;
+    transform: translateY(-1px);
+}
+
+/* =========================================================
+   COMMENTS RESPONSIVE — 768px
+========================================================= */
+@media (max-width: 768px) {
+    .oxygen-comments-reviews-header {
+        margin-top: 48px;
+        margin-bottom: 22px;
+        padding: 0 28px;
+    }
+
+    .oxygen-comments-reviews-title {
+        font-size: 16px;
+    }
+
+    .oxygen-comments-count {
+        font-size: 12px;
+    }
+
+    .oxygen-comments-list {
+        padding: 0 28px;
+        margin-bottom: 48px;
+    }
+
+    .oxygen-comments-box {
+        padding: 50px 28px 65px;
+        border-radius: 17px;
+    }
+
+    .oxygen-comments-title {
+        margin-bottom: -9px;
+        margin-left: 14px;
+        font-size: 15px;
+    }
+
+    .oxygen-comments-form {
+        padding: 28px 16px 16px;
+    }
+
+    .oxygen-comment-field input {
+        height: 46px;
+        font-size: 12px;
+    }
+
+    .oxygen-comment-spoiler-label {
+        font-size: 12px;
+    }
+
+    .oxygen-comment-message {
+        min-height: 170px;
+    }
+
+    .oxygen-comment-message textarea {
+        min-height: 170px;
+        font-size: 12px;
+    }
+
+    .oxygen-comment-submit {
+        flex-basis: 130px;
+        font-size: 12px;
+    }
+}
+
+/* =========================================================
+   COMMENTS RESPONSIVE — 600px
+========================================================= */
+@media (max-width: 600px) {
+    .oxygen-comments-reviews-header {
+        margin-top: 42px;
+        margin-bottom: 20px;
+        padding: 0 20px;
+    }
+
+    .oxygen-comments-reviews-title {
+        font-size: 15px;
+    }
+
+    .oxygen-comments-count {
+        font-size: 11px;
+    }
+
+    .oxygen-comments-list {
+        padding: 0 20px;
+        margin-bottom: 42px;
+    }
+
+    .oxygen-comments-box {
+        margin: 0 20px;
+        width: calc(100% - 40px);
+        padding: 45px 20px 55px;
+        border-radius: 15px;
+    }
+
+    .oxygen-comments-title {
+        margin-left: 10px;
+        font-size: 14px;
+    }
+
+    .oxygen-comments-form {
+        padding: 27px 13px 13px;
+        gap: 12px;
+    }
+
+    .oxygen-comment-field input {
+        height: 44px;
+        padding-right: 44px;
+    }
+
+    .oxygen-comment-field-icon {
+        right: 13px;
+    }
+
+    .oxygen-comment-field-icon svg {
+        width: 17px;
+        height: 17px;
+    }
+
+    .oxygen-comment-spoiler-row {
+        min-height: 40px;
+    }
+
+    .oxygen-comment-message {
+        flex-direction: column;
+        min-height: auto;
+        gap: 10px;
+    }
+
+    .oxygen-comment-message textarea {
+        width: 100%;
+        min-height: 160px;
+    }
+
+    .oxygen-comment-submit {
+        align-self: flex-end;
+        flex: none;
+        min-width: 130px;
+        min-height: 42px;
+    }
+}
+
+/* =========================================================
+   COMMENTS RESPONSIVE — 480px
+========================================================= */
+@media (max-width: 480px) {
+    .oxygen-comments-reviews-header {
+        margin-top: 36px;
+        margin-bottom: 18px;
+        padding: 0 18px;
+    }
+
+    .oxygen-comments-reviews-title {
+        font-size: 14px;
+    }
+
+    .oxygen-comments-count {
+        font-size: 10px;
+    }
+
+    .oxygen-comments-list {
+        padding: 0 18px;
+        margin-bottom: 36px;
+    }
+
+    .oxygen-comment-meta {
+        gap: 9px;
+        margin-bottom: 8px;
+    }
+
+    .oxygen-comment-author {
+        font-size: 12px;
+    }
+
+    .oxygen-comment-date {
+        font-size: 10px;
+    }
+
+    .oxygen-comment-content {
+        padding: 15px;
+        border-radius: 9px;
+    }
+
+    .oxygen-comment-content p {
+        font-size: 12px;
+        line-height: 1.75;
+    }
+
+    .oxygen-comments-box {
+        margin: 0 18px;
+        width: calc(100% - 36px);
+        padding: 42px 16px 48px;
+        border-radius: 14px;
+    }
+
+    .oxygen-comments-title {
+        margin-left: 7px;
+        gap: 6px;
+        font-size: 13px;
+    }
+
+    .oxygen-comments-title-dot {
+        font-size: 15px;
+    }
+
+    .oxygen-comments-form {
+        padding: 25px 11px 11px;
+    }
+
+    .oxygen-comment-field input {
+        height: 43px;
+        padding-left: 12px;
+        padding-right: 42px;
+        font-size: 11px;
+    }
+
+    .oxygen-comment-field-icon {
+        right: 12px;
+    }
+
+    .oxygen-comment-field-icon svg {
+        width: 16px;
+        height: 16px;
+    }
+
+    .oxygen-comment-spoiler-label {
+        font-size: 11px;
+    }
+
+    .oxygen-comment-switch {
+        width: 42px;
+        height: 23px;
+        flex-basis: 42px;
+    }
+
+    .oxygen-comment-switch-slider::before {
+        width: 15px;
+        height: 15px;
+    }
+
+    .oxygen-comment-switch input:checked +
+    .oxygen-comment-switch-slider::before {
+        transform: translateX(19px);
+    }
+
+    .oxygen-comment-message textarea {
+        min-height: 150px;
+        padding: 13px;
+        font-size: 11px;
+    }
+
+    .oxygen-comment-submit {
+        min-width: 120px;
+        min-height: 40px;
+        padding: 9px 14px;
+        font-size: 11px;
+    }
+}
+
+
+
+/* =========================================================
+   WATCHLIST HEART — ACTIVE STATE
+   ========================================================= */
+
+.oxygen-detail-heart.is-in-watchlist {
+    color: #ffffff !important;
+    background: rgba(182, 156, 255, 0.28);
+    border-color: #b69cff;
+    box-shadow: 0 0 14px rgba(182, 156, 255, 0.22);
+}
+
+.oxygen-detail-heart.is-in-watchlist:hover {
+    background: rgba(182, 156, 255, 0.42);
+    border-color: #c9a7ff;
+}
+
+.oxygen-detail-heart:focus-visible {
+    outline: 2px solid #c9a7ff;
+    outline-offset: 3px;
+}
+
+.oxygen-detail-heart.is-loading {
+    opacity: 0.65;
+    pointer-events: none;
+}
+
+
+
+.oxygen-detail-favorites.is-favorite {
+    color: #ffffff;
+    background: rgba(182, 156, 255, 0.22);
+    border-color: #b69cff;
+    box-shadow: 0 0 14px rgba(182, 156, 255, 0.18);
+}
+
+.oxygen-detail-favorites.is-favorite:hover {
+    background: rgba(182, 156, 255, 0.35);
+}
+
+.oxygen-detail-favorites.is-loading {
+    opacity: 0.65;
+    pointer-events: none;
+}
+
+.oxygen-detail-favorites:focus-visible {
+    outline: 2px solid #c9a7ff;
+    outline-offset: 3px;
+}
+
+
+/* =========================================================
+   PERSONAL RATING — MINIMAL LILAC DESIGN
+========================================================= */
+
+.oxygen-personal-rating {
+    width: calc(100% - 80px);
+    max-width: 1170px;
+    margin: 0 auto 32px;
+    padding: 10px 12px;
+    box-sizing: border-box;
+    background: #252525;
+    border: 1px solid #ffffff;
+    border-radius: 14px;
+    color: #ffffff;
+}
+
+.oxygen-personal-rating-header {
+    display: none;
+}
+
+.oxygen-personal-rating-description {
+    display: none;
+}
+
+.oxygen-personal-rating-current {
+    display: none;
+}
+
+.oxygen-personal-rating-fieldset {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    text-align: center;
+}
+
+.oxygen-personal-rating-fieldset legend {
+    display: none;
+}
+
+.oxygen-personal-rating-options {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.oxygen-rating-option {
+    position: relative;
+    display: block;
+    flex: 0 0 43px;
+    width: 43px;
+    height: 43px;
+    cursor: pointer;
+}
+
+.oxygen-rating-option input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+.oxygen-rating-option span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 43px;
+    height: 43px;
+    box-sizing: border-box;
+    border: 1px solid #b69cff;
+    border-radius: 50%;
+    background: #b69cff;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    transition:
+        transform 0.2s ease,
+        background 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.oxygen-rating-option:hover span {
+    background: #a586f0;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 14px rgba(182, 156, 255, 0.25);
+}
+
+.oxygen-rating-option input:checked + span {
+    background: #8f6ee0;
+    border-color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(182, 156, 255, 0.2);
+    transform: scale(1.08);
+}
+
+.oxygen-rating-option input:focus-visible + span {
+    outline: 2px solid #ffffff;
+    outline-offset: 4px;
+}
+
+.oxygen-personal-rating-footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.oxygen-personal-rating-message {
+    min-height: 0;
+    margin: 0;
+    color: #bdbdbd;
+    font-size: 12px;
+    line-height: 1.7;
+    text-align: center;
+}
+
+.oxygen-personal-rating-message:empty {
+    display: none;
+}
+
+.oxygen-personal-rating-message.is-success {
+    color: #79d99b;
+}
+
+.oxygen-personal-rating-message.is-error {
+    color: #ff9292;
+}
+
+.oxygen-personal-rating-submit {
+    min-width: 180px;
+    min-height: 43px;
+    padding: 11px 24px;
+    box-sizing: border-box;
+    border: 1px solid #b69cff;
+    border-radius: 9px;
+    background: #b69cff;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease;
+}
+
+.oxygen-personal-rating-submit:hover {
+    background: #a586f0;
+    transform: translateY(-1px);
+}
+
+.oxygen-personal-rating-submit:disabled {
+    opacity: 0.65;
+    cursor: wait;
+    transform: none;
+}
+
+.oxygen-personal-rating-login {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 14px;
+    text-align: center;
+}
+
+.oxygen-personal-rating-login p {
+    margin: 0;
+    color: #bdbdbd;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.oxygen-personal-rating-login-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 180px;
+    min-height: 43px;
+    padding: 10px 22px;
+    box-sizing: border-box;
+    border: 1px solid #b69cff;
+    border-radius: 9px;
+    background: #b69cff;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s ease;
+}
+
+.oxygen-personal-rating-login-link:hover {
+    background: #a586f0;
+    color: #ffffff;
+}
+
+/* TABLET */
+@media (max-width: 768px) {
+    .oxygen-personal-rating {
+        width: calc(100% - 40px);
+        max-width: 1170px;
+        margin: 24px auto;
+        padding: 8px 6px;
+        box-sizing: border-box;
+        background: #252525;
+        border: 1px solid #ffffff;
+        border-radius: 12px;
+    }
+
+    .oxygen-personal-rating-options {
+        gap: 10px;
+    }
+
+    .oxygen-rating-option,
+    .oxygen-rating-option span {
+        width: 41px;
+        height: 41px;
+    }
+
+    .oxygen-rating-option {
+        flex-basis: 41px;
+    }
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+    .oxygen-personal-rating {
+        width: calc(100% - 40px);
+        padding: 22px 14px;
+        border-radius: 12px;
+    }
+
+    .oxygen-personal-rating-options {
+        gap: 10px;
+    }
+
+    .oxygen-rating-option,
+    .oxygen-rating-option span {
+        width: 40px;
+        height: 40px;
+    }
+
+    .oxygen-rating-option {
+        flex-basis: 40px;
+    }
+
+    .oxygen-personal-rating-footer {
+        margin-top: 22px;
+    }
+
+    .oxygen-personal-rating-submit,
+    .oxygen-personal-rating-login-link {
+        width: 100%;
+        max-width: 260px;
+    }
+}
+
+/* SMALL MOBILE */
+@media (max-width: 380px) {
+    .oxygen-personal-rating {
+        width: calc(100% - 80px);
+        max-width: 1170px;
+        margin: 24px auto;
+        padding: 12px 16px;
+        box-sizing: border-box;
+        background: #252525;
+        border: 1px solid #fff;
+        border-radius: 16px;
+    }
+
+    .oxygen-personal-rating-options {
+        gap: 8px;
+    }
+
+    .oxygen-rating-option,
+    .oxygen-rating-option span {
+        width: 37px;
+        height: 37px;
+    }
+
+    .oxygen-rating-option {
+        flex-basis: 37px;
+    }
+}
+
+
+
+/* FIX: Keep the rating border close to the rating circles */
+.oxygen-personal-rating {
+    width: fit-content !important;
+    max-width: calc(100% - 32px) !important;
+    margin: 0 auto 32px !important;
+    padding: 8px 10px !important;
+    box-sizing: border-box !important;
+}
+
+.oxygen-personal-rating .oxygen-personal-rating-options {
+    width: fit-content !important;
+    max-width: 100% !important;
+    margin: 0 auto !important;
+    gap: 12px !important;
+}
+
+/* Tablet and mobile */
+@media (max-width: 600px) {
+    .oxygen-personal-rating {
+        max-width: calc(100% - 24px) !important;
+        padding: 8px 6px !important;
+    }
+
+    .oxygen-personal-rating .oxygen-personal-rating-options {
+        gap: 8px !important;
+    }
+}
+
+@media (max-width: 380px) {
+    .oxygen-personal-rating {
+        max-width: calc(100% - 20px) !important;
+        padding: 6px 5px !important;
+    }
+
+    .oxygen-personal-rating .oxygen-personal-rating-options {
+        gap: 6px !important;
+    }
+}
