@@ -1,0 +1,367 @@
+
+/* =========================================================
+   PERSIAN OXYGEN — WATCH HISTORY
+   Responsive layout; scoped to the history page.
+   ========================================================= */
+
+.history-intro,
+.history-section,
+.history-section * {
+    box-sizing: border-box;
+}
+
+.history-intro {
+    width: 100%;
+    min-width: 0;
+    padding: 32px;
+    margin: 0 0 34px;
+    border: 1px solid rgba(200, 162, 255, 0.13);
+    border-radius: 18px;
+    background:
+        radial-gradient(
+            circle at 90% 20%,
+            rgba(200, 162, 255, 0.12),
+            transparent 35%
+        ),
+        linear-gradient(135deg, #171b29, #0d111b);
+}
+
+.history-eyebrow {
+    color: #c8a2ff;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.7px;
+}
+
+.history-intro h2 {
+    margin: 9px 0 0;
+    color: #f7f3fb;
+    font-size: 25px;
+    font-weight: 750;
+    line-height: 1.4;
+}
+
+.history-intro p {
+    margin: 8px 0 0;
+    color: #a9a5b5;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* The section owns the grid and pagination. */
+.history-section {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.history-section-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 0 0 20px;
+}
+
+.history-section-heading h2 {
+    margin: 5px 0 0;
+    color: #f3eff8;
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.history-total {
+    flex-shrink: 0;
+    color: #aaa4b6;
+    font-size: 12px;
+}
+
+/* Five columns on wide desktop screens. */
+.history-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    align-items: start;
+    gap: 27px 17px;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+.history-card {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    color: #fff;
+    text-decoration: none;
+    transition: transform 0.25s ease;
+}
+
+.history-card:hover {
+    transform: translateY(-3px);
+}
+
+.history-backdrop {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 11px;
+    background: #111621;
+}
+
+.history-backdrop > img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.35s ease, filter 0.35s ease;
+}
+
+.history-card:hover .history-backdrop > img {
+    transform: scale(1.045);
+    filter: brightness(0.68);
+}
+
+.history-image-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    color: #777383;
+    font-size: 30px;
+}
+
+.history-image-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+}
+
+.history-card:hover .history-image-overlay,
+.history-card:focus-visible .history-image-overlay {
+    opacity: 1;
+}
+
+.history-play {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    padding-left: 3px;
+    border-radius: 50%;
+    background: #c8a2ff;
+    color: #17111f;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+}
+
+/* Thin progress bar attached to the bottom of each image. */
+.history-progress-track {
+    position: absolute;
+    z-index: 3;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 4px;
+    overflow: hidden;
+    background: #777b83;
+}
+
+.history-progress-fill {
+    display: block;
+    height: 100%;
+    max-width: 100%;
+    background: #22f06b;
+    box-shadow: 0 0 8px rgba(34, 240, 107, 0.45);
+    transition: width 0.3s ease;
+}
+
+.history-card-info {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    width: 100%;
+    min-width: 0;
+    padding-top: 10px;
+}
+
+.history-card-info h3 {
+    flex: 1 1 auto;
+    min-width: 0;
+    margin: 0;
+    overflow: hidden;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 650;
+    line-height: 1.5;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.history-card-info > span {
+    flex: 0 0 auto;
+    color: #fff;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+/* Pagination stays below the complete grid, never inside a card. */
+.history-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 9px;
+    width: 100%;
+    margin: 38px 0 0;
+    padding: 0 0 4px;
+}
+
+.history-page-number,
+.history-page-arrow {
+    display: inline-flex;
+    flex: 0 0 37px;
+    align-items: center;
+    justify-content: center;
+    width: 37px;
+    height: 37px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.035);
+    color: #d8d3df;
+    font-size: 12px;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.history-page-number:hover,
+.history-page-arrow:hover {
+    border-color: rgba(200, 162, 255, 0.5);
+    color: #fff;
+}
+
+.history-page-number.active {
+    border-color: #b984ff;
+    background: #b984ff;
+    color: #fff;
+    font-weight: 800;
+    box-shadow: 0 5px 18px rgba(185, 132, 255, 0.23);
+}
+
+.history-page-ellipsis {
+    padding: 0 2px;
+    color: #a9a5b5;
+}
+
+.history-empty {
+    grid-column: 1 / -1;
+    min-width: 0;
+}
+
+/* Smaller desktop / laptop */
+@media (max-width: 1200px) {
+    .history-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 24px 15px;
+    }
+}
+
+/* Tablets */
+@media (max-width: 900px) {
+    .history-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 22px 14px;
+    }
+
+    .history-intro {
+        padding: 26px;
+    }
+}
+
+/* Phones */
+@media (max-width: 600px) {
+    .history-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px 12px;
+    }
+
+    .history-intro {
+        padding: 21px;
+        margin-bottom: 26px;
+    }
+
+    .history-intro h2 {
+        font-size: 21px;
+    }
+
+    .history-section-heading h2 {
+        font-size: 18px;
+    }
+
+    .history-card-info {
+        gap: 5px;
+        padding-top: 8px;
+    }
+
+    .history-card-info h3 {
+        font-size: 11px;
+    }
+
+    .history-card-info > span {
+        font-size: 10px;
+    }
+
+    .history-pagination {
+        gap: 7px;
+        margin-top: 28px;
+    }
+
+    .history-page-number,
+    .history-page-arrow {
+        flex-basis: 34px;
+        width: 34px;
+        height: 34px;
+    }
+}
+
+/* Very narrow phones */
+@media (max-width: 360px) {
+    .history-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+    }
+
+    .history-card-info h3 {
+        font-size: 12px;
+    }
+
+    .history-card-info > span {
+        font-size: 11px;
+    }
+
+    .history-intro {
+        padding: 18px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .history-card,
+    .history-backdrop > img,
+    .history-image-overlay,
+    .history-progress-fill {
+        transition: none;
+    }
+}
