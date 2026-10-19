@@ -1,0 +1,2689 @@
+/* =========================================================
+   PERSIAN OXYGEN
+   DEEP PURPLE CINEMATIC THEME
+   ========================================================= */
+
+html,
+body {
+    background: #181a1d !important;
+    color: #ffffff;
+}
+
+body {
+    margin: 0;
+    padding-top: 80px;
+    overflow-x: hidden;
+}
+
+
+/* =========================================================
+   FIXED HEADER
+   ========================================================= */
+
+#mainNav {
+    position: fixed !important;
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    min-height: 80px;
+    background: #181a1d !important;
+    border: none !important;
+    box-shadow: none !important;
+    z-index: 9999;
+    padding: 0 30px !important;
+}
+
+
+/* =========================================================
+   HEADER CONTAINER
+   ========================================================= */
+
+#mainNav .container {
+    width: 100%;
+    max-width: 1400px;
+    min-height: 80px;
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+
+
+/* =========================================================
+   LOGO
+   ========================================================= */
+
+#mainNav .navbar-brand {
+    margin-right: 42px;
+    font-size: 25px;
+    font-weight: 700;
+    color: #ffffff !important;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+#mainNav .navbar-brand .brand-persian {
+    color: #c8a2ff !important;
+}
+
+#mainNav .navbar-brand .brand-oxygen {
+    color: #ffffff !important;
+}
+
+
+/* =========================================================
+   MAIN NAVIGATION
+   ========================================================= */
+
+#mainNav .navbar-nav {
+    display: flex !important;
+    align-items: center;
+    gap: 8px;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+#mainNav .navbar-nav .nav-item {
+    white-space: nowrap;
+}
+
+#mainNav .navbar-nav .nav-link,
+#mainNav .navbar-nav .nav-link:visited,
+#mainNav .navbar-nav .nav-link:focus {
+    position: relative;
+    padding: 29px 15px 27px 15px !important;
+    color: #ffffff !important;
+    font-family: "Inter", sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    text-decoration: none;
+    text-transform: none !important;
+    transition:
+        color 0.25s ease,
+        text-shadow 0.25s ease;
+}
+
+#mainNav .navbar-nav .nav-link:hover {
+    color: #ffffff !important;
+    text-shadow: 0 0 8px rgba(200, 162, 255, 0.25);
+}
+
+
+/* =========================================================
+   METALLIC MENU UNDERLINE
+   ========================================================= */
+
+#mainNav .navbar-nav .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 15px;
+    right: 15px;
+    bottom: 0;
+    height: 3px;
+    border-radius: 3px 3px 0 0;
+    background: linear-gradient(
+        90deg,
+        #8b5fbf 0%,
+        #ffffff 22%,
+        #e8d9ff 45%,
+        #ffffff 65%,
+        #b77de0 82%,
+        #8b5fbf 100%
+    );
+    box-shadow:
+        0 0 5px rgba(200, 162, 255, 0.45),
+        0 0 10px rgba(255, 255, 255, 0.15);
+    transform: scaleX(0);
+    transform-origin: center;
+    opacity: 0;
+    transition:
+        transform 0.28s ease,
+        opacity 0.28s ease;
+}
+
+#mainNav .navbar-nav .nav-link:hover::after {
+    transform: scaleX(1);
+    opacity: 1;
+}
+
+
+/* =========================================================
+   HEADER ACTION AREA
+   ========================================================= */
+
+#mainNav .navbar-actions {
+    margin-left: auto !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 24px !important;
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+
+/* =========================================================
+   SEARCH
+   ========================================================= */
+
+#mainNav .search-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 190px;
+    height: 38px;
+    margin: 0 !important;
+    border-radius: 20px;
+    background: #1b1029;
+    border: 1px solid #4a2b63;
+    overflow: hidden;
+}
+
+#mainNav .search-input {
+    width: 100%;
+    height: 100%;
+    padding: 0 43px 0 15px;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #ffffff;
+    font-size: 13px;
+}
+
+#mainNav .search-input::placeholder {
+    color: #a79caf;
+}
+
+#mainNav .search-button {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 40px;
+    height: 38px;
+    border: none;
+    background: transparent;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+#mainNav .search-button i {
+    font-size: 14px;
+    color: #ffffff;
+}
+
+#mainNav .search-button:hover {
+    color: #c8a2ff;
+}
+
+#mainNav .search-button:hover i {
+    color: #c8a2ff;
+}
+
+
+/* =========================================================
+   NOTIFICATION
+   ========================================================= */
+
+#mainNav .notification-item {
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+#mainNav .notification-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    color: #ffffff !important;
+    padding: 6px;
+}
+
+#mainNav .notification-link i {
+    font-size: 16px;
+    color: #ffffff;
+    transition:
+        color 0.2s ease,
+        transform 0.2s ease;
+}
+
+#mainNav .notification-link:hover i {
+    color: #c8a2ff;
+    transform: scale(1.08);
+}
+
+
+/* =========================================================
+   PROFILE
+   ========================================================= */
+
+#mainNav .profile-item {
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+#mainNav .profile-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    color: #ffffff !important;
+    padding: 6px;
+}
+
+#mainNav .profile-link i {
+    font-size: 17px;
+    color: #ffffff;
+    transition:
+        color 0.2s ease,
+        transform 0.2s ease;
+}
+
+#mainNav .profile-link:hover i {
+    color: #c8a2ff;
+    transform: scale(1.08);
+}
+
+
+/* =========================================================
+   HEADER SEPARATOR
+   ========================================================= */
+
+#mainNav::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    background: #555b63;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+}
+
+
+/* =========================================================
+   OLD BLOG HERO
+   ========================================================= */
+
+.masthead {
+    display: none !important;
+}
+
+
+/* =========================================================
+   PAGE BACKGROUND
+   ========================================================= */
+
+body {
+    background-color: #181a1d !important;
+}
+
+main {
+    background-color: #181a1d !important;
+}
+
+
+/* =========================================================
+   LINKS
+   ========================================================= */
+
+body a {
+    color: #ffffff;
+}
+
+body a:hover {
+    color: #c8a2ff;
+}
+
+
+/* =========================================================
+   OLD BLOG ELEMENTS
+   ========================================================= */
+
+hr {
+    border-color: #392044 !important;
+}
+
+.post-preview,
+.post-meta,
+.post-subtitle,
+.post-title {
+    color: #ffffff;
+}
+
+
+/* =========================================================
+   NAVBAR COLLAPSE
+   ========================================================= */
+
+#mainNav .navbar-collapse {
+    display: flex !important;
+    align-items: center;
+    width: 100%;
+}
+
+#mainNav .navbar-nav {
+    display: flex !important;
+    align-items: center;
+    gap: 8px;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+#mainNav .navbar-actions {
+    margin-left: auto !important;
+    display: flex !important;
+    align-items: center;
+    gap: 24px !important;
+    padding: 0 !important;
+}
+
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+
+.site-footer {
+    width: 100% !important;
+    margin-top: 60px !important;
+    padding: 25px 30px !important;
+    background: #181a1d !important;
+    border-top: 1px solid #555b63 !important;
+}
+
+
+/* =========================================================
+   FOOTER CONTAINER
+   ========================================================= */
+
+.site-footer .footer-container {
+    width: 100% !important;
+    max-width: 1400px !important;
+    margin: 0 auto !important;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    position: relative;
+}
+
+
+/* =========================================================
+   FOOTER BRAND
+   ========================================================= */
+
+.site-footer .footer-brand {
+    width: 33.333% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    flex: 0 0 33.333% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.site-footer .footer-brand a {
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: 23px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    color: #ffffff !important;
+}
+
+.site-footer .footer-brand .brand-persian {
+    color: #c8a2ff !important;
+}
+
+.site-footer .footer-brand .brand-oxygen {
+    color: #ffffff !important;
+}
+
+
+/* =========================================================
+   FOOTER SOCIAL
+   ========================================================= */
+
+.site-footer .footer-social {
+    width: 33.333% !important;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 18px !important;
+    flex: 0 0 33.333% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.site-footer .footer-social a {
+    width: 36px !important;
+    height: 36px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex: 0 0 36px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border-radius: 50%;
+    color: #ffffff !important;
+    text-decoration: none;
+    background: #1b1029;
+    border: 1px solid #4a2b63;
+    transition:
+        color 0.25s ease,
+        border-color 0.25s ease,
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.site-footer .footer-social a i {
+    font-size: 14px;
+}
+
+.site-footer .footer-social a:hover {
+    color: #c8a2ff !important;
+    border-color: #8b5fbf;
+    transform: translateY(-2px);
+    box-shadow: 0 0 10px rgba(200, 162, 255, 0.2);
+}
+
+
+/* =========================================================
+   TIKTOK ICON
+   ========================================================= */
+
+.site-footer .tiktok-icon {
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1;
+    color: #ffffff;
+}
+
+.site-footer .footer-social a:hover .tiktok-icon {
+    color: #c8a2ff;
+}
+
+
+/* =========================================================
+   X LOGO
+   ========================================================= */
+
+.site-footer .x-logo {
+    width: 15px;
+    height: 15px;
+    display: block;
+    fill: #ffffff;
+    transition:
+        fill 0.25s ease,
+        transform 0.25s ease;
+}
+
+.site-footer .footer-social a:hover .x-logo {
+    fill: #c8a2ff;
+    transform: scale(1.08);
+}
+
+
+/* =========================================================
+   FOOTER COPYRIGHT
+   ========================================================= */
+
+.site-footer .footer-copy {
+    width: 33.333% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    flex: 0 0 33.333% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    color: #7b7083;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+
+/* =========================================================
+   PERSIAN OXYGEN HOMEPAGE
+   ========================================================= */
+
+.oxygen-home {
+    width: 100%;
+    min-height: 100vh;
+    background: #181a1d !important;
+    color: #ffffff;
+}
+
+
+/* =========================================================
+   HERO WRAPPER
+   ========================================================= */
+
+.oxygen-hero-wrapper {
+    position: relative;
+    width: 100%;
+    margin-top: 35px;
+    padding-bottom: 45px;
+    min-height: 500px;
+}
+
+
+/* =========================================================
+   MAIN HERO
+   ========================================================= */
+
+.oxygen-hero {
+    position: relative;
+    width: 88%;
+    max-width: 1250px;
+    height: 500px;
+    margin: 0 auto;
+    overflow: hidden;
+    border-radius: 22px;
+    background: #160b22;
+    z-index: 5;
+}
+
+
+/* =========================================================
+   HERO SLIDES
+   ========================================================= */
+
+.oxygen-hero-slide {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    border-radius: 22px;
+    overflow: hidden;
+    z-index: 1;
+    transition:
+        opacity 0.55s ease,
+        visibility 0.55s ease;
+}
+
+
+/* =========================================================
+   ACTIVE HERO SLIDE
+   ========================================================= */
+
+.oxygen-hero-slide.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    z-index: 2;
+}
+
+
+/* =========================================================
+   HERO BACKGROUND
+   ========================================================= */
+
+.oxygen-hero-background {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    transform: scale(1.01);
+    z-index: 1;
+}
+
+
+/* =========================================================
+   HERO OVERLAY
+   ========================================================= */
+
+.oxygen-hero-overlay {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background:
+        linear-gradient(
+            to right,
+            rgba(22, 11, 34, 0.98) 0%,
+            rgba(22, 11, 34, 0.78) 30%,
+            rgba(22, 11, 34, 0.30) 65%,
+            rgba(22, 11, 34, 0.05) 100%
+        ),
+        linear-gradient(
+            to top,
+            #160b22 0%,
+            rgba(22, 11, 34, 0.65) 18%,
+            transparent 50%
+        );
+    z-index: 2;
+}
+
+
+/* =========================================================
+   HERO CONTENT
+   ========================================================= */
+
+.oxygen-hero-content {
+    position: absolute;
+    left: 6%;
+    bottom: 85px;
+    width: 520px;
+    max-width: 55%;
+    z-index: 3;
+}
+
+
+/* =========================================================
+   HERO TITLE
+   ========================================================= */
+
+.oxygen-hero-title {
+    margin: 0 0 16px;
+    font-size: 52px;
+    line-height: 1.05;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+
+/* =========================================================
+   HERO META
+   ========================================================= */
+
+.oxygen-hero-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 18px;
+    font-size: 15px;
+    color: #d6dbe2;
+}
+
+.oxygen-hero-stars {
+    display: inline-flex;
+    align-items: center;
+}
+
+
+/* =========================================================
+   HERO DESCRIPTION
+   ========================================================= */
+
+.oxygen-hero-description {
+    margin: 0 0 25px;
+    max-width: 500px;
+    font-size: 16px;
+    line-height: 1.65;
+    color: #d0d6df;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-height: calc(1.65em * 2);
+}
+
+
+/* =========================================================
+   HERO BUTTONS
+   ========================================================= */
+
+.oxygen-hero-buttons {
+    display: flex;
+    gap: 12px;
+}
+
+
+/* =========================================================
+   HERO SIDE PREVIEWS
+   ========================================================= */
+
+.oxygen-hero-side {
+    position: absolute;
+    top: 0;
+    height: 500px;
+    width: 150px;
+    border-radius: 18px;
+    overflow: hidden;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 0.48;
+    filter:
+        blur(4px)
+        brightness(0.55);
+    z-index: 2;
+    transition:
+        opacity 0.35s ease,
+        filter 0.35s ease,
+        transform 0.35s ease,
+        background-image 0.25s ease;
+}
+
+.oxygen-hero-side::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(
+            to right,
+            rgba(22, 11, 34, 0.72),
+            rgba(22, 11, 34, 0.25)
+        );
+}
+
+
+/* =========================================================
+   LEFT SIDE PREVIEW
+   ========================================================= */
+
+.oxygen-hero-side-prev {
+    right: calc(50% + min(44vw, 625px) + 14px);
+}
+
+
+/* =========================================================
+   RIGHT SIDE PREVIEW
+   ========================================================= */
+
+.oxygen-hero-side-next {
+    left: calc(50% + min(44vw, 625px) + 14px);
+}
+
+
+/* =========================================================
+   SIDE PREVIEW HOVER
+   ========================================================= */
+
+.oxygen-hero-side:hover {
+    opacity: 0.62;
+    filter:
+        blur(3px)
+        brightness(0.65);
+    transform: scale(0.98);
+}
+
+
+/* =========================================================
+   HERO ARROWS
+   ========================================================= */
+
+.oxygen-hero-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 20;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.06);
+    color: #ffffff;
+    font-size: 38px;
+    font-family: Arial, sans-serif;
+    font-weight: 300;
+    line-height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    opacity: 0.72;
+    transition:
+        background 0.25s ease,
+        opacity 0.25s ease,
+        transform 0.25s ease,
+        border-color 0.25s ease;
+}
+
+
+/* =========================================================
+   LEFT ARROW
+   ========================================================= */
+
+.oxygen-hero-arrow-left {
+    left: calc(50% - min(44vw, 625px) - 58px);
+}
+
+
+/* =========================================================
+   RIGHT ARROW
+   ========================================================= */
+
+.oxygen-hero-arrow-right {
+    right: calc(50% - min(44vw, 625px) - 58px);
+}
+
+
+/* =========================================================
+   ARROW HOVER
+   ========================================================= */
+
+.oxygen-hero-arrow:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.35);
+    opacity: 1;
+    transform:
+        translateY(-50%)
+        scale(1.08);
+}
+
+
+/* =========================================================
+   HERO INDICATORS
+   ========================================================= */
+
+.oxygen-hero-indicators {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%);
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 20px;
+}
+
+
+/* =========================================================
+   HERO DOT
+   ========================================================= */
+
+.oxygen-hero-dot {
+    width: 7px;
+    height: 7px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.28);
+    cursor: pointer;
+    transition:
+        width 0.25s ease,
+        background 0.25s ease,
+        transform 0.25s ease;
+}
+
+
+/* =========================================================
+   HERO DOT HOVER
+   ========================================================= */
+
+.oxygen-hero-dot:hover {
+    background: rgba(255, 255, 255, 0.65);
+    transform: scale(1.15);
+}
+
+
+/* =========================================================
+   ACTIVE HERO DOT
+   ========================================================= */
+
+.oxygen-hero-dot.active {
+    width: 24px;
+    border-radius: 10px;
+    background: #ffffff;
+}
+
+
+/* =========================================================
+   HERO BUTTON
+   ========================================================= */
+
+.oxygen-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 135px;
+    height: 48px;
+    padding: 0 24px;
+    box-sizing: border-box;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.18);
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    box-shadow:
+        0 6px 20px rgba(0, 0, 0, 0.25);
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+    transition:
+        background 0.25s ease,
+        border-color 0.25s ease,
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+
+/* =========================================================
+   PLAY BUTTON
+   ========================================================= */
+
+.oxygen-btn-play {
+    background: rgba(0, 0, 0, 0.18);
+    color: #ffffff !important;
+}
+
+
+/* =========================================================
+   MY LIST BUTTON
+   ========================================================= */
+
+.oxygen-btn-list {
+    background: rgba(0, 0, 0, 0.18);
+    color: #ffffff !important;
+}
+
+
+/* =========================================================
+   BUTTON HOVER
+   ========================================================= */
+
+.oxygen-btn:hover {
+    background: rgba(0, 0, 0, 0.38);
+    color: #ffffff !important;
+    border-color: rgba(255, 255, 255, 0.55);
+    transform: translateY(-2px);
+    box-shadow:
+        0 10px 28px rgba(0, 0, 0, 0.35);
+    text-decoration: none;
+}
+
+
+/* =========================================================
+   MOVIE SECTIONS
+   ========================================================= */
+
+.oxygen-section {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 30px 6% 50px;
+    background: #181a1d !important;
+}
+
+
+/* =========================================================
+   SECTION HEADER
+   ========================================================= */
+
+.oxygen-section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.oxygen-section-header h2 {
+    margin: 0;
+    font-size: 24px;
+    line-height: 1.2;
+    font-weight: 600;
+    color: #ffffff;
+    text-transform: none;
+}
+
+
+/* =========================================================
+   MOVIE ROW
+   ========================================================= */
+
+.oxygen-movie-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 3px 2px 14px;
+    scroll-behavior: smooth;
+}
+
+
+/* =========================================================
+   MOVIE ROW SCROLLBAR
+   ========================================================= */
+
+.oxygen-movie-row::-webkit-scrollbar {
+    height: 6px;
+}
+
+.oxygen-movie-row::-webkit-scrollbar-track {
+    background: #111315;
+    border-radius: 10px;
+}
+
+.oxygen-movie-row::-webkit-scrollbar-thumb {
+    background: #3b4047;
+    border-radius: 10px;
+}
+
+.oxygen-movie-row::-webkit-scrollbar-thumb:hover {
+    background: #5a6069;
+}
+
+
+/* =========================================================
+   MOVIE CARD
+   ========================================================= */
+
+.oxygen-movie-card {
+    position: relative;
+    flex: 0 0 190px;
+    min-width: 0;
+    background: transparent;
+    overflow: visible;
+}
+
+
+/* =========================================================
+   MOVIE CARD LINK
+   ========================================================= */
+
+.oxygen-movie-card > a {
+    display: block;
+    width: 100%;
+    color: #ffffff !important;
+    text-decoration: none !important;
+}
+
+
+/* =========================================================
+   MOVIE POSTER WRAPPER EFFECT
+   ========================================================= */
+
+.oxygen-movie-card img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    display: block;
+    border-radius: 8px;
+    background: #1b1029;
+    box-shadow:
+        0 8px 22px rgba(0, 0, 0, 0.22);
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+
+/* =========================================================
+   MOVIE CARD HOVER
+   ========================================================= */
+
+.oxygen-movie-card:hover img {
+    transform: translateY(-4px) scale(1.025);
+    box-shadow:
+        0 14px 30px rgba(0, 0, 0, 0.38);
+}
+
+
+/* =========================================================
+   MOVIE INFO
+   ========================================================= */
+
+.oxygen-movie-info {
+    position: static;
+    padding: 12px 2px 0;
+}
+
+
+/* =========================================================
+   MOVIE TITLE
+   ========================================================= */
+
+.oxygen-movie-info h3 {
+    margin: 0 0 7px;
+    font-size: 15px;
+    line-height: 1.35;
+    font-weight: 600;
+    color: #ffffff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+
+/* =========================================================
+   MOVIE META
+   ========================================================= */
+
+.oxygen-movie-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 8px;
+    font-size: 12px;
+    line-height: 1.2;
+    color: #aeb4bd;
+    white-space: nowrap;
+}
+
+
+/* =========================================================
+   MOVIE YEAR
+   ========================================================= */
+
+.oxygen-movie-year {
+    color: #aeb4bd;
+    white-space: nowrap;
+}
+
+
+/* =========================================================
+   CONTENT TYPE
+   ========================================================= */
+
+.oxygen-content-type {
+    color: #aeb4bd;
+    white-space: nowrap;
+}
+
+
+/* =========================================================
+   RATING
+   ========================================================= */
+
+.oxygen-rating {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+
+/* =========================================================
+   STARS
+   ========================================================= */
+
+.oxygen-stars {
+    position: relative;
+    display: inline-block;
+    width: 75px;
+    height: 16px;
+    font-size: 14px;
+    line-height: 1;
+    letter-spacing: 1px;
+    flex-shrink: 0;
+}
+
+
+/* =========================================================
+   STAR LAYERS
+   ========================================================= */
+
+.oxygen-stars-empty,
+.oxygen-stars-filled {
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 16px;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+
+/* =========================================================
+   EMPTY STARS
+   ========================================================= */
+
+.oxygen-stars-empty {
+    color: #62666d;
+}
+
+
+/* =========================================================
+   FILLED STARS
+   ========================================================= */
+
+.oxygen-stars-filled {
+    color: #f5c518;
+}
+
+
+/* =========================================================
+   RATING NUMBER
+   ========================================================= */
+
+.oxygen-rating-number {
+    color: #d0d4da;
+    font-size: 12px;
+}
+
+
+/* =========================================================
+   POPULAR GENRES
+   ========================================================= */
+
+.oxygen-movie-card.genre-card {
+    flex: 0 0 190px;
+    height: 280px;
+    border-radius: 8px;
+    background:
+        linear-gradient(
+            145deg,
+            #241334 0%,
+            #1b1029 50%,
+            #10091a 100%
+        );
+    border: 1px solid #4a2b63;
+    overflow: hidden;
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.oxygen-movie-card.genre-card:hover {
+    transform: translateY(-4px);
+    border-color: #8b5fbf;
+    box-shadow:
+        0 14px 30px rgba(0, 0, 0, 0.32),
+        0 0 18px rgba(139, 95, 191, 0.12);
+}
+
+.oxygen-movie-card.genre-card > a {
+    width: 100%;
+    height: 100%;
+}
+
+.oxygen-genre-content {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+    box-sizing: border-box;
+    text-align: center;
+    background:
+        radial-gradient(
+            circle at center,
+            rgba(200, 162, 255, 0.10) 0%,
+            rgba(200, 162, 255, 0.03) 35%,
+            transparent 70%
+        );
+}
+
+.oxygen-genre-content h3 {
+    margin: 0;
+    color: #ffffff;
+    font-size: 21px;
+    line-height: 1.25;
+    font-weight: 600;
+    text-transform: none;
+}
+
+
+/* =========================================================
+   EMPTY STATE
+   ========================================================= */
+
+.oxygen-movie-row > p {
+    margin: 0;
+    padding: 18px 0;
+    color: #7f8792;
+    font-size: 14px;
+}
+
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 1100px) {
+
+    #mainNav {
+        padding: 0 15px !important;
+    }
+
+    #mainNav .container {
+        min-height: 70px;
+    }
+
+    #mainNav .navbar-brand {
+        margin-right: 15px;
+        font-size: 21px;
+    }
+
+    #mainNav .navbar-actions {
+        margin-left: 15px !important;
+        gap: 14px !important;
+    }
+
+    #mainNav .search-box {
+        width: 150px;
+    }
+
+
+    /* HERO */
+
+    .oxygen-hero {
+        width: 90%;
+    }
+
+    .oxygen-hero-side {
+        width: 75px;
+        opacity: 0.35;
+        filter:
+            blur(4px)
+            brightness(0.50);
+    }
+
+    .oxygen-hero-arrow-left {
+        left: 4%;
+    }
+
+    .oxygen-hero-arrow-right {
+        right: 4%;
+    }
+
+    .oxygen-hero-content {
+        max-width: 60%;
+    }
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 768px) {
+
+    body {
+        padding-top: 70px;
+    }
+
+
+    /* HEADER */
+
+    #mainNav {
+        padding: 0 15px !important;
+    }
+
+    #mainNav .container {
+        min-height: 70px;
+    }
+
+
+    /* HERO WRAPPER */
+
+    .oxygen-hero-wrapper {
+        margin-top: 20px;
+        padding-bottom: 35px;
+        min-height: 580px;
+    }
+
+
+    /* HERO */
+
+    .oxygen-hero {
+        width: calc(100% - 30px);
+        height: 580px;
+        border-radius: 18px;
+    }
+
+
+    /* SIDE PREVIEWS */
+
+    .oxygen-hero-side {
+        display: none;
+    }
+
+
+    /* MOBILE ARROWS */
+
+    .oxygen-hero-arrow {
+        width: 42px;
+        height: 42px;
+        font-size: 32px;
+    }
+
+    .oxygen-hero-arrow-left {
+        left: 20px;
+    }
+
+    .oxygen-hero-arrow-right {
+        right: 20px;
+    }
+
+
+    /* HERO CONTENT */
+
+    .oxygen-hero-content {
+        left: 25px;
+        right: 25px;
+        bottom: 55px;
+        width: auto;
+        max-width: none;
+    }
+
+
+    /* HERO TITLE */
+
+    .oxygen-hero-title {
+        font-size: 38px;
+    }
+
+
+    /* HERO META */
+
+    .oxygen-hero-meta {
+        font-size: 14px;
+        gap: 8px;
+    }
+
+
+    /* HERO DESCRIPTION */
+
+    .oxygen-hero-description {
+        font-size: 14px;
+        line-height: 1.55;
+    }
+
+
+    /* HERO BUTTONS */
+
+    .oxygen-hero-buttons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+
+    /* SECTION */
+
+    .oxygen-section {
+        padding-left: 25px;
+        padding-right: 25px;
+    }
+
+
+    /* MOVIE CARD */
+
+    .oxygen-movie-card {
+        flex: 0 0 155px;
+    }
+
+    .oxygen-movie-card img {
+        height: 230px;
+    }
+
+
+    /* GENRE CARD */
+
+    .oxygen-movie-card.genre-card {
+        flex: 0 0 155px;
+        height: 230px;
+    }
+
+    .oxygen-genre-content h3 {
+        font-size: 18px;
+    }
+
+
+    /* FOOTER */
+
+    .site-footer .footer-container {
+        flex-direction: column !important;
+        gap: 20px !important;
+    }
+
+    .site-footer .footer-brand,
+    .site-footer .footer-social,
+    .site-footer .footer-copy {
+        width: 100% !important;
+        flex: none !important;
+        justify-content: center !important;
+    }
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+   ========================================================= */
+
+@media (max-width: 480px) {
+
+    .oxygen-hero {
+        height: 540px;
+    }
+
+    .oxygen-hero-title {
+        font-size: 32px;
+    }
+
+    .oxygen-hero-meta {
+        font-size: 13px;
+        gap: 7px;
+    }
+
+    .oxygen-hero-description {
+        font-size: 13px;
+        line-height: 1.55;
+    }
+
+    .oxygen-hero-buttons {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .oxygen-btn {
+        min-width: 0;
+        padding: 10px 18px;
+        font-size: 14px;
+    }
+
+    .oxygen-section-header h2 {
+        font-size: 21px;
+    }
+
+    .oxygen-movie-card {
+        flex: 0 0 145px;
+    }
+
+    .oxygen-movie-card img {
+        height: 215px;
+    }
+
+    .oxygen-movie-card.genre-card {
+        flex: 0 0 145px;
+        height: 215px;
+    }
+}
+
+
+/* =========================================================
+   PERSIAN OXYGEN
+   LIVE SEARCH
+   ========================================================= */
+
+#mainNav .oxygen-search-wrapper {
+    position: relative;
+    width: 190px;
+    flex: 0 0 190px;
+    z-index: 10050;
+}
+
+
+/* =========================================================
+   SEARCH BOX
+   ========================================================= */
+
+#mainNav .oxygen-search-wrapper .search-box {
+    width: 100%;
+    position: relative;
+}
+
+
+/* =========================================================
+   SEARCH PANEL
+   ========================================================= */
+
+#mainNav .oxygen-search-panel {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 0;
+    width: 100%;
+    max-height: 420px;
+    box-sizing: border-box;
+    padding: 8px;
+    background: rgba(22, 11, 34, 0.97);
+    border: 1px solid #4a2b63;
+    border-radius: 14px;
+    box-shadow:
+        0 18px 45px rgba(0, 0, 0, 0.45),
+        0 0 20px rgba(200, 162, 255, 0.08);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    overflow-y: auto;
+    z-index: 10050;
+}
+
+
+#mainNav .oxygen-search-panel[hidden] {
+    display: none;
+}
+
+
+/* =========================================================
+   SCROLLBAR
+   ========================================================= */
+
+#mainNav .oxygen-search-panel::-webkit-scrollbar {
+    width: 5px;
+}
+
+#mainNav .oxygen-search-panel::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+#mainNav .oxygen-search-panel::-webkit-scrollbar-thumb {
+    background: rgba(200, 162, 255, 0.35);
+    border-radius: 10px;
+}
+
+
+/* =========================================================
+   RESULTS
+   ========================================================= */
+
+#mainNav .oxygen-search-results {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+
+/* =========================================================
+   RESULT ITEM
+   ========================================================= */
+
+#mainNav .oxygen-search-result {
+    display: flex;
+    align-items: flex-start;
+    width: 100%;
+    box-sizing: border-box;
+    gap: 9px;
+    padding: 8px;
+    border-radius: 10px;
+    color: #ffffff;
+    text-decoration: none;
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease;
+}
+
+
+#mainNav .oxygen-search-result:hover,
+#mainNav .oxygen-search-result:focus {
+    background: rgba(200, 162, 255, 0.09);
+    outline: none;
+    transform: translateX(1px);
+}
+
+
+/* =========================================================
+   POSTER
+   ========================================================= */
+
+#mainNav .oxygen-search-poster,
+#mainNav .oxygen-search-poster-placeholder {
+    width: 42px;
+    height: 62px;
+    min-width: 42px;
+    flex: 0 0 42px;
+    border-radius: 6px;
+    object-fit: cover;
+    background: #1b1029;
+    border: 1px solid rgba(
+        255,
+        255,
+        255,
+        0.08
+    );
+}
+
+
+#mainNav .oxygen-search-poster-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #94879e;
+    font-size: 14px;
+}
+
+
+/* =========================================================
+   RESULT INFO
+   ========================================================= */
+
+#mainNav .oxygen-search-result-info {
+    min-width: 0;
+    flex: 1;
+    padding-top: 1px;
+}
+
+
+/* =========================================================
+   TITLE
+   ========================================================= */
+
+#mainNav .oxygen-search-result-title {
+    color: #ffffff;
+    font-size: 12.5px;
+    font-weight: 700;
+    line-height: 1.35;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-bottom: 4px;
+}
+
+
+/* =========================================================
+   TYPE + YEAR
+   ========================================================= */
+
+#mainNav .oxygen-search-result-meta {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    color: #a79caf;
+    font-size: 10.5px;
+    font-weight: 400;
+    line-height: 1.3;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+
+#mainNav .oxygen-search-result-dash {
+    color: #81758c;
+}
+
+
+/* =========================================================
+   RATING
+   ========================================================= */
+
+#mainNav .oxygen-search-result-rating {
+    margin-top: 4px;
+    color: #b3a8bb;
+    font-size: 10.5px;
+    font-weight: 400;
+    line-height: 1.2;
+}
+
+
+/* =========================================================
+   LOADING
+   ========================================================= */
+
+#mainNav .oxygen-search-loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 55px;
+    color: #a79caf;
+    font-size: 11px;
+}
+
+
+#mainNav .oxygen-search-spinner {
+    width: 13px;
+    height: 13px;
+    border: 2px solid rgba(
+        200,
+        162,
+        255,
+        0.22
+    );
+    border-top-color: #c8a2ff;
+    border-radius: 50%;
+    animation:
+        oxygenSearchSpin
+        0.75s linear infinite;
+}
+
+
+@keyframes oxygenSearchSpin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* =========================================================
+   EMPTY
+   ========================================================= */
+
+#mainNav .oxygen-search-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 100px;
+    padding: 12px;
+    box-sizing: border-box;
+    color: #a79caf;
+    font-size: 11px;
+    text-align: center;
+}
+
+
+#mainNav .oxygen-search-empty-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: rgba(
+        200,
+        162,
+        255,
+        0.10
+    );
+    color: #c8a2ff;
+    font-size: 12px;
+}
+
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 1100px) {
+
+    #mainNav .oxygen-search-wrapper {
+        width: 150px;
+        flex-basis: 150px;
+    }
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 768px) {
+
+    #mainNav .oxygen-search-wrapper {
+        width: 160px;
+        flex-basis: 160px;
+        max-width: 42vw;
+    }
+
+    #mainNav .oxygen-search-panel {
+        top: calc(100% + 8px);
+        max-height: 55vh;
+        padding: 6px;
+        border-radius: 12px;
+    }
+
+    #mainNav .oxygen-search-result {
+        gap: 8px;
+        padding: 7px;
+    }
+
+    #mainNav .oxygen-search-poster,
+    #mainNav .oxygen-search-poster-placeholder {
+        width: 38px;
+        height: 56px;
+        min-width: 38px;
+        flex-basis: 38px;
+    }
+
+    #mainNav .oxygen-search-result-title {
+        font-size: 11.5px;
+    }
+
+    #mainNav .oxygen-search-result-meta,
+    #mainNav .oxygen-search-result-rating {
+        font-size: 10px;
+    }
+}
+
+
+/* =========================================================
+   SMALL PHONES
+   ========================================================= */
+
+@media (max-width: 480px) {
+
+    #mainNav .oxygen-search-wrapper {
+        width: 145px;
+        flex-basis: 145px;
+        max-width: 45vw;
+    }
+
+    #mainNav .oxygen-search-panel {
+        max-height: 50vh;
+    }
+
+    #mainNav .oxygen-search-poster,
+    #mainNav .oxygen-search-poster-placeholder {
+        width: 35px;
+        height: 52px;
+        min-width: 35px;
+        flex-basis: 35px;
+    }
+
+    #mainNav .oxygen-search-result {
+        gap: 7px;
+        padding: 6px;
+    }
+
+    #mainNav .oxygen-search-result-title {
+        font-size: 11px;
+    }
+}
+
+
+/* =========================================================
+   PERSIAN OXYGEN
+   MY LIST LOGIN MODAL
+   ========================================================= */
+
+
+/* =========================================================
+   FULL SCREEN OVERLAY
+   ========================================================= */
+
+.oxygen-my-list-overlay {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    box-sizing: border-box;
+    background: rgba(12, 6, 20, 0.72);
+    backdrop-filter: blur(9px);
+    -webkit-backdrop-filter: blur(9px);
+    z-index: 20000;
+    animation:
+        oxygenMyListOverlayIn
+        0.25s ease forwards;
+}
+
+
+.oxygen-my-list-overlay[hidden] {
+    display: none;
+}
+
+
+/* =========================================================
+   MAIN CARD
+   ========================================================= */
+
+.oxygen-my-list-modal {
+    position: relative;
+    width: min(460px, 92vw);
+    min-height: 270px;
+    padding: 22px;
+    box-sizing: border-box;
+    border-radius: 26px;
+    background: #a875e8;
+    box-shadow:
+        0 25px 70px rgba(0, 0, 0, 0.50),
+        0 0 45px rgba(168, 117, 232, 0.25);
+    overflow: visible;
+    animation:
+        oxygenMyListModalIn
+        0.35s ease forwards;
+}
+
+
+/* =========================================================
+   INNER WHITE CARD
+   ========================================================= */
+
+.oxygen-my-list-inner {
+    position: relative;
+    width: 100%;
+    min-height: 220px;
+    margin-top: 24px;
+    padding: 38px 42px 32px 42px;
+    box-sizing: border-box;
+    background: #ffffff;
+    border-radius: 20px;
+    box-shadow:
+        0 10px 25px rgba(50, 20, 80, 0.12);
+    z-index: 2;
+}
+
+
+/* =========================================================
+   CONTENT
+   ========================================================= */
+
+.oxygen-my-list-content {
+    position: relative;
+    z-index: 3;
+    text-align: center;
+}
+
+.oxygen-my-list-content h2 {
+    margin: 0 0 13px 0;
+    color: #2c2038;
+    font-size: 23px;
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+.oxygen-my-list-content p {
+    margin: 0 auto 22px auto;
+    max-width: 315px;
+    color: #77727d;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.7;
+}
+
+
+/* =========================================================
+   SIGN IN BUTTON
+   ========================================================= */
+
+.oxygen-my-list-login-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 110px;
+    min-height: 38px;
+    padding: 0 22px;
+    box-sizing: border-box;
+    border-radius: 20px;
+    background: #9b63dc;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.oxygen-my-list-login-button:hover {
+    background: #8750c9;
+    color: #ffffff;
+    text-decoration: none;
+    transform: translateY(-1px);
+    box-shadow:
+        0 7px 18px rgba(139, 82, 204, 0.25);
+}
+
+
+/* =========================================================
+   ENVELOPE
+   ========================================================= */
+
+.oxygen-my-list-envelope {
+    position: absolute;
+    top: 17px;
+    right: 25px;
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #6f36b5;
+    font-size: 27px;
+    z-index: 6;
+}
+
+.oxygen-my-list-envelope i {
+    font-size: 27px;
+}
+
+
+/* =========================================================
+   ENVELOPE CHECK
+   ========================================================= */
+
+.oxygen-my-list-envelope-check {
+    position: absolute;
+    right: -4px;
+    bottom: -1px;
+    width: 14px;
+    height: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    border: 2px solid #6f36b5;
+    border-radius: 50%;
+    background: transparent;
+    color: #6f36b5;
+    font-size: 6px;
+}
+
+.oxygen-my-list-envelope-check i {
+    font-size: 6px;
+}
+
+
+/* =========================================================
+   HEART DECORATIONS
+   ========================================================= */
+
+.oxygen-my-list-heart {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #c8a2ff;
+    color: #ffffff;
+    z-index: 5;
+    box-shadow:
+        0 7px 20px rgba(91, 44, 144, 0.18);
+}
+
+.oxygen-my-list-heart i {
+    color: #ffffff;
+}
+
+
+/* =========================================================
+   LARGE HEART
+   ========================================================= */
+
+.oxygen-my-list-heart-large {
+    left: -18px;
+    top: 94px;
+    width: 43px;
+    height: 43px;
+    font-size: 17px;
+}
+
+
+/* =========================================================
+   MEDIUM HEART
+   ========================================================= */
+
+.oxygen-my-list-heart-medium {
+    left: -5px;
+    top: 52px;
+    width: 31px;
+    height: 31px;
+    font-size: 12px;
+}
+
+
+/* =========================================================
+   SMALL HEART
+   ========================================================= */
+
+.oxygen-my-list-heart-small {
+    left: 18px;
+    bottom: 28px;
+    width: 20px;
+    height: 20px;
+    font-size: 8px;
+}
+
+
+/* =========================================================
+   SOFT DECORATIVE GLOW
+   ========================================================= */
+
+.oxygen-my-list-modal::before {
+    content: "";
+    position: absolute;
+    left: -38px;
+    bottom: 20px;
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+    filter: blur(22px);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.oxygen-my-list-modal::after {
+    content: "";
+    position: absolute;
+    right: -35px;
+    top: 65px;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.07);
+    filter: blur(25px);
+    pointer-events: none;
+    z-index: 1;
+}
+
+
+/* =========================================================
+   ANIMATIONS
+   ========================================================= */
+
+@keyframes oxygenMyListOverlayIn {
+
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes oxygenMyListModalIn {
+
+    from {
+        opacity: 0;
+        transform:
+            translateY(18px)
+            scale(0.96);
+    }
+
+    to {
+        opacity: 1;
+        transform:
+            translateY(0)
+            scale(1);
+    }
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 600px) {
+
+    .oxygen-my-list-overlay {
+        padding: 16px;
+    }
+
+    .oxygen-my-list-modal {
+        width: min(390px, 94vw);
+        min-height: 250px;
+        padding: 17px;
+        border-radius: 22px;
+    }
+
+    .oxygen-my-list-inner {
+        min-height: 215px;
+        margin-top: 20px;
+        padding:
+            36px
+            28px
+            27px
+            28px;
+        border-radius: 17px;
+    }
+
+    .oxygen-my-list-content h2 {
+        font-size: 20px;
+    }
+
+    .oxygen-my-list-content p {
+        max-width: 275px;
+        font-size: 12px;
+        line-height: 1.65;
+    }
+
+    .oxygen-my-list-envelope {
+        top: 13px;
+        right: 19px;
+    }
+
+    .oxygen-my-list-heart-large {
+        left: -12px;
+        top: 82px;
+        width: 37px;
+        height: 37px;
+        font-size: 15px;
+    }
+
+    .oxygen-my-list-heart-medium {
+        left: 0;
+        top: 45px;
+        width: 27px;
+        height: 27px;
+        font-size: 10px;
+    }
+
+    .oxygen-my-list-heart-small {
+        left: 17px;
+        bottom: 24px;
+        width: 18px;
+        height: 18px;
+        font-size: 7px;
+    }
+}
+
+
+/* =========================================================
+   VERY SMALL PHONES
+   ========================================================= */
+
+@media (max-width: 380px) {
+
+    .oxygen-my-list-modal {
+        width: 94vw;
+        padding: 13px;
+    }
+
+    .oxygen-my-list-inner {
+        padding:
+            32px
+            20px
+            24px
+            20px;
+    }
+
+    .oxygen-my-list-content h2 {
+        font-size: 18px;
+    }
+
+    .oxygen-my-list-content p {
+        font-size: 11.5px;
+    }
+}
+
+
+/* =========================================================
+   HOME SECTION ARROW
+   ========================================================= */
+
+.oxygen-section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.oxygen-section-arrow {
+    width: 38px;
+    height: 38px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: 50%;
+    color: #ffffff;
+    background: #9b67e7;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1;
+    text-decoration: none;
+    transition:
+        transform 0.25s ease,
+        background 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.oxygen-section-arrow:hover {
+    color: #ffffff;
+    background: #b17bf3;
+    transform: translateX(4px);
+    box-shadow:
+        0 6px 18px
+        rgba(155, 103, 231, 0.30);
+}
+
+
+/* =========================================================
+   PERSIAN OXYGEN
+   GLOBAL PAGE LAYOUT
+   ========================================================= */
+
+html,
+body {
+    min-height: 100%;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+body > nav {
+    flex-shrink: 0;
+}
+
+body > footer.site-footer {
+    margin-top: auto;
+    flex-shrink: 0;
+}
+
+
+/* =========================================================
+   POPULAR GENRES - HORIZONTAL SLIDER
+   ========================================================= */
+
+.oxygen-genre-slider-wrapper {
+    position: relative;
+    width: 100%;
+    display: flex;
+    align-items: center;
+}
+
+.oxygen-genre-slider {
+    display: flex;
+    gap: 18px;
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    padding: 8px 4px 14px;
+}
+
+.oxygen-genre-slider::-webkit-scrollbar {
+    display: none;
+}
+
+
+/* =========================================================
+   GENRE CARD
+   ========================================================= */
+
+.oxygen-home-genre-card {
+    position: relative;
+    flex: 0 0 145px;
+    width: 145px;
+    height: 205px;
+    overflow: hidden;
+    border-radius: 16px;
+    background: #1b1029;
+    border: 1px solid rgba(200, 162, 255, 0.15);
+    text-decoration: none;
+    transition:
+        transform 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.oxygen-home-genre-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(200, 162, 255, 0.65);
+    box-shadow:
+        0 12px 30px rgba(0, 0, 0, 0.45),
+        0 0 20px rgba(200, 162, 255, 0.12);
+}
+
+
+/* =========================================================
+   FIRST MOVIE IMAGE
+   ========================================================= */
+
+.oxygen-home-genre-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.35s ease;
+}
+
+.oxygen-home-genre-card:hover .oxygen-home-genre-image {
+    transform: scale(1.06);
+}
+
+
+/* =========================================================
+   PLACEHOLDER
+   ========================================================= */
+
+.oxygen-home-genre-placeholder {
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(
+            135deg,
+            #1b1029,
+            #2a1640
+        );
+}
+
+
+/* =========================================================
+   DARK OVERLAY
+   ========================================================= */
+
+.oxygen-home-genre-overlay {
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(
+            to bottom,
+            rgba(5, 10, 20, 0.12) 0%,
+            rgba(5, 10, 20, 0.22) 40%,
+            rgba(5, 10, 20, 0.58) 70%,
+            rgba(5, 10, 20, 0.82) 100%
+        );
+}
+
+
+/* =========================================================
+   GENRE NAME - CENTER OF IMAGE
+   ========================================================= */
+
+.oxygen-home-genre-title {
+    position: absolute;
+    z-index: 3;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90%;
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: 800;
+    line-height: 1.25;
+    text-align: center;
+    text-shadow:
+        0 2px 5px rgba(0, 0, 0, 0.95),
+        0 4px 14px rgba(0, 0, 0, 0.75);
+    pointer-events: none;
+}
+
+
+/* =========================================================
+   SLIDER BUTTONS
+   ========================================================= */
+
+.oxygen-genre-slider-btn {
+    position: absolute;
+    z-index: 10;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 42px;
+    height: 42px;
+    border: 1px solid rgba(200, 162, 255, 0.35);
+    border-radius: 50%;
+    background: rgba(20, 10, 32, 0.88);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.oxygen-genre-slider-btn:hover {
+    background: rgba(200, 162, 255, 0.85);
+    border-color: #c8a2ff;
+    color: #101522;
+}
+
+.oxygen-genre-slider-prev {
+    left: 8px;
+}
+
+.oxygen-genre-slider-next {
+    right: 8px;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 768px) {
+
+    .oxygen-home-genre-card {
+        flex-basis: 130px;
+        width: 130px;
+        height: 185px;
+    }
+
+    .oxygen-home-genre-title {
+        font-size: 16px;
+    }
+
+    .oxygen-genre-slider-btn {
+        width: 36px;
+        height: 36px;
+    }
+}
+
+
+.navbar-profile-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    display: block;
+}
+
+.profile-link {
+    width: 40px;
+    height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 50%;
+}
+
+
+/* Navbar profile photo */
+.navbar-actions .profile-item .profile-link {
+    width: 40px;
+    height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 50%;
+    padding: 0;
+}
+
+.navbar-actions .profile-item .navbar-profile-photo {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
