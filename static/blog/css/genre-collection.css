@@ -1,0 +1,459 @@
+/* =========================================================
+   PERSIAN OXYGEN
+   GENRE COLLECTION PAGE
+   ========================================================= */
+
+
+/* =========================================================
+   PAGE
+   ========================================================= */
+
+.oxygen-genre-page {
+    width: 100%;
+
+    min-height: calc(100vh - 80px);
+
+    padding: 110px 0 90px;
+
+    box-sizing: border-box;
+}
+
+
+/* =========================================================
+   SECTION
+   ========================================================= */
+
+.oxygen-genre-page .genre-section {
+    width: min(1400px, calc(100% - 50px));
+    margin: 0 auto;
+}
+
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+
+.genre-page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 30px;
+}
+
+
+.genre-page-title {
+    margin: 0;
+
+    color: #ffffff;
+
+    font-size: 30px;
+    font-weight: 700;
+
+    line-height: 1.2;
+}
+
+
+.genre-page-subtitle {
+    margin: 8px 0 0;
+
+    color: #8d929b;
+
+    font-size: 14px;
+    font-weight: 400;
+}
+
+
+/* =========================================================
+   MOVIE GRID
+   ========================================================= */
+
+.oxygen-genre-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(5, minmax(0, 1fr));
+
+    gap: 30px 22px;
+
+    width: 100%;
+}
+
+
+/* =========================================================
+   MOVIE CARD
+   ========================================================= */
+
+.oxygen-genre-movie-card {
+    min-width: 0;
+
+    position: relative;
+}
+
+
+/* =========================================================
+   POSTER
+   ========================================================= */
+
+.oxygen-genre-poster-link {
+    display: block;
+
+    width: 100%;
+
+    text-decoration: none;
+
+    overflow: hidden;
+
+    border-radius: 14px;
+
+    background: #10151d;
+}
+
+
+.oxygen-genre-poster {
+    display: block;
+
+    width: 100%;
+
+    aspect-ratio: 2 / 3;
+
+    object-fit: cover;
+
+    border-radius: 14px;
+
+    transition:
+        transform 0.35s ease,
+        opacity 0.35s ease;
+}
+
+
+.oxygen-genre-poster-link:hover .oxygen-genre-poster {
+    transform: scale(1.035);
+
+    opacity: 0.88;
+}
+
+
+/* =========================================================
+   POSTER PLACEHOLDER
+   ========================================================= */
+
+.oxygen-genre-poster-placeholder {
+
+    width: 100%;
+
+    aspect-ratio: 2 / 3;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 14px;
+
+    background: #10151d;
+
+    color: #707783;
+
+    font-size: 14px;
+}
+
+
+/* =========================================================
+   MOVIE INFO
+   ========================================================= */
+
+.oxygen-genre-movie-info {
+    padding: 11px 2px 0;
+}
+
+
+/* =========================================================
+   TITLE
+   ========================================================= */
+
+.oxygen-genre-movie-title {
+    margin: 0;
+
+    font-size: 16px;
+
+    font-weight: 600;
+
+    line-height: 1.4;
+
+    white-space: nowrap;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+}
+
+
+.oxygen-genre-movie-title a {
+    color: #ffffff;
+
+    text-decoration: none;
+
+    transition: color 0.2s ease;
+}
+
+
+.oxygen-genre-movie-title a:hover {
+    color: #c8a2ff;
+}
+
+
+/* =========================================================
+   META
+   ========================================================= */
+
+.oxygen-genre-movie-meta {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+    margin-top: 5px;
+
+    color: #858b95;
+
+    font-size: 13px;
+
+    line-height: 1.4;
+}
+
+
+.oxygen-genre-meta-dot {
+    color: #626872;
+}
+
+
+/* =========================================================
+   EMPTY
+   ========================================================= */
+
+.oxygen-genre-empty {
+
+    grid-column: 1 / -1;
+
+    padding: 70px 20px;
+
+    text-align: center;
+
+    border-radius: 18px;
+
+    background: rgba(255, 255, 255, 0.025);
+
+    border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+
+.oxygen-genre-empty h2 {
+    margin: 0 0 8px;
+
+    color: #ffffff;
+
+    font-size: 22px;
+}
+
+
+.oxygen-genre-empty p {
+    margin: 0;
+
+    color: #858b95;
+
+    font-size: 14px;
+}
+
+
+/* =========================================================
+   PAGINATION
+   ========================================================= */
+
+.oxygen-genre-pagination {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 8px;
+
+    margin-top: 45px;
+}
+
+
+.oxygen-pagination-number,
+.oxygen-pagination-ellipsis {
+
+    min-width: 38px;
+    height: 38px;
+
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 9px;
+
+    box-sizing: border-box;
+}
+
+
+.oxygen-pagination-number {
+
+    padding: 0 11px;
+
+    color: #a6abb4;
+
+    background: rgba(255, 255, 255, 0.035);
+
+    border: 1px solid rgba(255, 255, 255, 0.07);
+
+    text-decoration: none;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    transition:
+        background 0.2s ease,
+        color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+
+.oxygen-pagination-number:hover {
+
+    color: #ffffff;
+
+    background: rgba(200, 162, 255, 0.12);
+
+    border-color: rgba(200, 162, 255, 0.35);
+}
+
+
+.oxygen-pagination-number.active {
+
+    color: #ffffff;
+
+    background: #c8a2ff;
+
+    border-color: #c8a2ff;
+
+    box-shadow:
+        0 5px 18px rgba(200, 162, 255, 0.18);
+}
+
+
+.oxygen-pagination-ellipsis {
+
+    color: #737984;
+
+    font-size: 14px;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 1200px) {
+
+    .oxygen-genre-grid {
+        grid-template-columns:
+            repeat(4, minmax(0, 1fr));
+    }
+
+}
+
+
+@media (max-width: 900px) {
+
+    .oxygen-genre-grid {
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+
+        gap: 25px 18px;
+    }
+
+}
+
+
+@media (max-width: 650px) {
+
+    .oxygen-genre-page {
+        padding-top: 95px;
+    }
+
+
+    .oxygen-genre-page .genre-section {
+        width: min(100% - 30px, 1400px);
+    }
+
+
+    .genre-page-title {
+        font-size: 25px;
+    }
+
+
+    .oxygen-genre-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 24px 14px;
+    }
+
+
+    .oxygen-genre-movie-title {
+        font-size: 14px;
+    }
+
+
+    .oxygen-genre-movie-meta {
+        font-size: 12px;
+    }
+
+
+    .oxygen-genre-pagination {
+        margin-top: 35px;
+
+        gap: 6px;
+    }
+
+
+    .oxygen-pagination-number,
+    .oxygen-pagination-ellipsis {
+        min-width: 34px;
+        height: 34px;
+    }
+
+}
+
+
+@media (max-width: 400px) {
+
+    .oxygen-genre-page .genre-section {
+        width: calc(100% - 22px);
+    }
+
+
+    .oxygen-genre-grid {
+        gap: 20px 10px;
+    }
+
+}
+
+/* =========================================================
+   FOOTER SPACING
+   ========================================================= */
+
+.oxygen-genre-page {
+    min-height: calc(100vh - 80px);
+    padding-top: 110px;
+    padding-bottom: 90px;
+}
+
