@@ -1,0 +1,813 @@
+/* =========================================================
+   PERSIAN OXYGEN
+   MOVIES PAGE
+   ========================================================= */
+
+
+/* =========================================================
+   MAIN MOVIES PAGE
+   ========================================================= */
+
+.oxygen-movies-page {
+    position: relative;
+
+    /*
+     * Full browser width.
+     * This prevents Bootstrap/container spacing
+     * from leaving blue/empty areas on the sides.
+     */
+    width: 100vw;
+    max-width: none;
+
+    margin-left: calc(50% - 50vw);
+    margin-right: calc(50% - 50vw);
+
+    /*
+     * Everything between Header and Footer
+     * belongs to the Movies page.
+     */
+    min-height: calc(100vh - 80px);
+
+    overflow: visible;
+
+    /*
+     * The selected movie backdrop is applied
+     * here by oxygen-movies.js.
+     */
+    background-color: #080d13;
+
+    background-position: center center;
+    background-size: cover;
+    background-repeat: no-repeat;
+
+    background-attachment: scroll;
+
+    transition:
+        background-image 0.7s ease-in-out;
+}
+
+
+/* =========================================================
+   FULL PAGE BACKGROUND DARK OVERLAY
+   ========================================================= */
+
+.oxygen-movies-page::before {
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    z-index: 0;
+
+    pointer-events: none;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(4, 9, 15, 0.72) 0%,
+            rgba(4, 9, 15, 0.40) 50%,
+            rgba(4, 9, 15, 0.52) 100%
+        ),
+        linear-gradient(
+            180deg,
+            rgba(4, 9, 15, 0.15) 0%,
+            rgba(4, 9, 15, 0.30) 45%,
+            rgba(4, 9, 15, 0.78) 100%
+        );
+}
+
+
+/* =========================================================
+   HERO
+   ========================================================= */
+
+.oxygen-movies-hero {
+    position: relative;
+
+    z-index: 1;
+
+    width: 100%;
+
+    min-height: 700px;
+    height: 700px;
+
+    overflow: visible;
+
+    background: transparent;
+}
+
+
+.oxygen-movies-hero-slides {
+    position: relative;
+
+    width: 100%;
+    height: 100%;
+}
+
+
+.oxygen-movies-hero-slide {
+    position: absolute;
+
+    inset: 0;
+
+    display: none;
+
+    width: 100%;
+    height: 100%;
+}
+
+
+.oxygen-movies-hero-slide.is-active {
+    display: block;
+}
+
+
+/* =========================================================
+   HERO BACKDROP
+   ========================================================= */
+
+.oxygen-movies-hero-background {
+    position: absolute;
+
+    inset: 0;
+
+    /*
+     * The real background now belongs to
+     * .oxygen-movies-page.
+     *
+     * This layer stays transparent so we
+     * don't create a second background.
+     */
+    background: transparent;
+
+    pointer-events: none;
+}
+
+
+/* =========================================================
+   HERO OVERLAY
+   ========================================================= */
+
+.oxygen-movies-hero-overlay {
+    position: absolute;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(4, 9, 15, 0.72) 0%,
+            rgba(4, 9, 15, 0.38) 48%,
+            rgba(4, 9, 15, 0.12) 100%
+        ),
+        linear-gradient(
+            0deg,
+            rgba(4, 9, 15, 0.68) 0%,
+            transparent 48%
+        );
+}
+
+
+/* =========================================================
+   HERO CONTENT
+   ========================================================= */
+
+.oxygen-movies-hero-content {
+    position: relative;
+
+    z-index: 5;
+
+    width: min(570px, calc(100% - 100px));
+
+    height: 100%;
+
+    margin-left: 9%;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: flex-start;
+
+    padding-bottom: 45px;
+}
+
+
+/* =========================================================
+   TITLE
+   ========================================================= */
+
+.oxygen-movies-hero-title {
+    max-width: 600px;
+
+    margin: 0 0 15px;
+
+    color: #c8a2ff;
+
+    font-size: clamp(42px, 5vw, 72px);
+
+    font-weight: 800;
+
+    line-height: 1;
+
+    letter-spacing: -1.5px;
+
+    text-shadow:
+        0 5px 25px rgba(0, 0, 0, 0.55);
+}
+
+
+/* =========================================================
+   META
+   ========================================================= */
+
+.oxygen-movies-hero-meta {
+    display: flex;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    margin-bottom: 18px;
+
+    color: #c1c7ce;
+
+    font-size: 14px;
+
+    font-weight: 500;
+}
+
+
+.oxygen-movies-hero-meta span:not(:last-child)::after {
+    content: "•";
+
+    margin-left: 10px;
+
+    color: #747c86;
+}
+
+
+/* =========================================================
+   DESCRIPTION
+   ========================================================= */
+
+.oxygen-movies-hero-description {
+    width: 530px;
+
+    max-width: 100%;
+
+    margin: 0 0 21px;
+
+    color: #f0f2f5;
+
+    font-size: 14px;
+
+    line-height: 1.75;
+
+    display: -webkit-box;
+
+    -webkit-box-orient: vertical;
+
+    -webkit-line-clamp: 4;
+
+    overflow: hidden;
+
+    text-shadow:
+        0 2px 10px rgba(0, 0, 0, 0.55);
+}
+
+
+/* =========================================================
+   RATING
+   ========================================================= */
+
+.oxygen-movies-hero-rating {
+    display: flex;
+
+    align-items: center;
+
+    gap: 9px;
+
+    margin-bottom: 24px;
+}
+
+
+.oxygen-movies-stars {
+    position: relative;
+
+    width: 91px;
+
+    height: 20px;
+
+    font-size: 18px;
+
+    line-height: 20px;
+
+    letter-spacing: 2px;
+}
+
+
+.oxygen-movies-stars-empty,
+.oxygen-movies-stars-filled {
+    position: absolute;
+
+    left: 0;
+    top: 0;
+
+    height: 20px;
+
+    white-space: nowrap;
+
+    overflow: hidden;
+}
+
+
+.oxygen-movies-stars-empty {
+    color: #5c626b;
+}
+
+
+.oxygen-movies-stars-filled {
+    color: #f5c518;
+}
+
+
+.oxygen-movies-rating-score {
+    color: #ffffff;
+
+    font-size: 14px;
+
+    font-weight: 700;
+}
+
+
+.oxygen-movies-rating-votes {
+    color: #aeb4bc;
+
+    font-size: 12px;
+}
+
+
+/* =========================================================
+   HERO BUTTONS
+   ========================================================= */
+
+.oxygen-movies-hero-actions {
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+}
+
+
+.oxygen-movies-watch-button,
+.oxygen-movies-trailer-button {
+    height: 40px;
+
+    min-width: 135px;
+
+    padding: 0 18px;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 8px;
+
+    border-radius: 7px;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    text-decoration: none;
+
+    transition:
+        transform 0.25s ease,
+        background 0.25s ease,
+        border-color 0.25s ease;
+}
+
+
+.oxygen-movies-watch-button {
+    color: #ffffff;
+
+    background: #9b67e7;
+
+    border: 1px solid #9b67e7;
+}
+
+
+.oxygen-movies-watch-button:hover {
+    color: #ffffff;
+
+    background: #b07cf3;
+
+    transform: translateY(-2px);
+}
+
+
+.oxygen-movies-trailer-button {
+    color: #ffffff;
+
+    background: rgba(255, 255, 255, 0.20);
+
+    border: 1px solid rgba(255, 255, 255, 0.28);
+
+    backdrop-filter: blur(5px);
+}
+
+
+.oxygen-movies-trailer-button:hover {
+    color: #ffffff;
+
+    background: rgba(255, 255, 255, 0.30);
+
+    border-color: #ffffff;
+
+    transform: translateY(-2px);
+}
+
+
+.oxygen-movies-watch-button.is-disabled {
+    opacity: 0.45;
+
+    cursor: not-allowed;
+}
+
+
+/* =========================================================
+   RECOMMENDED SECTION
+   ========================================================= */
+
+.oxygen-movies-recommended-section {
+    position: relative;
+
+    z-index: 10;
+
+    width: min(1100px, calc(100% - 100px));
+
+    margin: -45px auto 65px;
+
+    overflow: visible;
+}
+
+
+/* =========================================================
+   RECOMMENDED TITLE
+   OUTSIDE THE GRAY BOX
+   ========================================================= */
+
+.oxygen-movies-recommended-title {
+    margin: 0 0 13px 5px;
+
+    color: #ffffff;
+
+    font-size: 19px;
+
+    font-weight: 700;
+
+    line-height: 1.2;
+
+    text-shadow:
+        0 2px 8px rgba(0, 0, 0, 0.65);
+}
+
+
+/* =========================================================
+   GRAY BOX
+   ========================================================= */
+
+.oxygen-movies-recommended-box {
+    position: relative;
+
+    width: 100%;
+
+    height: 145px;
+
+    padding: 18px 20px;
+
+    background: rgba(67, 71, 77, 0.94);
+
+    border-radius: 9px;
+
+    box-shadow:
+        0 14px 35px rgba(0, 0, 0, 0.35);
+
+    /*
+     * IMPORTANT:
+     * Hovered movie cards are allowed to
+     * grow outside this box.
+     */
+    overflow: visible;
+}
+
+
+/* =========================================================
+   TRACK VIEWPORT
+   ========================================================= */
+
+.oxygen-movies-track-wrapper {
+    position: relative;
+
+    width: 100%;
+
+    height: 100%;
+
+    overflow: visible;
+}
+
+
+.oxygen-movies-track {
+    position: relative;
+
+    width: 100%;
+
+    height: 100%;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 17px;
+
+    overflow: visible;
+
+    transition:
+        transform 0.55s ease;
+}
+
+
+/* =========================================================
+   MOVIE CARD
+   ========================================================= */
+
+.oxygen-movie-card {
+    position: relative;
+
+    flex: 0 0 calc((100% - 68px) / 5);
+
+    height: 105px;
+
+    display: block;
+
+    border: 2px solid transparent;
+
+    border-radius: 8px;
+
+    overflow: visible;
+
+    text-decoration: none;
+
+    transform-origin: center center;
+
+    transition:
+        transform 0.30s ease,
+        border-color 0.30s ease,
+        box-shadow 0.30s ease;
+
+    z-index: 1;
+}
+
+
+.oxygen-movie-card.is-active {
+    border-color: #b777f2;
+
+    box-shadow:
+        0 0 0 1px rgba(200, 162, 255, 0.25);
+}
+
+
+.oxygen-movie-card:hover {
+    transform: scale(1.18);
+
+    border-color: #c8a2ff;
+
+    box-shadow:
+        0 16px 38px rgba(0, 0, 0, 0.70);
+
+    z-index: 100;
+}
+
+
+/* =========================================================
+   CARD IMAGE
+   ========================================================= */
+
+.oxygen-movie-card-image {
+    position: relative;
+
+    width: 100%;
+
+    height: 100%;
+
+    overflow: hidden;
+
+    border-radius: 6px;
+
+    background: #20252b;
+}
+
+
+.oxygen-movie-card-image img {
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    object-fit: cover;
+
+    transition:
+        transform 0.30s ease;
+}
+
+
+.oxygen-movie-card:hover .oxygen-movie-card-image img {
+    transform: scale(1.04);
+}
+
+
+/* =========================================================
+   PLACEHOLDER
+   ========================================================= */
+
+.oxygen-movie-card-placeholder {
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    color: #818791;
+
+    background: #242930;
+
+    font-size: 26px;
+}
+
+
+/* =========================================================
+   EMPTY HERO
+   ========================================================= */
+
+.oxygen-movies-empty-hero {
+    position: relative;
+
+    z-index: 5;
+
+    width: 100%;
+
+    height: 700px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+}
+
+
+.oxygen-movies-empty-hero h1 {
+    margin: 0 0 10px;
+
+    color: #c8a2ff;
+
+    font-size: 52px;
+}
+
+
+.oxygen-movies-empty-hero p {
+    color: #a5abb4;
+
+    font-size: 14px;
+}
+
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 1050px) {
+
+    .oxygen-movies-hero-content {
+        margin-left: 7%;
+
+        width: 58%;
+    }
+
+    .oxygen-movies-recommended-section {
+        width: calc(100% - 70px);
+    }
+
+    .oxygen-movie-card {
+        flex-basis: calc((100% - 34px) / 3);
+    }
+
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 700px) {
+
+    .oxygen-movies-hero {
+        height: 620px;
+
+        min-height: 620px;
+    }
+
+    .oxygen-movies-hero-content {
+        width: calc(100% - 55px);
+
+        margin-left: 28px;
+
+        padding-bottom: 30px;
+    }
+
+    .oxygen-movies-hero-title {
+        font-size: 40px;
+    }
+
+    .oxygen-movies-recommended-section {
+        width: calc(100% - 30px);
+
+        margin-top: -30px;
+    }
+
+    .oxygen-movies-recommended-box {
+        height: 125px;
+
+        padding: 15px;
+    }
+
+    .oxygen-movie-card {
+        flex-basis: calc((100% - 17px) / 2);
+
+        height: 92px;
+    }
+
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+   ========================================================= */
+
+@media (max-width: 480px) {
+
+    .oxygen-movies-hero {
+        height: 590px;
+
+        min-height: 590px;
+    }
+
+    .oxygen-movies-hero-content {
+        width: calc(100% - 40px);
+
+        margin-left: 20px;
+    }
+
+    .oxygen-movies-hero-title {
+        font-size: 34px;
+    }
+
+    .oxygen-movies-hero-description {
+        font-size: 13px;
+    }
+
+    .oxygen-movies-hero-actions {
+        width: 100%;
+    }
+
+    .oxygen-movies-watch-button,
+    .oxygen-movies-trailer-button {
+        min-width: 0;
+
+        flex: 1;
+
+        padding: 0 10px;
+    }
+
+    .oxygen-movie-card {
+        flex-basis: 100%;
+    }
+
+}
+
