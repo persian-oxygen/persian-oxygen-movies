@@ -1,0 +1,568 @@
+/* =========================================================
+   PERSIAN OXYGEN
+   ADMIN DOWNLOAD LINKS
+   RESIZABLE COLUMNS
+   BOTTOM HORIZONTAL SCROLLBAR ONLY
+   ========================================================= */
+
+
+/* =========================================================
+   MAIN DOWNLOAD LINKS CONTAINER
+   ========================================================= */
+
+.inline-group:has(#download_links-heading) {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box;
+}
+
+
+/* =========================================================
+   DOWNLOAD LINKS HEADING
+   ========================================================= */
+
+.inline-group:has(#download_links-heading) > h2 {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+
+/* =========================================================
+   SCROLL WRAPPER
+   ========================================================= */
+
+.inline-group:has(#download_links-heading)
+.oxygen-download-scroll {
+
+    display: block !important;
+
+    width: 100% !important;
+    max-width: 100% !important;
+
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+
+    position: relative;
+
+    box-sizing: border-box;
+
+    padding-bottom: 12px;
+
+    scrollbar-width: auto;
+}
+
+
+/* =========================================================
+   CHROME / EDGE / SAFARI SCROLLBAR
+   ========================================================= */
+
+.inline-group:has(#download_links-heading)
+.oxygen-download-scroll::-webkit-scrollbar {
+
+    width: 12px;
+
+    height: 14px;
+
+    display: block !important;
+}
+
+
+.inline-group:has(#download_links-heading)
+.oxygen-download-scroll::-webkit-scrollbar-track {
+
+    background: #e5e5e5;
+
+    border-radius: 10px;
+}
+
+
+.inline-group:has(#download_links-heading)
+.oxygen-download-scroll::-webkit-scrollbar-thumb {
+
+    background: #8b5cf6;
+
+    border-radius: 10px;
+
+    border: 3px solid #e5e5e5;
+
+    min-width: 50px;
+}
+
+
+.inline-group:has(#download_links-heading)
+.oxygen-download-scroll::-webkit-scrollbar-thumb:hover {
+
+    background: #7444d8;
+}
+
+
+/* =========================================================
+   TABULAR AREA
+   ========================================================= */
+
+.inline-group:has(#download_links-heading)
+.oxygen-download-scroll .tabular {
+
+    display: block !important;
+
+    width: max-content !important;
+
+    max-width: none !important;
+
+    min-width: max-content !important;
+
+    overflow: visible !important;
+
+    margin: 0;
+
+    padding: 0;
+}
+
+
+/* =========================================================
+   TABLE
+   ========================================================= */
+
+.inline-group:has(#download_links-heading)
+.oxygen-download-scroll table {
+
+    display: table !important;
+
+    width: max-content !important;
+
+    min-width: 1900px !important;
+
+    max-width: none !important;
+
+    table-layout: fixed !important;
+
+    border-collapse: separate;
+
+    border-spacing: 0;
+
+    margin: 0;
+
+    box-sizing: border-box;
+}
+
+
+/* =========================================================
+   TABLE HEADER
+   ========================================================= */
+
+.inline-group:has(#download_links-heading)
+.oxygen-download-scroll table thead th {
+
+    position: relative;
+
+    box-sizing: border-box;
+
+    overflow: visible;
+
+    white-space: nowrap;
+
+    vertical-align: middle;
+}
+
+
+/* =========================================================
+   TABLE CELLS
+   ========================================================= */
+
+.inline-group:has(#download_links-heading)
+.oxygen-download-scroll table th,
+.inline-group:has(#download_links-heading)
+.oxygen-download-scroll table td {
+
+    box-sizing: border-box;
+
+    vertical-align: middle;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+}
+
+
+/* =========================================================
+   NORMAL CELLS
+   ========================================================= */
+
+.inline-group:has(#download_links-heading)
+.oxygen-download-scroll table td {
+
+    white-space: normal;
+
+    word-break: break-word;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================================
+   QUALITY
+   ========================================================= */
+
+.inline-group:has(#download_links-heading)
+.oxygen-download-scroll table td:nth-child(1) {
+
+    white-space: nowrap;
+}
+
+
+/* =========================================================
+   SOURCE
+   ========================================================= */
+
+.inline-group:has(#download_links-heading)
+.oxygen-download-scroll table td:nth-child(2) {
+
+    white-space: nowrap;
+}
+
+
+/* =========================================================
+   ENCODER
+   ========================================================= */
+
+.inline-group:has(#download_links-heading)
+.oxygen-download-scroll table td:nth-child(3) {
+
+    white-space: nowrap;
+}
+
+
+/* =========================================================
+   URL COLUMNS
+   ========================================================= */
+
+.inline-group:has(#download_links-heading)
+.oxygen-download-scroll table td:nth-child(4),
+.inline-group:has(#download_links-heading)
+.oxygen-download-scroll table td:nth-child(5),
+.inline-group:has(#download_links-heading)
+.oxygen-download-scroll table td:nth-child(6),
+.inline-group:has(#download_links-heading)
+.oxygen-download-scroll table td:nth-child(7) {
+
+    white-space: normal;
+
+    word-break: break-all;
+
+    overflow-wrap: anywhere;
+
+    line-height: 1.45;
+}
+
+
+/* =========================================================
+   GENERATED DOWNLOAD URL
+   ========================================================= */
+
+.inline-group:has(#download_links-heading)
+.oxygen-download-scroll table td:nth-child(7) > div {
+
+    display: block;
+
+    width: 100%;
+
+    max-width: 100% !important;
+
+    box-sizing: border-box;
+
+    white-space: normal !important;
+
+    word-break: break-all !important;
+
+    overflow-wrap: anywhere !important;
+}
+
+
+/* =========================================================
+   DEMO COLUMN
+   ========================================================= */
+
+.inline-group:has(#download_links-heading)
+.oxygen-download-scroll table td:nth-child(8) {
+
+    text-align: center;
+
+    white-space: nowrap;
+}
+
+
+.inline-group:has(#download_links-heading)
+.oxygen-download-scroll table td:nth-child(8) a {
+
+    display: inline-block;
+
+    white-space: nowrap;
+}
+
+
+/* =========================================================
+   ORDER COLUMN
+   ========================================================= */
+
+.inline-group:has(#download_links-heading)
+.oxygen-download-scroll table td:nth-child(9) {
+
+    text-align: center;
+
+    white-space: nowrap;
+}
+
+
+/* =========================================================
+   ACTIVE COLUMN
+   ========================================================= */
+
+.inline-group:has(#download_links-heading)
+.oxygen-download-scroll table td:nth-child(10) {
+
+    text-align: center;
+
+    white-space: nowrap;
+}
+
+
+/* =========================================================
+   FORM INPUTS
+   ========================================================= */
+
+.inline-group:has(#download_links-heading)
+.oxygen-download-scroll table input[type="text"],
+.inline-group:has(#download_links-heading)
+.oxygen-download-scroll table input[type="url"],
+.inline-group:has(#download_links-heading)
+.oxygen-download-scroll table input[type="number"],
+.inline-group:has(#download_links-heading)
+.oxygen-download-scroll table select,
+.inline-group:has(#download_links-heading)
+.oxygen-download-scroll table textarea {
+
+    box-sizing: border-box;
+
+    max-width: 100%;
+}
+
+
+/* =========================================================
+   TEXT INPUT
+   ========================================================= */
+
+.inline-group:has(#download_links-heading)
+.oxygen-download-scroll table input[type="text"] {
+
+    width: 100%;
+}
+
+
+/* =========================================================
+   URL INPUT
+   ========================================================= */
+
+.inline-group:has(#download_links-heading)
+.oxygen-download-scroll table input[type="url"] {
+
+    width: 100%;
+}
+
+
+/* =========================================================
+   NUMBER INPUT
+   ========================================================= */
+
+.inline-group:has(#download_links-heading)
+.oxygen-download-scroll table input[type="number"] {
+
+    width: 100%;
+}
+
+
+/* =========================================================
+   SELECT
+   ========================================================= */
+
+.inline-group:has(#download_links-heading)
+.oxygen-download-scroll table select {
+
+    width: 100%;
+}
+
+
+/* =========================================================
+   TEXTAREA
+   ========================================================= */
+
+.inline-group:has(#download_links-heading)
+.oxygen-download-scroll table textarea {
+
+    width: 100%;
+
+    resize: vertical;
+}
+
+
+/* =========================================================
+   FILE INPUT
+   ========================================================= */
+
+.inline-group:has(#download_links-heading)
+.oxygen-download-scroll table input[type="file"] {
+
+    width: 100%;
+
+    max-width: 100%;
+
+    box-sizing: border-box;
+
+    font-size: 12px;
+}
+
+
+/* =========================================================
+   CHECKBOX
+   ========================================================= */
+
+.inline-group:has(#download_links-heading)
+.oxygen-download-scroll table input[type="checkbox"] {
+
+    width: auto;
+
+    max-width: none;
+}
+
+
+/* =========================================================
+   COLUMN RESIZER
+   ========================================================= */
+
+.oxygen-column-resizer {
+
+    position: absolute;
+
+    top: 0;
+
+    right: -4px;
+
+    width: 8px;
+
+    height: 100%;
+
+    cursor: col-resize;
+
+    z-index: 1000;
+
+    user-select: none;
+
+    background: transparent;
+}
+
+
+/* =========================================================
+   RESIZER HOVER
+   ========================================================= */
+
+.oxygen-column-resizer:hover {
+
+    background: rgba(139, 92, 246, 0.35);
+}
+
+
+/* =========================================================
+   ACTIVE RESIZING
+   ========================================================= */
+
+.oxygen-column-resizing {
+
+    cursor: col-resize !important;
+
+    user-select: none !important;
+}
+
+
+.oxygen-column-resizing * {
+
+    cursor: col-resize !important;
+
+    user-select: none !important;
+}
+
+
+/* =========================================================
+   ACTIVE HEADER
+   ========================================================= */
+
+.oxygen-column-resizing-header {
+
+    background: rgba(139, 92, 246, 0.08);
+}
+
+
+/* =========================================================
+   ADD ROW
+   ========================================================= */
+
+.inline-group:has(#download_links-heading)
+.oxygen-download-scroll table tr.add-row td {
+
+    white-space: nowrap;
+
+    padding: 10px;
+}
+
+
+/* =========================================================
+   MOBILE / SMALL SCREEN
+   ========================================================= */
+
+@media (max-width: 900px) {
+
+    .inline-group:has(#download_links-heading)
+    .oxygen-download-scroll {
+
+        width: 100% !important;
+
+        max-width: 100% !important;
+
+        overflow-x: auto !important;
+
+        overflow-y: hidden !important;
+
+        -webkit-overflow-scrolling: touch;
+
+        padding-bottom: 14px;
+    }
+
+
+    .inline-group:has(#download_links-heading)
+    .oxygen-download-scroll::-webkit-scrollbar {
+
+        height: 16px;
+    }
+
+
+    .inline-group:has(#download_links-heading)
+    .oxygen-download-scroll table {
+
+        min-width: 1900px !important;
+
+        width: max-content !important;
+    }
+}
+
+
+/* =========================================================
+   REMOVE OLD ARROW CONTROLS
+   ========================================================= */
+
+.oxygen-download-controls,
+.oxygen-download-scroll-left,
+.oxygen-download-scroll-right,
+.oxygen-download-scroll-label,
+.oxygen-download-reset {
+
+    display: none !important;
+}
+
