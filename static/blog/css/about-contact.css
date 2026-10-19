@@ -1,0 +1,2496 @@
+/* =========================================================
+   PERSIAN OXYGEN
+   ABOUT / CONTACT PAGE
+   =========================================================
+
+   IMPORTANT:
+   Everything is scoped under:
+   .oxygen-about-contact-page
+
+   This prevents this stylesheet from affecting:
+   Home
+   Movies
+   TV Shows
+   Movie Detail
+   Search
+   Other pages
+========================================================= */
+
+
+/* =========================================================
+   VARIABLES
+========================================================= */
+
+.oxygen-about-contact-page {
+
+    --about-bg: #101116;
+    --about-bg-secondary: #151720;
+    --about-bg-card: #1b1d27;
+
+    --about-lilac: #a855f7;
+    --about-lilac-dark: #8b3fd9;
+    --about-lilac-light: #c084fc;
+
+    --about-white: #ffffff;
+    --about-text: #f4f1f8;
+    --about-muted: #aaa5b4;
+    --about-muted-dark: #77727f;
+
+    --about-border: rgba(255, 255, 255, 0.09);
+
+    --about-glass: rgba(255, 255, 255, 0.045);
+
+    --about-radius-small: 12px;
+    --about-radius: 18px;
+    --about-radius-large: 28px;
+
+    --about-shadow:
+        0 18px 50px rgba(0, 0, 0, 0.30);
+
+    --about-transition:
+        0.25s ease;
+
+}
+
+
+/* =========================================================
+   RESET
+========================================================= */
+
+.oxygen-about-contact-page *,
+.oxygen-about-contact-page *::before,
+.oxygen-about-contact-page *::after {
+
+    box-sizing: border-box;
+
+}
+
+
+.oxygen-about-contact-page {
+
+    margin: 0;
+    padding: 0;
+
+    background:
+        radial-gradient(
+            circle at 20% 0%,
+            rgba(168, 85, 247, 0.08),
+            transparent 30%
+        ),
+        var(--about-bg);
+
+    color: var(--about-text);
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    min-height: 100vh;
+
+}
+
+
+.oxygen-about-contact-page a {
+
+    color: inherit;
+    text-decoration: none;
+
+}
+
+
+.oxygen-about-contact-page button,
+.oxygen-about-contact-page input,
+.oxygen-about-contact-page textarea {
+
+    font: inherit;
+
+}
+
+
+.oxygen-about-contact-page button {
+
+    border: 0;
+
+}
+
+
+.oxygen-about-contact-page img {
+
+    max-width: 100%;
+    display: block;
+
+}
+
+
+/* =========================================================
+   CONTAINER
+========================================================= */
+
+.oxygen-about-contact-page .about-container {
+
+    width: min(
+        1180px,
+        calc(100% - 40px)
+    );
+
+    margin: 0 auto;
+
+}
+
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.oxygen-about-contact-page .oxygen-about-header {
+
+    position: sticky;
+
+    top: 0;
+
+    z-index: 1000;
+
+    background:
+        rgba(16, 17, 22, 0.88);
+
+    backdrop-filter:
+        blur(18px);
+
+    -webkit-backdrop-filter:
+        blur(18px);
+
+    border-bottom:
+        1px solid var(--about-border);
+
+}
+
+
+.oxygen-about-contact-page
+.oxygen-about-header-inner {
+
+    width: min(
+        1280px,
+        calc(100% - 40px)
+    );
+
+    min-height: 78px;
+
+    margin: 0 auto;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 32px;
+
+}
+
+
+/* =========================================================
+   LOGO
+========================================================= */
+
+.oxygen-about-contact-page
+.oxygen-about-logo {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+    white-space: nowrap;
+
+    font-size: 25px;
+
+    font-weight: 800;
+
+    letter-spacing: -0.5px;
+
+}
+
+
+.oxygen-about-contact-page
+.oxygen-about-logo-persian {
+
+    color: var(--about-lilac-light);
+
+}
+
+
+.oxygen-about-contact-page
+.oxygen-about-logo-oxygen {
+
+    color: var(--about-white);
+
+}
+
+
+/* =========================================================
+   NAVIGATION
+========================================================= */
+
+.oxygen-about-contact-page
+.oxygen-about-navigation {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+    margin-left: auto;
+
+}
+
+
+.oxygen-about-contact-page
+.oxygen-about-nav-link {
+
+    position: relative;
+
+    padding:
+        10px
+        13px;
+
+    border-radius: 10px;
+
+    color: #aaa7b1;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    transition:
+        color var(--about-transition),
+        background var(--about-transition);
+
+}
+
+
+.oxygen-about-contact-page
+.oxygen-about-nav-link:hover {
+
+    color: var(--about-white);
+
+    background:
+        rgba(168, 85, 247, 0.10);
+
+}
+
+
+.oxygen-about-contact-page
+.oxygen-about-nav-link.active {
+
+    color: var(--about-white);
+
+    background:
+        rgba(168, 85, 247, 0.15);
+
+}
+
+
+.oxygen-about-contact-page
+.oxygen-about-nav-link.active::after {
+
+    content: "";
+
+    position: absolute;
+
+    left: 13px;
+    right: 13px;
+
+    bottom: 3px;
+
+    height: 2px;
+
+    border-radius: 20px;
+
+    background:
+        var(--about-lilac-light);
+
+}
+
+
+/* =========================================================
+   HEADER ACTIONS
+========================================================= */
+
+.oxygen-about-contact-page
+.oxygen-about-actions {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+}
+
+
+.oxygen-about-contact-page
+.oxygen-about-profile-link {
+
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    color: var(--about-white);
+
+    background:
+        rgba(255, 255, 255, 0.06);
+
+    border:
+        1px solid var(--about-border);
+
+    transition:
+        transform var(--about-transition),
+        background var(--about-transition),
+        color var(--about-transition);
+
+}
+
+
+.oxygen-about-contact-page
+.oxygen-about-profile-link:hover {
+
+    transform: translateY(-2px);
+
+    color: var(--about-white);
+
+    background:
+        var(--about-lilac);
+
+}
+
+
+/* =========================================================
+   MOBILE MENU
+========================================================= */
+
+.oxygen-about-contact-page
+.oxygen-about-menu-toggle {
+
+    display: none;
+
+    width: 42px;
+    height: 42px;
+
+    align-items: center;
+    justify-content: center;
+
+    margin-left: auto;
+
+    border-radius: 10px;
+
+    color: var(--about-white);
+
+    background:
+        rgba(255, 255, 255, 0.06);
+
+    border:
+        1px solid var(--about-border);
+
+    cursor: pointer;
+
+}
+
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.oxygen-about-contact-page
+.about-hero {
+
+    position: relative;
+
+    min-height: 500px;
+
+    display: flex;
+
+    align-items: center;
+
+    overflow: hidden;
+
+    background:
+
+        radial-gradient(
+            circle at 80% 25%,
+            rgba(168, 85, 247, 0.28),
+            transparent 34%
+        ),
+
+        radial-gradient(
+            circle at 20% 80%,
+            rgba(139, 63, 217, 0.18),
+            transparent 35%
+        ),
+
+        linear-gradient(
+            135deg,
+            #15131b,
+            #111217
+        );
+
+}
+
+
+/* =========================================================
+   HERO GLOW
+========================================================= */
+
+.oxygen-about-contact-page
+.about-hero-glow {
+
+    position: absolute;
+
+    width: 520px;
+    height: 520px;
+
+    right: -180px;
+    top: -180px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(192, 132, 252, 0.32),
+            transparent 68%
+        );
+
+    filter: blur(8px);
+
+    pointer-events: none;
+
+}
+
+
+/* =========================================================
+   HERO WAVE
+========================================================= */
+
+.oxygen-about-contact-page
+.about-hero-wave {
+
+    position: absolute;
+
+    left: -5%;
+    right: -5%;
+
+    bottom: -100px;
+
+    height: 180px;
+
+    border-radius: 50% 50% 0 0;
+
+    background:
+        var(--about-bg);
+
+    transform:
+        rotate(-2deg);
+
+}
+
+
+/* =========================================================
+   HERO CONTENT
+========================================================= */
+
+.oxygen-about-contact-page
+.about-hero-content {
+
+    position: relative;
+
+    z-index: 2;
+
+    width: min(760px, 100%);
+
+    padding:
+        100px
+        0
+        125px;
+
+}
+
+
+.oxygen-about-contact-page
+.about-eyebrow {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 9px;
+
+    padding:
+        8px
+        14px;
+
+    margin-bottom: 22px;
+
+    border:
+        1px solid
+        rgba(192, 132, 252, 0.30);
+
+    border-radius: 999px;
+
+    background:
+        rgba(168, 85, 247, 0.10);
+
+    color:
+        var(--about-lilac-light);
+
+    font-size: 12px;
+
+    font-weight: 800;
+
+    letter-spacing: 1.5px;
+
+}
+
+
+.oxygen-about-contact-page
+.about-hero-content h1 {
+
+    margin: 0;
+
+    color:
+        var(--about-white);
+
+    font-size:
+        clamp(42px, 6vw, 76px);
+
+    line-height: 1.03;
+
+    letter-spacing: -2px;
+
+}
+
+
+.oxygen-about-contact-page
+.about-hero-content h2 {
+
+    margin:
+        20px
+        0
+        16px;
+
+    color:
+        var(--about-lilac-light);
+
+    font-size:
+        clamp(21px, 3vw, 32px);
+
+    line-height: 1.2;
+
+}
+
+
+.oxygen-about-contact-page
+.about-hero-content p {
+
+    max-width: 680px;
+
+    margin: 0;
+
+    color:
+        var(--about-muted);
+
+    font-size: 16px;
+
+    line-height: 1.9;
+
+}
+
+
+/* =========================================================
+   SECTION GENERAL
+========================================================= */
+
+.oxygen-about-contact-page
+.contact-section,
+.oxygen-about-contact-page
+.information-section,
+.oxygen-about-contact-page
+.message-section,
+.oxygen-about-contact-page
+.social-section {
+
+    position: relative;
+
+    padding:
+        90px
+        0;
+
+}
+
+
+.oxygen-about-contact-page
+.section-heading {
+
+    max-width: 650px;
+
+    margin-bottom: 40px;
+
+}
+
+
+.oxygen-about-contact-page
+.section-heading-small {
+
+    display: inline-block;
+
+    margin-bottom: 12px;
+
+    color:
+        var(--about-lilac-light);
+
+    font-size: 11px;
+
+    font-weight: 800;
+
+    letter-spacing: 2px;
+
+}
+
+
+.oxygen-about-contact-page
+.section-heading h2 {
+
+    margin:
+        0
+        0
+        13px;
+
+    color:
+        var(--about-white);
+
+    font-size:
+        clamp(28px, 4vw, 42px);
+
+    line-height: 1.15;
+
+}
+
+
+.oxygen-about-contact-page
+.section-heading p {
+
+    margin: 0;
+
+    color:
+        var(--about-muted);
+
+    font-size: 15px;
+
+    line-height: 1.8;
+
+}
+
+
+/* =========================================================
+   CONTACT CARDS
+========================================================= */
+
+.oxygen-about-contact-page
+.contact-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 20px;
+
+}
+
+
+.oxygen-about-contact-page
+.contact-card {
+
+    position: relative;
+
+    min-height: 205px;
+
+    padding: 30px;
+
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 20px;
+
+    overflow: hidden;
+
+    border:
+        1px solid var(--about-border);
+
+    border-radius:
+        var(--about-radius);
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,0.055),
+            rgba(255,255,255,0.025)
+        );
+
+    box-shadow:
+        var(--about-shadow);
+
+    transition:
+        transform var(--about-transition),
+        border-color var(--about-transition);
+
+}
+
+
+.oxygen-about-contact-page
+.contact-card::before {
+
+    content: "";
+
+    position: absolute;
+
+    width: 130px;
+    height: 130px;
+
+    right: -55px;
+    bottom: -65px;
+
+    border-radius: 50%;
+
+    background:
+        rgba(168, 85, 247, 0.12);
+
+}
+
+
+.oxygen-about-contact-page
+.contact-card:hover {
+
+    transform:
+        translateY(-6px);
+
+    border-color:
+        rgba(192, 132, 252, 0.28);
+
+}
+
+
+.oxygen-about-contact-page
+.contact-card-featured {
+
+    background:
+
+        linear-gradient(
+            145deg,
+            rgba(168, 85, 247, 0.19),
+            rgba(168, 85, 247, 0.055)
+        );
+
+    border-color:
+        rgba(192, 132, 252, 0.28);
+
+}
+
+
+.oxygen-about-contact-page
+.contact-icon {
+
+    flex:
+        0 0 56px;
+
+    width: 56px;
+    height: 56px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 17px;
+
+    color:
+        var(--about-white);
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--about-lilac),
+            var(--about-lilac-dark)
+        );
+
+    box-shadow:
+        0 12px 28px
+        rgba(168, 85, 247, 0.25);
+
+    font-size: 20px;
+
+}
+
+
+.oxygen-about-contact-page
+.contact-card-content {
+
+    position: relative;
+
+    z-index: 1;
+
+}
+
+
+.oxygen-about-contact-page
+.contact-card-label {
+
+    display: block;
+
+    margin-bottom: 8px;
+
+    color:
+        var(--about-lilac-light);
+
+    font-size: 10px;
+
+    font-weight: 800;
+
+    letter-spacing: 1.7px;
+
+}
+
+
+.oxygen-about-contact-page
+.contact-card-content h3 {
+
+    margin:
+        0
+        0
+        10px;
+
+    color:
+        var(--about-white);
+
+    font-size: 21px;
+
+}
+
+
+.oxygen-about-contact-page
+.contact-card-content p,
+.oxygen-about-contact-page
+.contact-card-content a {
+
+    margin: 0;
+
+    color:
+        var(--about-muted);
+
+    font-size: 14px;
+
+    line-height: 1.7;
+
+}
+
+
+.oxygen-about-contact-page
+.contact-card-content a {
+
+    color:
+        var(--about-lilac-light);
+
+    transition:
+        color var(--about-transition);
+
+}
+
+
+.oxygen-about-contact-page
+.contact-card-content a:hover {
+
+    color:
+        var(--about-white);
+
+}
+
+
+/* =========================================================
+   INFORMATION
+========================================================= */
+
+.oxygen-about-contact-page
+.information-section {
+
+    background:
+        var(--about-bg-secondary);
+
+    border-top:
+        1px solid var(--about-border);
+
+    border-bottom:
+        1px solid var(--about-border);
+
+}
+
+
+.oxygen-about-contact-page
+.information-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        1fr
+        1fr;
+
+    gap: 70px;
+
+}
+
+
+.oxygen-about-contact-page
+.working-hours-block,
+.oxygen-about-contact-page
+.location-block {
+
+    min-width: 0;
+
+}
+
+
+.oxygen-about-contact-page
+.hours-list {
+
+    border-top:
+        1px solid var(--about-border);
+
+}
+
+
+.oxygen-about-contact-page
+.hours-row {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 20px;
+
+    padding:
+        15px
+        0;
+
+    border-bottom:
+        1px solid var(--about-border);
+
+}
+
+
+.oxygen-about-contact-page
+.hours-day {
+
+    color:
+        var(--about-text);
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+}
+
+
+.oxygen-about-contact-page
+.hours-time {
+
+    color:
+        var(--about-muted);
+
+    font-size: 13px;
+
+}
+
+
+.oxygen-about-contact-page
+.map-wrapper {
+
+    width: 100%;
+
+    height: 350px;
+
+    overflow: hidden;
+
+    border:
+        1px solid var(--about-border);
+
+    border-radius:
+        var(--about-radius);
+
+    background:
+        #0d0e12;
+
+    box-shadow:
+        var(--about-shadow);
+
+}
+
+
+.oxygen-about-contact-page
+.map-wrapper iframe {
+
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    border: 0;
+
+    filter:
+        grayscale(0.25)
+        contrast(1.05);
+
+}
+
+
+/* =========================================================
+   MESSAGE
+========================================================= */
+
+.oxygen-about-contact-page
+.message-section {
+
+    background:
+        var(--about-bg);
+
+}
+
+
+.oxygen-about-contact-page
+.message-layout {
+
+    display: grid;
+
+    grid-template-columns:
+        0.85fr
+        1.15fr;
+
+    gap: 70px;
+
+    align-items: start;
+
+}
+
+
+.oxygen-about-contact-page
+.message-introduction {
+
+    padding-top: 15px;
+
+}
+
+
+.oxygen-about-contact-page
+.message-introduction h2 {
+
+    margin:
+        0
+        0
+        18px;
+
+    color:
+        var(--about-white);
+
+    font-size:
+        clamp(30px, 4vw, 45px);
+
+    line-height: 1.15;
+
+}
+
+
+.oxygen-about-contact-page
+.message-introduction > p {
+
+    margin:
+        0
+        0
+        28px;
+
+    color:
+        var(--about-muted);
+
+    line-height: 1.85;
+
+}
+
+
+.oxygen-about-contact-page
+.message-introduction-points {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 15px;
+
+}
+
+
+.oxygen-about-contact-page
+.message-introduction-points div {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    color:
+        var(--about-muted);
+
+    font-size: 14px;
+
+}
+
+
+.oxygen-about-contact-page
+.message-introduction-points i {
+
+    width: 25px;
+    height: 25px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    color:
+        var(--about-white);
+
+    background:
+        var(--about-lilac);
+
+    font-size: 11px;
+
+}
+
+
+/* =========================================================
+   MESSAGE CARD
+========================================================= */
+
+.oxygen-about-contact-page
+.message-card {
+
+    padding: 34px;
+
+    border:
+        1px solid var(--about-border);
+
+    border-radius:
+        var(--about-radius-large);
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,0.06),
+            rgba(255,255,255,0.025)
+        );
+
+    box-shadow:
+        var(--about-shadow);
+
+}
+
+
+.oxygen-about-contact-page
+.contact-form {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 20px;
+
+}
+
+
+.oxygen-about-contact-page
+.form-group {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 8px;
+
+}
+
+
+.oxygen-about-contact-page
+.form-group label {
+
+    color:
+        var(--about-text);
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+}
+
+
+.oxygen-about-contact-page
+.form-group input,
+.oxygen-about-contact-page
+.form-group textarea {
+
+    width: 100%;
+
+    padding:
+        14px
+        16px;
+
+    border:
+        1px solid
+        rgba(255,255,255,0.10);
+
+    border-radius:
+        12px;
+
+    outline: none;
+
+    color:
+        var(--about-white);
+
+    background:
+        rgba(0,0,0,0.18);
+
+    transition:
+        border-color var(--about-transition),
+        box-shadow var(--about-transition);
+
+}
+
+
+.oxygen-about-contact-page
+.form-group textarea {
+
+    resize: vertical;
+
+    min-height: 140px;
+
+}
+
+
+.oxygen-about-contact-page
+.form-group input::placeholder,
+.oxygen-about-contact-page
+.form-group textarea::placeholder {
+
+    color:
+        #68636f;
+
+}
+
+
+.oxygen-about-contact-page
+.form-group input:focus,
+.oxygen-about-contact-page
+.form-group textarea:focus {
+
+    border-color:
+        var(--about-lilac);
+
+    box-shadow:
+        0 0 0 3px
+        rgba(168, 85, 247, 0.12);
+
+}
+
+
+.oxygen-about-contact-page
+.contact-submit {
+
+    width: 100%;
+
+    min-height: 52px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+
+    margin-top: 4px;
+
+    border-radius: 12px;
+
+    cursor: pointer;
+
+    color:
+        var(--about-white);
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--about-lilac),
+            var(--about-lilac-dark)
+        );
+
+    box-shadow:
+        0 12px 30px
+        rgba(168, 85, 247, 0.24);
+
+    font-size: 14px;
+
+    font-weight: 800;
+
+    transition:
+        transform var(--about-transition),
+        box-shadow var(--about-transition);
+
+}
+
+
+.oxygen-about-contact-page
+.contact-submit:hover {
+
+    transform:
+        translateY(-2px);
+
+    box-shadow:
+        0 16px 36px
+        rgba(168, 85, 247, 0.32);
+
+}
+
+
+/* =========================================================
+   SOCIAL
+========================================================= */
+
+.oxygen-about-contact-page
+.social-section {
+
+    padding-top: 50px;
+
+}
+
+
+.oxygen-about-contact-page
+.center-heading {
+
+    max-width: 700px;
+
+    margin-left: auto;
+    margin-right: auto;
+
+    text-align: center;
+
+}
+
+
+.oxygen-about-contact-page
+.social-links {
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: 14px;
+
+}
+
+
+.oxygen-about-contact-page
+.social-link {
+
+    width: 52px;
+    height: 52px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border:
+        1px solid var(--about-border);
+
+    border-radius: 15px;
+
+    color:
+        var(--about-muted);
+
+    background:
+        rgba(255,255,255,0.04);
+
+    font-size: 19px;
+
+    transition:
+        transform var(--about-transition),
+        color var(--about-transition),
+        background var(--about-transition),
+        border-color var(--about-transition);
+
+}
+
+
+.oxygen-about-contact-page
+.social-link:hover {
+
+    transform:
+        translateY(-5px);
+
+    color:
+        var(--about-white);
+
+    background:
+        var(--about-lilac);
+
+    border-color:
+        var(--about-lilac);
+
+}
+
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+.oxygen-about-contact-page
+.about-footer {
+
+    padding:
+        70px
+        0
+        25px;
+
+    background:
+        #0b0c10;
+
+    border-top:
+        1px solid var(--about-border);
+
+}
+
+
+.oxygen-about-contact-page
+.about-footer-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        1.6fr
+        0.8fr
+        1fr;
+
+    gap: 60px;
+
+    padding-bottom: 55px;
+
+}
+
+
+.oxygen-about-contact-page
+.about-footer-logo {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+    margin-bottom: 18px;
+
+    color:
+        var(--about-white);
+
+    font-size: 24px;
+
+    font-weight: 800;
+
+}
+
+
+.oxygen-about-contact-page
+.about-footer-logo span {
+
+    color:
+        var(--about-lilac-light);
+
+}
+
+
+.oxygen-about-contact-page
+.about-footer-logo strong {
+
+    color:
+        var(--about-white);
+
+}
+
+
+.oxygen-about-contact-page
+.about-footer-brand p {
+
+    max-width: 400px;
+
+    margin: 0 0 22px;
+
+    color:
+        var(--about-muted);
+
+    font-size: 14px;
+
+    line-height: 1.8;
+
+}
+
+
+.oxygen-about-contact-page
+.about-footer-social {
+
+    display: flex;
+
+    gap: 9px;
+
+}
+
+
+.oxygen-about-contact-page
+.about-footer-social a {
+
+    width: 38px;
+    height: 38px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 10px;
+
+    color:
+        var(--about-muted);
+
+    background:
+        rgba(255,255,255,0.05);
+
+    transition:
+        background var(--about-transition),
+        color var(--about-transition);
+
+}
+
+
+.oxygen-about-contact-page
+.about-footer-social a:hover {
+
+    color:
+        var(--about-white);
+
+    background:
+        var(--about-lilac);
+
+}
+
+
+.oxygen-about-contact-page
+.about-footer-column {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: 13px;
+
+}
+
+
+.oxygen-about-contact-page
+.about-footer-column h3 {
+
+    margin:
+        0
+        5px
+        5px;
+
+    color:
+        var(--about-white);
+
+    font-size: 15px;
+
+}
+
+
+.oxygen-about-contact-page
+.about-footer-column > a {
+
+    color:
+        var(--about-muted);
+
+    font-size: 13px;
+
+    transition:
+        color var(--about-transition);
+
+}
+
+
+.oxygen-about-contact-page
+.about-footer-column > a:hover {
+
+    color:
+        var(--about-lilac-light);
+
+}
+
+
+.oxygen-about-contact-page
+.about-footer-contact > a {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+}
+
+
+.oxygen-about-contact-page
+.about-footer-contact > a i {
+
+    color:
+        var(--about-lilac-light);
+
+}
+
+
+.oxygen-about-contact-page
+.about-footer-address {
+
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 10px;
+
+    margin-top: 4px;
+
+    color:
+        var(--about-muted);
+
+    font-size: 13px;
+
+    line-height: 1.7;
+
+}
+
+
+.oxygen-about-contact-page
+.about-footer-address i {
+
+    margin-top: 3px;
+
+    color:
+        var(--about-lilac-light);
+
+}
+
+
+.oxygen-about-contact-page
+.about-footer-bottom {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    gap: 20px;
+
+    padding-top: 22px;
+
+    border-top:
+        1px solid var(--about-border);
+
+    color:
+        var(--about-muted-dark);
+
+    font-size: 11px;
+
+}
+
+
+/* =========================================================
+   MY LIST MODAL
+========================================================= */
+
+.oxygen-about-contact-page
+.oxygen-about-my-list-overlay {
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 5000;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    background:
+        rgba(0,0,0,0.76);
+
+    backdrop-filter:
+        blur(10px);
+
+    -webkit-backdrop-filter:
+        blur(10px);
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    pointer-events: none;
+
+    transition:
+        opacity var(--about-transition),
+        visibility var(--about-transition);
+
+}
+
+
+.oxygen-about-contact-page
+.oxygen-about-my-list-overlay.is-visible {
+
+    opacity: 1;
+
+    visibility: visible;
+
+    pointer-events: auto;
+
+}
+
+
+.oxygen-about-contact-page
+.oxygen-about-my-list-modal {
+
+    position: relative;
+
+    width: min(
+        420px,
+        100%
+    );
+
+    padding: 42px 34px;
+
+    text-align: center;
+
+    border:
+        1px solid
+        rgba(192, 132, 252, 0.25);
+
+    border-radius:
+        26px;
+
+    background:
+        #191a21;
+
+    box-shadow:
+        0 30px 90px
+        rgba(0,0,0,0.55);
+
+    transform:
+        translateY(15px)
+        scale(0.97);
+
+    transition:
+        transform var(--about-transition);
+
+}
+
+
+.oxygen-about-contact-page
+.oxygen-about-my-list-overlay.is-visible
+.oxygen-about-my-list-modal {
+
+    transform:
+        translateY(0)
+        scale(1);
+
+}
+
+
+.oxygen-about-contact-page
+.oxygen-about-my-list-close {
+
+    position: absolute;
+
+    top: 15px;
+    right: 15px;
+
+    width: 36px;
+    height: 36px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    cursor: pointer;
+
+    color:
+        var(--about-muted);
+
+    background:
+        rgba(255,255,255,0.06);
+
+    transition:
+        color var(--about-transition),
+        background var(--about-transition);
+
+}
+
+
+.oxygen-about-contact-page
+.oxygen-about-my-list-close:hover {
+
+    color:
+        var(--about-white);
+
+    background:
+        var(--about-lilac);
+
+}
+
+
+.oxygen-about-contact-page
+.oxygen-about-my-list-icon {
+
+    width: 70px;
+    height: 70px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    margin: 0 auto 22px;
+
+    border-radius: 22px;
+
+    color:
+        var(--about-white);
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--about-lilac),
+            var(--about-lilac-dark)
+        );
+
+    box-shadow:
+        0 15px 35px
+        rgba(168, 85, 247, 0.28);
+
+    font-size: 26px;
+
+}
+
+
+.oxygen-about-contact-page
+.oxygen-about-my-list-modal h2 {
+
+    margin:
+        0 0 12px;
+
+    color:
+        var(--about-white);
+
+    font-size: 27px;
+
+}
+
+
+.oxygen-about-contact-page
+.oxygen-about-my-list-modal p {
+
+    margin:
+        0 0 25px;
+
+    color:
+        var(--about-muted);
+
+    font-size: 14px;
+
+    line-height: 1.8;
+
+}
+
+
+.oxygen-about-contact-page
+.oxygen-about-my-list-login {
+
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    min-width: 150px;
+
+    min-height: 46px;
+
+    padding:
+        0
+        22px;
+
+    border-radius: 11px;
+
+    color:
+        var(--about-white);
+
+    background:
+        var(--about-lilac);
+
+    font-size: 13px;
+
+    font-weight: 800;
+
+    transition:
+        background var(--about-transition),
+        transform var(--about-transition);
+
+}
+
+
+.oxygen-about-contact-page
+.oxygen-about-my-list-login:hover {
+
+    color:
+        var(--about-white);
+
+    background:
+        var(--about-lilac-dark);
+
+    transform:
+        translateY(-2px);
+
+}
+
+
+.oxygen-about-contact-page
+.oxygen-about-modal-open {
+
+    overflow: hidden;
+
+}
+
+
+/* =========================================================
+   RESPONSIVE - TABLET
+========================================================= */
+
+@media (max-width: 1000px) {
+
+    .oxygen-about-contact-page
+    .oxygen-about-header-inner {
+
+        gap: 20px;
+
+    }
+
+
+    .oxygen-about-contact-page
+    .oxygen-about-nav-link {
+
+        padding:
+            9px
+            9px;
+
+        font-size: 13px;
+
+    }
+
+
+    .oxygen-about-contact-page
+    .contact-grid {
+
+        grid-template-columns:
+            1fr
+            1fr;
+
+    }
+
+
+    .oxygen-about-contact-page
+    .contact-card:last-child {
+
+        grid-column:
+            1 / -1;
+
+    }
+
+
+    .oxygen-about-contact-page
+    .information-grid {
+
+        gap: 45px;
+
+    }
+
+
+    .oxygen-about-contact-page
+    .message-layout {
+
+        gap: 40px;
+
+    }
+
+
+    .oxygen-about-contact-page
+    .about-footer-grid {
+
+        gap: 35px;
+
+    }
+
+}
+
+
+/* =========================================================
+   RESPONSIVE - MOBILE
+========================================================= */
+
+@media (max-width: 760px) {
+
+    .oxygen-about-contact-page
+    .about-container {
+
+        width:
+            calc(100% - 28px);
+
+    }
+
+
+    .oxygen-about-contact-page
+    .oxygen-about-header-inner {
+
+        width:
+            calc(100% - 28px);
+
+        min-height: 68px;
+
+    }
+
+
+    .oxygen-about-contact-page
+    .oxygen-about-menu-toggle {
+
+        display: flex;
+
+    }
+
+
+    .oxygen-about-contact-page
+    .oxygen-about-navigation {
+
+        position: absolute;
+
+        left: 14px;
+        right: 14px;
+
+        top: 74px;
+
+        display: flex;
+
+        flex-direction: column;
+
+        align-items: stretch;
+
+        gap: 4px;
+
+        padding: 10px;
+
+        border:
+            1px solid var(--about-border);
+
+        border-radius: 16px;
+
+        background:
+            rgba(19,20,26,0.97);
+
+        backdrop-filter:
+            blur(20px);
+
+        box-shadow:
+            0 20px 50px
+            rgba(0,0,0,0.35);
+
+        opacity: 0;
+
+        visibility: hidden;
+
+        pointer-events: none;
+
+        transform:
+            translateY(-8px);
+
+        transition:
+            opacity var(--about-transition),
+            visibility var(--about-transition),
+            transform var(--about-transition);
+
+    }
+
+
+    .oxygen-about-contact-page
+    .oxygen-about-navigation.is-open {
+
+        opacity: 1;
+
+        visibility: visible;
+
+        pointer-events: auto;
+
+        transform:
+            translateY(0);
+
+    }
+
+
+    .oxygen-about-contact-page
+    .oxygen-about-nav-link {
+
+        padding:
+            13px
+            14px;
+
+    }
+
+
+    .oxygen-about-contact-page
+    .oxygen-about-nav-link.active::after {
+
+        display: none;
+
+    }
+
+
+    .oxygen-about-contact-page
+    .oxygen-about-actions {
+
+        margin-left: 0;
+
+    }
+
+
+    .oxygen-about-contact-page
+    .about-hero {
+
+        min-height: 530px;
+
+    }
+
+
+    .oxygen-about-contact-page
+    .about-hero-content {
+
+        padding:
+            85px
+            0
+            130px;
+
+    }
+
+
+    .oxygen-about-contact-page
+    .about-hero-content h1 {
+
+        letter-spacing:
+            -1.5px;
+
+    }
+
+
+    .oxygen-about-contact-page
+    .contact-section,
+    .oxygen-about-contact-page
+    .information-section,
+    .oxygen-about-contact-page
+    .message-section,
+    .oxygen-about-contact-page
+    .social-section {
+
+        padding:
+            65px
+            0;
+
+    }
+
+
+    .oxygen-about-contact-page
+    .contact-grid {
+
+        grid-template-columns:
+            1fr;
+
+    }
+
+
+    .oxygen-about-contact-page
+    .contact-card:last-child {
+
+        grid-column:
+            auto;
+
+    }
+
+
+    .oxygen-about-contact-page
+    .information-grid {
+
+        grid-template-columns:
+            1fr;
+
+        gap: 60px;
+
+    }
+
+
+    .oxygen-about-contact-page
+    .message-layout {
+
+        grid-template-columns:
+            1fr;
+
+        gap: 45px;
+
+    }
+
+
+    .oxygen-about-contact-page
+    .message-card {
+
+        padding:
+            25px;
+
+    }
+
+
+    .oxygen-about-contact-page
+    .about-footer {
+
+        padding-top:
+            55px;
+
+    }
+
+
+    .oxygen-about-contact-page
+    .about-footer-grid {
+
+        grid-template-columns:
+            1fr;
+
+        gap: 40px;
+
+        padding-bottom:
+            40px;
+
+    }
+
+
+    .oxygen-about-contact-page
+    .about-footer-bottom {
+
+        flex-direction:
+            column;
+
+        gap: 8px;
+
+    }
+
+}
+
+
+/* =========================================================
+   RESPONSIVE - SMALL MOBILE
+========================================================= */
+
+@media (max-width: 460px) {
+
+    .oxygen-about-contact-page
+    .oxygen-about-logo {
+
+        font-size: 21px;
+
+    }
+
+
+    .oxygen-about-contact-page
+    .oxygen-about-actions {
+
+        gap: 5px;
+
+    }
+
+
+    .oxygen-about-contact-page
+    .oxygen-about-profile-link,
+    .oxygen-about-contact-page
+    .oxygen-about-menu-toggle {
+
+        width: 39px;
+        height: 39px;
+
+    }
+
+
+    .oxygen-about-contact-page
+    .about-hero-content h1 {
+
+        font-size:
+            40px;
+
+    }
+
+
+    .oxygen-about-contact-page
+    .about-hero-content h2 {
+
+        font-size:
+            21px;
+
+    }
+
+
+    .oxygen-about-contact-page
+    .about-hero-content p {
+
+        font-size:
+            14px;
+
+    }
+
+
+    .oxygen-about-contact-page
+    .contact-card {
+
+        padding:
+            23px;
+
+    }
+
+
+    .oxygen-about-contact-page
+    .contact-icon {
+
+        flex-basis:
+            48px;
+
+        width: 48px;
+        height: 48px;
+
+        border-radius:
+            14px;
+
+        font-size:
+            17px;
+
+    }
+
+
+    .oxygen-about-contact-page
+    .hours-row {
+
+        align-items:
+            flex-start;
+
+        flex-direction:
+            column;
+
+        gap: 5px;
+
+    }
+
+
+    .oxygen-about-contact-page
+    .social-link {
+
+        width: 46px;
+        height: 46px;
+
+    }
+
+}
+
+/* =========================================================
+   CONTACT FORM MESSAGES
+========================================================= */
+
+.oxygen-about-contact-page
+.contact-form-success {
+
+    padding: 14px 16px;
+
+    border:
+        1px solid
+        rgba(168, 85, 247, 0.30);
+
+    border-radius: 12px;
+
+    background:
+        rgba(168, 85, 247, 0.10);
+
+    color:
+        var(--about-lilac-light);
+
+    font-size: 13px;
+
+    line-height: 1.6;
+}
+
+
+.oxygen-about-contact-page
+.contact-form-error {
+
+    padding: 14px 16px;
+
+    border:
+        1px solid
+        rgba(255, 90, 90, 0.25);
+
+    border-radius: 12px;
+
+    background:
+        rgba(255, 70, 70, 0.08);
+
+    color:
+        #ff9a9a;
+
+    font-size: 13px;
+
+    line-height: 1.6;
+}
+
