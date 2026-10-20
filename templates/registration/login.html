@@ -1,0 +1,1381 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <title>Login | Persian Oxygen</title>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1"
+    >
+
+    <style>
+
+        /* =========================================================
+           GLOBAL
+           ========================================================= */
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html,
+        body {
+            width: 100%;
+            min-height: 100%;
+        }
+
+        body {
+            font-family:
+                "Times New Roman",
+                Times,
+                serif;
+
+            color: #ffffff;
+            background: #08080b;
+        }
+
+
+        /* =========================================================
+           PAGE
+           ========================================================= */
+
+        .account-page {
+            position: relative;
+
+            min-height: 100vh;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            padding: 45px 20px;
+
+            background-image:
+                linear-gradient(
+                    rgba(0, 0, 0, 0.30),
+                    rgba(0, 0, 0, 0.52)
+                ),
+                url(
+                    "{% static 'registration/login/images/account-background.jpg' %}"
+                );
+
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+
+        /* =========================================================
+           GLASS CARD
+           ========================================================= */
+
+        .login-glass {
+            width: 100%;
+            max-width: 500px;
+
+            padding: 42px 46px 38px;
+
+            background:
+                rgba(20, 20, 27, 0.28);
+
+            border:
+                1px solid
+                rgba(255, 255, 255, 0.85);
+
+            border-radius: 22px;
+
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+
+            box-shadow:
+                0 25px 70px
+                rgba(0, 0, 0, 0.55),
+
+                inset 0 0 30px
+                rgba(255, 255, 255, 0.03);
+        }
+
+
+        /* =========================================================
+           COMPANY
+           ========================================================= */
+
+        .company-name {
+            text-align: center;
+
+            font-size: 31px;
+            font-weight: 700;
+
+            letter-spacing: 0.5px;
+
+            margin-bottom: 13px;
+        }
+
+
+        .company-line {
+            width: 72%;
+            height: 2px;
+
+            margin:
+                0 auto
+                30px;
+
+            background:
+                linear-gradient(
+                    to right,
+                    rgba(194,145,255,0),
+                    #c89aff 25%,
+                    #ffffff 50%,
+                    #c89aff 75%,
+                    rgba(194,145,255,0)
+                );
+
+            border-radius: 50%;
+        }
+
+
+        /* =========================================================
+           WELCOME
+           ========================================================= */
+
+        .welcome-title {
+            text-align: center;
+
+            font-size: 29px;
+            font-weight: 700;
+
+            margin-bottom: 7px;
+        }
+
+
+        .welcome-subtitle {
+            text-align: center;
+
+            font-size: 16px;
+            font-weight: 400;
+
+            color:
+                rgba(255,255,255,0.86);
+
+            margin-bottom: 30px;
+        }
+
+
+        /* =========================================================
+           FORM FIELD
+           ========================================================= */
+
+        .field-group {
+            width: 100%;
+            margin-bottom: 20px;
+        }
+
+
+        .field-label {
+            display: block;
+            width: 100%;
+
+            text-align: left;
+
+            font-size: 16px;
+            font-weight: 700;
+
+            margin-bottom: 8px;
+
+            color: #ffffff;
+        }
+
+
+        /* =========================================================
+           GLASS INPUT
+           ========================================================= */
+
+        .input-wrapper {
+            position: relative;
+            width: 100%;
+        }
+
+
+        .login-input {
+            width: 100%;
+            height: 54px;
+
+            padding:
+                0 48px;
+
+            border:
+                1px solid
+                rgba(255,255,255,0.65);
+
+            border-radius: 11px;
+
+            background:
+                rgba(255,255,255,0.10);
+
+            color: #ffffff;
+
+            font-family:
+                "Times New Roman",
+                Times,
+                serif;
+
+            font-size: 16px;
+
+            outline: none;
+
+            backdrop-filter:
+                blur(10px);
+
+            -webkit-backdrop-filter:
+                blur(10px);
+
+            box-shadow:
+                inset 0 1px 1px
+                rgba(255,255,255,0.08);
+
+            transition:
+                border-color 0.2s ease,
+                background 0.2s ease,
+                box-shadow 0.2s ease;
+        }
+
+
+        .login-input:hover {
+            background:
+                rgba(255,255,255,0.13);
+        }
+
+
+        .login-input:focus {
+            border-color:
+                #c89aff;
+
+            background:
+                rgba(255,255,255,0.15);
+
+            box-shadow:
+                0 0 0 2px
+                rgba(200,154,255,0.14),
+
+                inset 0 1px 1px
+                rgba(255,255,255,0.08);
+        }
+
+
+        .login-input::placeholder {
+            color:
+                rgba(255,255,255,0.50);
+        }
+
+
+        /* =========================================================
+           GRAY INPUT ICONS
+           ========================================================= */
+
+        .input-icon {
+            position: absolute;
+
+            left: 16px;
+            top: 50%;
+
+            transform:
+                translateY(-50%);
+
+            width: 20px;
+            height: 20px;
+
+            z-index: 3;
+
+            pointer-events: none;
+        }
+
+
+        .input-icon svg {
+            width: 100%;
+            height: 100%;
+
+            display: block;
+        }
+
+
+        .input-icon svg path,
+        .input-icon svg rect,
+        .input-icon svg circle {
+            stroke: #a9a9af;
+        }
+
+
+        .input-icon svg circle[fill] {
+            fill: #a9a9af;
+            stroke: none;
+        }
+
+
+        /* =========================================================
+           GRAY PASSWORD EYE
+           ========================================================= */
+
+        .password-eye {
+            position: absolute;
+
+            right: 16px;
+            top: 50%;
+
+            transform:
+                translateY(-50%);
+
+            width: 20px;
+            height: 20px;
+
+            cursor: pointer;
+
+            z-index: 4;
+
+            opacity: 0.90;
+        }
+
+
+        .password-eye svg {
+            width: 100%;
+            height: 100%;
+        }
+
+
+        .password-eye svg path,
+        .password-eye svg circle {
+            stroke: #a9a9af;
+        }
+
+
+        .password-eye:hover {
+            opacity: 1;
+        }
+
+
+        /* =========================================================
+           ERRORS
+           ========================================================= */
+
+        .login-errors {
+            margin-bottom: 18px;
+
+            padding:
+                10px 13px;
+
+            border:
+                1px solid
+                rgba(255,100,100,0.55);
+
+            border-radius: 9px;
+
+            background:
+                rgba(120,0,0,0.20);
+
+            color: #ffffff;
+
+            font-size: 14px;
+
+            text-align: left;
+        }
+
+
+        /* =========================================================
+           OPTIONS
+           ========================================================= */
+
+        .login-options {
+            display: flex;
+
+            justify-content: space-between;
+            align-items: center;
+
+            width: 100%;
+
+            margin-top: 3px;
+            margin-bottom: 24px;
+
+            font-size: 15px;
+        }
+
+
+        .forgot-password {
+            color: #c99aff;
+
+            text-decoration: none;
+
+            order: 1;
+        }
+
+
+        .forgot-password:hover {
+            color: #ffffff;
+        }
+
+
+        .remember-box {
+            display: flex;
+
+            align-items: center;
+
+            gap: 8px;
+
+            color: #ffffff;
+
+            cursor: pointer;
+
+            order: 2;
+        }
+
+
+        .remember-box input {
+            width: 15px;
+            height: 15px;
+
+            accent-color: #b987ff;
+
+            cursor: pointer;
+        }
+
+
+        /* =========================================================
+           LOGIN BUTTON
+           ========================================================= */
+
+        .login-button {
+            position: relative;
+
+            width: 100%;
+            height: 52px;
+
+            border:
+                1px solid
+                rgba(255,255,255,0.75);
+
+            border-radius: 10px;
+
+            background:
+                rgba(177,126,255,0.82);
+
+            color: #ffffff;
+
+            font-family:
+                "Times New Roman",
+                Times,
+                serif;
+
+            font-size: 18px;
+            font-weight: 700;
+
+            cursor: pointer;
+
+            transition:
+                background 0.2s ease,
+                transform 0.2s ease,
+                box-shadow 0.2s ease;
+        }
+
+
+        .login-button:hover {
+            background:
+                rgba(194,147,255,0.95);
+
+            transform:
+                translateY(-1px);
+
+            box-shadow:
+                0 8px 25px
+                rgba(177,126,255,0.30);
+        }
+
+
+        .login-button:active {
+            transform:
+                translateY(0);
+        }
+
+
+        /* Right-facing arrow */
+
+        .login-arrow {
+            position: absolute;
+
+            left: 18px;
+            top: 50%;
+
+            transform:
+                translateY(-50%);
+
+            font-size: 23px;
+
+            line-height: 1;
+
+            font-weight: 400;
+        }
+
+
+        /* =========================================================
+           OR DIVIDER
+           ========================================================= */
+
+        .or-divider {
+            display: flex;
+
+            align-items: center;
+
+            width: 100%;
+
+            margin:
+                28px 0
+                24px;
+
+            color:
+                rgba(255,255,255,0.90);
+
+            font-size: 14px;
+        }
+
+
+        .or-divider::before,
+        .or-divider::after {
+            content: "";
+
+            flex: 1;
+
+            height: 1px;
+
+            background:
+                rgba(255,255,255,0.45);
+        }
+
+
+        .or-divider span {
+            margin:
+                0 13px;
+
+            white-space: nowrap;
+        }
+
+
+        /* =========================================================
+           SOCIAL CIRCLES
+           ORDER:
+           SAMSUNG / WINDOWS
+           APPLE
+           GOOGLE
+           ========================================================= */
+
+        .social-login {
+            width: 100%;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            direction: ltr;
+
+            gap: 18px;
+
+            margin-bottom: 27px;
+        }
+
+
+        .social-circle {
+            width: 58px;
+            height: 58px;
+
+            flex:
+                0 0 58px;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 50%;
+
+            background:
+                rgba(255,255,255,0.96);
+
+            border:
+                1px solid
+                rgba(255,255,255,1);
+
+            text-decoration: none;
+
+            cursor: pointer;
+
+            box-shadow:
+                0 7px 22px
+                rgba(0,0,0,0.30);
+
+            transition:
+                transform 0.2s ease,
+                box-shadow 0.2s ease;
+        }
+
+
+        .social-circle:hover {
+            transform:
+                translateY(-3px)
+                scale(1.05);
+
+            box-shadow:
+                0 10px 28px
+                rgba(0,0,0,0.42);
+        }
+
+
+        /* =========================================================
+           WINDOWS LOGO
+           ========================================================= */
+
+        .windows-logo {
+            width: 27px;
+            height: 27px;
+
+            display: block;
+        }
+
+
+        /* =========================================================
+           APPLE LOGO
+           ========================================================= */
+
+        .apple-logo {
+            width: 27px;
+            height: 27px;
+
+            display: block;
+        }
+
+
+        /* =========================================================
+           GOOGLE LOGO
+           ========================================================= */
+
+        .google-logo {
+            width: 27px;
+            height: 27px;
+
+            display: block;
+        }
+
+
+        /* =========================================================
+           SIGN UP
+           ========================================================= */
+
+        .signup-text {
+            text-align: center;
+
+            font-size: 15px;
+
+            color:
+                rgba(255,255,255,0.88);
+        }
+
+
+        .signup-text a {
+            color:
+                #c89aff;
+
+            font-weight: 700;
+
+            text-decoration: none;
+
+            margin-left: 4px;
+        }
+
+
+        .signup-text a:hover {
+            color: #ffffff;
+        }
+
+
+        /* =========================================================
+           MOBILE
+           ========================================================= */
+
+        @media (max-width: 600px) {
+
+            .account-page {
+                padding:
+                    25px 14px;
+            }
+
+
+            .login-glass {
+                max-width: 100%;
+
+                padding:
+                    32px 24px 30px;
+
+                border-radius: 18px;
+            }
+
+
+            .company-name {
+                font-size: 26px;
+            }
+
+
+            .company-line {
+                width: 80%;
+
+                margin-bottom: 25px;
+            }
+
+
+            .welcome-title {
+                font-size: 25px;
+            }
+
+
+            .welcome-subtitle {
+                font-size: 15px;
+
+                margin-bottom: 26px;
+            }
+
+
+            .field-label {
+                font-size: 15px;
+            }
+
+
+            .login-input {
+                height: 50px;
+
+                font-size: 15px;
+            }
+
+
+            .login-options {
+                font-size: 14px;
+
+                gap: 15px;
+            }
+
+
+            .social-login {
+                gap: 14px;
+            }
+
+
+            .social-circle {
+                width: 52px;
+                height: 52px;
+
+                flex-basis: 52px;
+            }
+
+
+            .windows-logo {
+                width: 25px;
+                height: 25px;
+            }
+
+
+            .apple-logo {
+                width: 25px;
+                height: 25px;
+            }
+
+
+            .google-logo {
+                width: 25px;
+                height: 25px;
+            }
+
+
+            .signup-text {
+                font-size: 14px;
+            }
+        }
+
+
+        @media (max-width: 380px) {
+
+            .login-glass {
+                padding:
+                    28px 19px 26px;
+            }
+
+
+            .company-name {
+                font-size: 24px;
+            }
+
+
+            .welcome-title {
+                font-size: 23px;
+            }
+
+
+            .login-options {
+                font-size: 13px;
+            }
+
+
+            .social-login {
+                gap: 11px;
+            }
+
+
+            .social-circle {
+                width: 48px;
+                height: 48px;
+
+                flex-basis: 48px;
+            }
+
+
+            .windows-logo {
+                width: 23px;
+                height: 23px;
+            }
+
+
+            .apple-logo {
+                width: 23px;
+                height: 23px;
+            }
+
+
+            .google-logo {
+                width: 23px;
+                height: 23px;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="account-page">
+
+
+    <div class="login-glass">
+
+
+        <!-- =====================================================
+             COMPANY
+             ===================================================== -->
+
+        <div class="company-name">
+            Persian Oxygen
+        </div>
+
+
+        <div class="company-line"></div>
+
+
+        <!-- =====================================================
+             WELCOME
+             ===================================================== -->
+
+        <div class="welcome-title">
+            Welcome back
+        </div>
+
+
+        <div class="welcome-subtitle">
+            Sign in to continue your account
+        </div>
+
+
+        <!-- =====================================================
+             LOGIN FORM
+             ===================================================== -->
+
+        <form
+            method="post"
+            action="{% url 'login' %}"
+        >
+
+            {% csrf_token %}
+
+
+            {% if form.non_field_errors %}
+
+                <div class="login-errors">
+                    {{ form.non_field_errors }}
+                </div>
+
+            {% endif %}
+
+
+            <!-- =================================================
+                 EMAIL
+                 ================================================= -->
+
+            <div class="field-group">
+
+                <label
+                    class="field-label"
+                    for="id_email"
+                >
+                    Email address
+                </label>
+
+
+                <div class="input-wrapper">
+
+
+                    <!-- Envelope -->
+
+                    <span
+                        class="input-icon"
+                        aria-hidden="true"
+                    >
+
+                        <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            xmlns="http://www.w3.org/2000/svg"
+                        >
+
+                            <rect
+                                x="3"
+                                y="5"
+                                width="18"
+                                height="14"
+                                rx="2"
+                                stroke="#a9a9af"
+                                stroke-width="1.7"
+                            />
+
+                            <path
+                                d="M4 7L12 13L20 7"
+                                stroke="#a9a9af"
+                                stroke-width="1.7"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                            />
+
+                        </svg>
+
+                    </span>
+
+
+                    <input
+                        type="email"
+                        name="email"
+                        id="id_email"
+                        class="login-input"
+                        placeholder="Enter your email address"
+                        autocomplete="email"
+                        value="{{ form.email.value|default:'' }}"
+                        required
+                    >
+
+                </div>
+
+            </div>
+
+
+            <!-- =================================================
+                 PASSWORD
+                 ================================================= -->
+
+            <div class="field-group">
+
+                <label
+                    class="field-label"
+                    for="id_password"
+                >
+                    Password
+                </label>
+
+
+                <div class="input-wrapper">
+
+
+                    <!-- Lock -->
+
+                    <span
+                        class="input-icon"
+                        aria-hidden="true"
+                    >
+
+                        <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            xmlns="http://www.w3.org/2000/svg"
+                        >
+
+                            <rect
+                                x="5"
+                                y="10"
+                                width="14"
+                                height="10"
+                                rx="2"
+                                stroke="#a9a9af"
+                                stroke-width="1.7"
+                            />
+
+                            <path
+                                d="M8 10V7.5C8 5.29 9.79 3.5 12 3.5C14.21 3.5 16 5.29 16 7.5V10"
+                                stroke="#a9a9af"
+                                stroke-width="1.7"
+                                stroke-linecap="round"
+                            />
+
+                            <circle
+                                cx="12"
+                                cy="15"
+                                r="1"
+                                fill="#a9a9af"
+                            />
+
+                        </svg>
+
+                    </span>
+
+
+                    <input
+                        type="password"
+                        name="password"
+                        id="id_password"
+                        class="login-input"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        required
+                    >
+
+
+                    <!-- Eye -->
+
+                    <span
+                        class="password-eye"
+                        id="passwordEye"
+                        aria-label="Show password"
+                        role="button"
+                        tabindex="0"
+                    >
+
+                        <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            xmlns="http://www.w3.org/2000/svg"
+                        >
+
+                            <path
+                                d="M2.5 12C4.2 7.8 7.55 5.5 12 5.5C16.45 5.5 19.8 7.8 21.5 12C19.8 16.2 16.45 18.5 12 18.5C7.55 18.5 4.2 16.2 2.5 12Z"
+                                stroke="#a9a9af"
+                                stroke-width="1.6"
+                                stroke-linejoin="round"
+                            />
+
+                            <circle
+                                cx="12"
+                                cy="12"
+                                r="3"
+                                stroke="#a9a9af"
+                                stroke-width="1.6"
+                            />
+
+                        </svg>
+
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- =================================================
+                 OPTIONS
+                 ================================================= -->
+
+            <div class="login-options">
+
+
+                <a
+                    href="{% url 'password_reset' %}"
+                    class="forgot-password"
+                >
+                    Forgot password?
+                </a>
+
+
+                <label class="remember-box">
+
+                    <input
+                        type="checkbox"
+                        name="remember_me"
+                        id="remember_me"
+                    >
+
+                    <span>
+                        Remember me
+                    </span>
+
+                </label>
+
+
+            </div>
+
+
+            <!-- =================================================
+                 LOGIN
+                 ================================================= -->
+
+            <button
+                type="submit"
+                class="login-button"
+            >
+
+                <span class="login-arrow">
+                    →
+                </span>
+
+                Login
+
+            </button>
+
+
+            <!-- =================================================
+                 OR
+                 ================================================= -->
+
+            <div class="or-divider">
+
+                <span>
+                    OR
+                </span>
+
+            </div>
+
+
+            <!-- =================================================
+                 SOCIAL LOGIN
+                 WINDOWS / APPLE / GOOGLE
+                 ================================================= -->
+
+            <div class="social-login">
+
+
+                <!-- WINDOWS -->
+
+                <a
+                    href="#"
+                    class="social-circle"
+                    aria-label="Continue with Windows"
+                    title="Continue with Windows"
+                >
+
+                    <svg
+                        class="windows-logo"
+                        viewBox="0 0 24 24"
+                        xmlns="http://www.w3.org/2000/svg"
+                    >
+
+                        <path
+                            fill="#0078D4"
+                            d="M2 3.5L10.5 2.3V10.8H2V3.5Z"
+                        />
+
+                        <path
+                            fill="#0078D4"
+                            d="M11.5 2.15L22 0.7V10.8H11.5V2.15Z"
+                        />
+
+                        <path
+                            fill="#0078D4"
+                            d="M2 11.8H10.5V20.3L2 19.1V11.8Z"
+                        />
+
+                        <path
+                            fill="#0078D4"
+                            d="M11.5 11.8H22V21.9L11.5 20.45V11.8Z"
+                        />
+
+                    </svg>
+
+                </a>
+
+
+                <!-- APPLE -->
+
+                <a
+                    href="#"
+                    class="social-circle"
+                    aria-label="Continue with Apple"
+                    title="Continue with Apple"
+                >
+
+                    <svg
+                        class="apple-logo"
+                        viewBox="0 0 24 24"
+                        xmlns="http://www.w3.org/2000/svg"
+                    >
+
+                        <path
+                            fill="#000000"
+                            d="M17.05 12.54C17.03 10.29 18.89 9.2 18.97 9.15C17.92 7.62 16.29 7.41 15.72 7.39C14.34 7.25 13 8.21 12.3 8.21C11.59 8.21 10.5 7.41 9.34 7.43C7.82 7.45 6.42 8.31 5.64 9.65C4.05 12.41 5.24 16.47 6.76 18.7C7.51 19.79 8.38 21.01 9.53 20.97C10.65 20.92 11.07 20.24 12.42 20.24C13.77 20.24 14.15 20.97 15.32 20.94C16.52 20.92 17.28 19.85 18.01 18.75C18.86 17.5 19.21 16.28 19.23 16.22C19.2 16.21 16.91 15.32 17.05 12.54ZM14.8 5.92C15.42 5.17 15.84 4.13 15.72 3.09C14.83 3.13 13.75 3.68 13.11 4.43C12.54 5.09 12.04 6.15 12.17 7.16C13.16 7.24 14.18 6.66 14.8 5.92Z"
+                        />
+
+                    </svg>
+
+                </a>
+
+
+                <!-- GOOGLE -->
+
+                <a
+                    href="#"
+                    class="social-circle"
+                    aria-label="Continue with Google"
+                    title="Continue with Google"
+                >
+
+                    <svg
+                        class="google-logo"
+                        viewBox="0 0 24 24"
+                        xmlns="http://www.w3.org/2000/svg"
+                    >
+
+                        <path
+                            fill="#4285F4"
+                            d="M21.35 12.27C21.35 11.48 21.28 10.72 21.13 10H12V14.3H17.23C17.01 15.43 16.37 16.39 15.29 17.1V19.53H18.43C20.27 17.84 21.35 15.35 21.35 12.27Z"
+                        />
+
+                        <path
+                            fill="#34A853"
+                            d="M12 21.75C14.63 21.75 16.84 20.88 18.45 19.39L15.31 16.96C14.44 17.54 13.33 17.88 12 17.88C9.46 17.88 7.31 16.16 6.54 13.85H3.3V16.35C5.04 19.56 8.31 21.75 12 21.75Z"
+                        />
+
+                        <path
+                            fill="#FBBC05"
+                            d="M6.54 13.85C6.34 13.26 6.23 12.64 6.23 12C6.23 11.36 6.34 10.74 6.54 10.15V7.65H3.3C2.62 8.95 2.25 10.43 2.25 12C2.25 13.57 2.62 15.05 3.3 16.35L6.54 13.85Z"
+                        />
+
+                        <path
+                            fill="#EA4335"
+                            d="M12 6.12C13.43 6.12 14.71 6.61 15.72 7.57L18.51 4.78C16.83 3.2 14.63 2.25 12 2.25C8.31 2.25 5.04 4.44 3.3 7.65L6.54 10.15C7.31 7.84 9.46 6.12 12 6.12Z"
+                        />
+
+                    </svg>
+
+                </a>
+
+
+            </div>
+
+
+        </form>
+
+
+        <!-- =====================================================
+             SIGN UP
+             ===================================================== -->
+
+        <div class="signup-text">
+
+            Don't have an account?
+
+            <a href="{% url 'register' %}">
+                Sign up
+            </a>
+
+        </div>
+
+
+    </div>
+
+
+</div>
+
+
+<!-- =========================================================
+     PASSWORD VISIBILITY
+     ========================================================= -->
+
+<script>
+
+    document.addEventListener(
+        "DOMContentLoaded",
+        function () {
+
+            const passwordInput =
+                document.getElementById(
+                    "id_password"
+                );
+
+            const passwordEye =
+                document.getElementById(
+                    "passwordEye"
+                );
+
+
+            if (
+                !passwordInput ||
+                !passwordEye
+            ) {
+                return;
+            }
+
+
+            passwordEye.addEventListener(
+                "click",
+                function () {
+
+                    if (
+                        passwordInput.type ===
+                        "password"
+                    ) {
+
+                        passwordInput.type =
+                            "text";
+
+                    } else {
+
+                        passwordInput.type =
+                            "password";
+                    }
+
+                }
+            );
+
+
+            passwordEye.addEventListener(
+                "keydown",
+                function (event) {
+
+                    if (
+                        event.key === "Enter" ||
+                        event.key === " "
+                    ) {
+
+                        event.preventDefault();
+
+                        passwordEye.click();
+                    }
+
+                }
+            );
+
+        }
+    );
+
+</script>
+
+
+</body>
+
+</html>
