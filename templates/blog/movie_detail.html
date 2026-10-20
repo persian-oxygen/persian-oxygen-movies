@@ -1,0 +1,2071 @@
+{% extends 'blog/base.html' %}
+{% load static %}
+
+{% block title %}
+    | {{ movie.title_en }}
+{% endblock %}
+
+
+{% block custome-header %}
+
+<link
+    href="{% static 'blog/css/movie-detail.css' %}"
+    rel="stylesheet"
+>
+
+<script
+    src="{% static 'blog/js/movie-detail.js' %}"
+    defer>
+</script>
+
+{% endblock %}
+
+
+{% block main %}
+
+<div class="oxygen-movie-detail">
+
+
+    <!-- =====================================================
+         SECTION 1 — MOVIE HERO
+         ===================================================== -->
+
+    <section class="oxygen-detail-hero">
+
+        <div
+            class="oxygen-detail-backdrop"
+            {% if movie.backdrop %}
+                style="background-image: url('{{ movie.backdrop.url }}');"
+            {% elif movie.poster %}
+                style="background-image: url('{{ movie.poster.url }}');"
+            {% endif %}
+        ></div>
+
+        <div class="oxygen-detail-overlay"></div>
+
+
+        <div class="oxygen-detail-content">
+
+            <h1 class="oxygen-detail-title">
+                {{ movie.title_en }}
+            </h1>
+
+
+            <div class="oxygen-detail-meta">
+
+                {% if movie.release_year %}
+                    <span>{{ movie.release_year }}</span>
+                {% endif %}
+
+                {% if movie.age_rating %}
+                    <span class="oxygen-detail-separator">•</span>
+
+                    <span>
+                        {{ movie.get_age_rating_display }}
+                    </span>
+                {% endif %}
+
+                {% if movie.content_type %}
+                    <span class="oxygen-detail-separator">•</span>
+
+                    <span>
+                        {{ movie.get_content_type_display }}
+                    </span>
+                {% endif %}
+
+                {% if movie.duration %}
+                    <span class="oxygen-detail-separator">•</span>
+
+                    <span>
+                        {{ movie.formatted_duration }}
+                    </span>
+                {% endif %}
+
+            </div>
+
+
+            <div class="oxygen-detail-buttons">
+
+                <a
+                    href="#download-box"
+                    class="oxygen-detail-btn"
+                >
+                    <span class="oxygen-detail-btn-icon">
+                        ▶
+                    </span>
+
+                    <span>
+                        Play
+                    </span>
+                </a>
+
+
+                <a
+                    href="#"
+                    class="oxygen-detail-btn oxygen-my-list-trigger"
+                >
+                    <span class="oxygen-detail-btn-icon oxygen-my-list-trigger">
+                        ＋
+                    </span>
+
+                    <span>
+                        My List
+                    </span>
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         SECTION 2 — POSTER + INFORMATION + POPULARITY
+         ===================================================== -->
+
+    <section class="oxygen-detail-section-2">
+
+
+        <!-- =================================================
+             LEFT — POSTER
+             ================================================= -->
+
+        <div class="oxygen-detail-poster-wrapper">
+
+            <div class="oxygen-detail-poster">
+
+                <img
+                    src="{{ movie.poster.url }}"
+                    alt="{{ movie.title_en }}"
+                >
+
+
+                <div class="oxygen-detail-poster-actions">
+
+                    <a
+                        href="#"
+                        class="oxygen-detail-action oxygen-detail-favorites"
+                        data-favorite-toggle
+                        data-movie-id="{{ movie.pk }}"
+                        data-status-url="{% url 'account:favorite_status' %}"
+                        data-toggle-url="{% url 'account:toggle_favorite' %}"
+                        data-authenticated="{{ request.user.is_authenticated|yesno:'true,false' }}"
+                        aria-label="Add to favorites"
+                        aria-pressed="false"
+                    >
+                        <span class="oxygen-detail-plus">＋</span>
+                        <span data-favorite-label>Add to favorites</span>
+                    </a>
+
+
+                    <a
+                        href="#"
+                        class="oxygen-detail-action oxygen-detail-heart"
+                        aria-label="Add to Watchlist"
+                        aria-pressed="false"
+                        data-watchlist-toggle
+                        data-movie-id="{{ movie.pk }}"
+                        data-status-url="{% url 'account:watchlist_status' %}"
+                        data-toggle-url="{% url 'account:toggle_watchlist' %}"
+                        data-authenticated="{{ request.user.is_authenticated|yesno:'true,false' }}"
+                    >
+                        ♥
+                    </a>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 MOVIE RATING — 5 STARS
+                 ================================================= -->
+
+            <div class="oxygen-detail-rating">
+
+                <div class="oxygen-rating-stars">
+
+                    <span class="oxygen-rating-stars-empty">
+                        ★★★★★
+                    </span>
+
+                    <span
+                        class="oxygen-rating-stars-filled"
+                        style="width: {% widthratio movie.rating 10 100 %}%"
+                    >
+                        ★★★★★
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =================================================
+             RIGHT AREA — INFORMATION + VISUALS
+             ================================================= -->
+
+        <div class="oxygen-detail-right-area">
+
+
+            <!-- =================================================
+                 MOVIE INFORMATION
+                 ================================================= -->
+
+            <div class="oxygen-detail-info">
+
+
+                <!-- TITLE -->
+
+                <div class="oxygen-detail-info-item">
+
+                    <div class="oxygen-detail-info-label">
+                        Title:
+                    </div>
+
+                    <div class="oxygen-detail-info-value">
+                        {{ movie.title_en }}
+                    </div>
+
+                </div>
+
+
+
+                <!-- CASTS -->
+
+                <div class="oxygen-detail-info-item">
+
+                    <div class="oxygen-detail-info-label">
+                        Casts:
+                    </div>
+
+                    <div class="oxygen-detail-info-value">
+
+                        {% for cast in movie.cast_members.all %}
+
+                            {{ cast.actor_name }}
+
+                            {% if not forloop.last %}
+                                ,
+                            {% endif %}
+
+                        {% empty %}
+
+                            {{ movie.casts|default:"-" }}
+
+                        {% endfor %}
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- CREATOR -->
+
+                <div class="oxygen-detail-info-item">
+
+                    <div class="oxygen-detail-info-label">
+                        Creator:
+                    </div>
+
+                    <div class="oxygen-detail-info-value">
+
+                        {% for creator in movie.creators.all %}
+
+                            {{ creator.name }}
+
+                            {% if not forloop.last %}
+                                ,
+                            {% endif %}
+
+                        {% empty %}
+
+                            {{ movie.creator|default:"-" }}
+
+                        {% endfor %}
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- DIRECTOR -->
+
+                <div class="oxygen-detail-info-item">
+
+                    <div class="oxygen-detail-info-label">
+                        Director:
+                    </div>
+
+                    <div class="oxygen-detail-info-value">
+
+                        {% for director in movie.directors.all %}
+
+                            {{ director.name }}
+
+                            {% if not forloop.last %}
+                                ,
+                            {% endif %}
+
+                        {% empty %}
+
+                            -
+
+                        {% endfor %}
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- GENRE -->
+
+                <div class="oxygen-detail-info-item">
+
+                    <div class="oxygen-detail-info-label">
+                        Genre:
+                    </div>
+
+                    <div class="oxygen-detail-genres">
+
+                        {% for genre in movie.genres.all %}
+
+                            <span class="oxygen-detail-genre">
+                                {{ genre.title_en }}
+                            </span>
+
+                        {% endfor %}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 VISUAL AREA
+                 ================================================= -->
+
+            <div class="oxygen-detail-visual-area">
+
+
+                <!-- =================================================
+                     POPULARITY RANKING
+                     ================================================= -->
+
+                <div class="oxygen-detail-popularity">
+
+                    <div
+                        class="oxygen-popularity-circle"
+                        style="--popularity-percent: {{ movie.popularity_score }};"
+                    >
+
+                        <svg
+                            class="oxygen-popularity-ring"
+                            viewBox="0 0 120 120"
+                            aria-hidden="true"
+                        >
+
+                            <circle
+                                class="oxygen-popularity-ring-bg"
+                                cx="60"
+                                cy="60"
+                                r="52"
+                                pathLength="100"
+                            ></circle>
+
+
+                            <circle
+                                class="oxygen-popularity-ring-fill"
+                                cx="60"
+                                cy="60"
+                                r="52"
+                                pathLength="100"
+                            ></circle>
+
+                        </svg>
+
+
+                        <div class="oxygen-popularity-content">
+
+                            <div class="oxygen-popularity-star">
+                                ★
+                            </div>
+
+                            <div class="oxygen-popularity-value">
+                                {{ movie.popularity_score|floatformat:0 }}
+                            </div>
+
+                            <div class="oxygen-popularity-label">
+                                OUT OF 100
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     MOVIE ARTWORK
+                     ================================================= -->
+
+                <div class="oxygen-movie-artwork">
+
+
+                    <!-- CIRCLE -->
+
+                    <div class="oxygen-artwork-circle">
+
+                        <div class="oxygen-artwork-circle-inner"></div>
+
+                    </div>
+
+
+                    <!-- SQUARE -->
+
+                    <div class="oxygen-artwork-square">
+
+                        <div class="oxygen-artwork-image">
+
+                            {% if movie.popularity_image %}
+
+                                <img
+                                    src="{{ movie.popularity_image.url }}"
+                                    alt="{{ movie.title_en }}"
+                                >
+
+                            {% else %}
+
+                                <img
+                                    src="{{ movie.poster.url }}"
+                                    alt="{{ movie.title_en }}"
+                                >
+
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         SECTION 3 — DETAIL TABS
+         ===================================================== -->
+
+    <section class="oxygen-detail-tabs">
+
+        <div class="oxygen-detail-tabs-inner">
+
+            <button
+                type="button"
+                class="oxygen-detail-tab active"
+                data-tab="film-information"
+            >
+                Film Information
+            </button>
+
+
+            <button
+                type="button"
+                class="oxygen-detail-tab"
+                data-tab="download-box"
+            >
+                Download Box
+            </button>
+
+
+            <button
+                type="button"
+                class="oxygen-detail-tab"
+                data-tab="comments"
+            >
+                Comments
+            </button>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         SECTION 4 — TAB CONTENT
+         ===================================================== -->
+
+    <div class="oxygen-detail-tab-content">
+
+
+
+        <!-- =================================================
+             FILM INFORMATION
+             ================================================= -->
+
+        <section
+            id="film-information"
+            class="oxygen-tab-panel oxygen-film-information active"
+        >
+
+
+            <!-- =================================================
+                 DESCRIPTION
+                 ================================================= -->
+
+            <div class="oxygen-film-description">
+
+                <h2 class="oxygen-film-section-title">
+                    Description
+                </h2>
+
+
+                <div class="oxygen-film-description-text">
+                    {{ movie.description_en|linebreaks }}
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 SEPARATOR
+                 ================================================= -->
+
+            <div class="oxygen-film-separator"></div>
+
+
+
+            <!-- =================================================
+                 FILM INFORMATION TABLE
+                 ================================================= -->
+
+            <div class="oxygen-film-information-table">
+
+
+                <!-- YEAR -->
+
+                {% if movie.release_year %}
+
+                <div class="oxygen-film-information-row">
+
+                    <div class="oxygen-film-information-label">
+
+                        <svg
+                            class="oxygen-film-info-icon"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            aria-hidden="true"
+                        >
+
+                            <rect
+                                x="3"
+                                y="5"
+                                width="18"
+                                height="16"
+                                rx="2"
+                            ></rect>
+
+                            <path d="M16 3V7"></path>
+                            <path d="M8 3V7"></path>
+                            <path d="M3 10H21"></path>
+
+                        </svg>
+
+                        <span>
+                            Year of Publication
+                        </span>
+
+                    </div>
+
+
+                    <div class="oxygen-film-information-value">
+                        {{ movie.release_year }}
+                    </div>
+
+                </div>
+
+                {% endif %}
+
+
+
+                <!-- AGE RATING -->
+
+                {% if movie.age_rating %}
+
+                <div class="oxygen-film-information-row">
+
+                    <div class="oxygen-film-information-label">
+
+                        <svg
+                            class="oxygen-film-info-icon"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            aria-hidden="true"
+                        >
+
+                            <path
+                                d="M12 3L20 6V11C20 16 16.5 19.5 12 21C7.5 19.5 4 16 4 11V6L12 3Z"
+                            ></path>
+
+                            <path d="M9 12L11 14L15 10"></path>
+
+                        </svg>
+
+                        <span>
+                            Age Rating
+                        </span>
+
+                    </div>
+
+
+                    <div class="oxygen-film-information-value">
+                        {{ movie.get_age_rating_display }}
+                    </div>
+
+                </div>
+
+                {% endif %}
+
+
+
+                <!-- DURATION -->
+
+                {% if movie.duration %}
+
+                <div class="oxygen-film-information-row">
+
+                    <div class="oxygen-film-information-label">
+
+                        <svg
+                            class="oxygen-film-info-icon"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            aria-hidden="true"
+                        >
+
+                            <circle
+                                cx="12"
+                                cy="12"
+                                r="9"
+                            ></circle>
+
+                            <path d="M12 7V12L15 14"></path>
+
+                        </svg>
+
+                        <span>
+                            Duration
+                        </span>
+
+                    </div>
+
+
+                    <div class="oxygen-film-information-value">
+                        {{ movie.duration }} minutes
+                    </div>
+
+                </div>
+
+                {% endif %}
+
+
+
+                <!-- COUNTRY -->
+
+                {% if movie.country %}
+
+                <div class="oxygen-film-information-row">
+
+                    <div class="oxygen-film-information-label">
+
+                        <svg
+                            class="oxygen-film-info-icon"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            aria-hidden="true"
+                        >
+
+                            <circle
+                                cx="12"
+                                cy="12"
+                                r="9"
+                            ></circle>
+
+                            <path d="M3 12H21"></path>
+
+                            <path
+                                d="M12 3C14.5 5.5 15.5 8.5 15.5 12C15.5 15.5 14.5 18.5 12 21"
+                            ></path>
+
+                            <path
+                                d="M12 3C9.5 5.5 8.5 8.5 8.5 12C8.5 15.5 9.5 18.5 12 21"
+                            ></path>
+
+                        </svg>
+
+                        <span>
+                            Country
+                        </span>
+
+                    </div>
+
+
+                    <div class="oxygen-film-information-value">
+                        {{ movie.get_country_display }}
+                    </div>
+
+                </div>
+
+                {% endif %}
+
+
+
+                <!-- LANGUAGE -->
+
+                {% if movie.language %}
+
+                <div class="oxygen-film-information-row">
+
+                    <div class="oxygen-film-information-label">
+
+                        <svg
+                            class="oxygen-film-info-icon"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            aria-hidden="true"
+                        >
+
+                            <path d="M4 5H14"></path>
+                            <path d="M9 3V5"></path>
+                            <path d="M6 5C6.8 9 9.2 12 13 14"></path>
+                            <path d="M12 5C11.2 9 8.8 12 5 14"></path>
+
+                            <path d="M14 19H21"></path>
+                            <path d="M17.5 13L14.5 21"></path>
+                            <path d="M15.5 18H19.5"></path>
+
+                        </svg>
+
+                        <span>
+                            Language
+                        </span>
+
+                    </div>
+
+
+                    <div class="oxygen-film-information-value">
+                        {{ movie.get_language_display }}
+                    </div>
+
+                </div>
+
+                {% endif %}
+
+
+
+                <!-- NETWORK -->
+
+                {% if movie.network %}
+
+                <div class="oxygen-film-information-row">
+
+                    <div class="oxygen-film-information-label">
+
+                        <svg
+                            class="oxygen-film-info-icon"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            aria-hidden="true"
+                        >
+
+                            <rect
+                                x="3"
+                                y="5"
+                                width="18"
+                                height="13"
+                                rx="2"
+                            ></rect>
+
+                            <path d="M8 21H16"></path>
+                            <path d="M12 18V21"></path>
+
+                        </svg>
+
+                        <span>
+                            Network
+                        </span>
+
+                    </div>
+
+
+                    <div class="oxygen-film-information-value">
+                        {{ movie.network }}
+                    </div>
+
+                </div>
+
+                {% endif %}
+
+
+
+                <!-- NEXT EPISODE -->
+
+                {% if movie.next_episode %}
+
+                <div class="oxygen-film-information-row">
+
+                    <div class="oxygen-film-information-label">
+
+                        <svg
+                            class="oxygen-film-info-icon"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            aria-hidden="true"
+                        >
+
+                            <rect
+                                x="3"
+                                y="5"
+                                width="18"
+                                height="16"
+                                rx="2"
+                            ></rect>
+
+                            <path d="M16 3V7"></path>
+                            <path d="M8 3V7"></path>
+                            <path d="M3 10H21"></path>
+
+                            <path d="M10 15L13 17L17 13"></path>
+
+                        </svg>
+
+                        <span>
+                            Next Episode
+                        </span>
+
+                    </div>
+
+
+                    <div class="oxygen-film-information-value">
+                        {{ movie.next_episode|date:"F d, Y" }}
+                    </div>
+
+                </div>
+
+                {% endif %}
+
+
+
+                <!-- END -->
+
+                {% if movie.end_date %}
+
+                <div class="oxygen-film-information-row">
+
+                    <div class="oxygen-film-information-label">
+
+                        <svg
+                            class="oxygen-film-info-icon"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            aria-hidden="true"
+                        >
+
+                            <rect
+                                x="3"
+                                y="5"
+                                width="18"
+                                height="16"
+                                rx="2"
+                            ></rect>
+
+                            <path d="M16 3V7"></path>
+                            <path d="M8 3V7"></path>
+                            <path d="M3 10H21"></path>
+
+                            <path d="M9 14L15 18"></path>
+                            <path d="M15 14L9 18"></path>
+
+                        </svg>
+
+                        <span>
+                            End
+                        </span>
+
+                    </div>
+
+
+                    <div class="oxygen-film-information-value">
+                        {{ movie.end_date|date:"F d, Y" }}
+                    </div>
+
+                </div>
+
+                {% endif %}
+
+
+
+                <!-- AIRING -->
+
+                {% if movie.airing %}
+
+                <div class="oxygen-film-information-row">
+
+                    <div class="oxygen-film-information-label">
+
+                        <svg
+                            class="oxygen-film-info-icon"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            aria-hidden="true"
+                        >
+
+                            <rect
+                                x="3"
+                                y="5"
+                                width="18"
+                                height="14"
+                                rx="2"
+                            ></rect>
+
+                            <path d="M7 21H17"></path>
+                            <path d="M9 2L7 5"></path>
+                            <path d="M15 2L17 5"></path>
+
+                            <path d="M8 10L11 12L8 14"></path>
+                            <path d="M13 14H16"></path>
+
+                        </svg>
+
+                        <span>
+                            Airing
+                        </span>
+
+                    </div>
+
+
+                    <div class="oxygen-film-information-value">
+                        {{ movie.airing|date:"F d, Y" }}
+                    </div>
+
+                </div>
+
+                {% endif %}
+
+
+
+                <!-- STATUS -->
+
+                {% if movie.status %}
+
+                <div class="oxygen-film-information-row">
+
+                    <div class="oxygen-film-information-label">
+
+                        <svg
+                            class="oxygen-film-info-icon"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            aria-hidden="true"
+                        >
+
+                            <circle
+                                cx="12"
+                                cy="12"
+                                r="9"
+                            ></circle>
+
+                            <path d="M8 12L11 15L16 9"></path>
+
+                        </svg>
+
+                        <span>
+                            Status
+                        </span>
+
+                    </div>
+
+
+                    <div class="oxygen-film-information-value">
+                        {{ movie.get_status_display }}
+                    </div>
+
+                </div>
+
+                {% endif %}
+
+            </div>
+
+
+
+            <!-- =================================================
+                 CAST
+                 ================================================= -->
+
+            {% if movie.cast_members.exists %}
+
+            <div class="oxygen-people-box oxygen-cast-box">
+
+                <div class="oxygen-people-box-title">
+                    Cast
+                </div>
+
+
+                <div class="oxygen-people-box-content">
+
+                    <div class="oxygen-cast-list">
+
+                        {% for cast in movie.cast_members.all %}
+
+                        <div class="oxygen-cast-member">
+
+
+                            <!-- PHOTO -->
+
+                            <div class="oxygen-cast-photo">
+
+                                {% if cast.actor_photo %}
+
+                                    <img
+                                        src="{{ cast.actor_photo.url }}"
+                                        alt="{{ cast.actor_name }}"
+                                    >
+
+                                {% endif %}
+
+                            </div>
+
+
+                            <!-- CHARACTER -->
+
+                            <div class="oxygen-cast-character">
+                                {{ cast.character_name }}
+                            </div>
+
+
+                            <!-- ACTOR -->
+
+                            <div class="oxygen-cast-actor">
+                                {{ cast.actor_name }}
+                            </div>
+
+
+                        </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            {% endif %}
+
+
+
+            <!-- =================================================
+                 CREATOR
+                 ================================================= -->
+
+            {% if movie.creators.exists %}
+
+            <div class="oxygen-people-box oxygen-creator-box">
+
+                <div class="oxygen-people-box-title">
+                    Creator
+                </div>
+
+
+                <div class="oxygen-people-box-content">
+
+                    <div class="oxygen-cast-list">
+
+                        {% for creator in movie.creators.all %}
+
+                        <div class="oxygen-cast-member">
+
+
+                            <!-- CREATOR PHOTO -->
+
+                            <div class="oxygen-cast-photo">
+
+                                {% if creator.photo %}
+
+                                    <img
+                                        src="{{ creator.photo.url }}"
+                                        alt="{{ creator.name }}"
+                                    >
+
+                                {% endif %}
+
+                            </div>
+
+
+                            <!-- ROLE -->
+
+                            <div class="oxygen-cast-character">
+                                Creator
+                            </div>
+
+
+                            <!-- NAME -->
+
+                            <div class="oxygen-cast-actor">
+                                {{ creator.name }}
+                            </div>
+
+
+                        </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            {% endif %}
+
+
+
+            <!-- =================================================
+                 DIRECTOR
+                 ================================================= -->
+
+            {% if movie.directors.exists %}
+
+            <div class="oxygen-people-box oxygen-director-box">
+
+                <div class="oxygen-people-box-title">
+                    Director
+                </div>
+
+
+                <div class="oxygen-people-box-content">
+
+                    <div class="oxygen-cast-list">
+
+                        {% for director in movie.directors.all %}
+
+                        <div class="oxygen-cast-member">
+
+
+                            <!-- DIRECTOR PHOTO -->
+
+                            <div class="oxygen-cast-photo">
+
+                                {% if director.photo %}
+
+                                    <img
+                                        src="{{ director.photo.url }}"
+                                        alt="{{ director.name }}"
+                                    >
+
+                                {% endif %}
+
+                            </div>
+
+
+                            <!-- ROLE -->
+
+                            <div class="oxygen-cast-character">
+                                Director
+                            </div>
+
+
+                            <!-- NAME -->
+
+                            <div class="oxygen-cast-actor">
+                                {{ director.name }}
+                            </div>
+
+
+                        </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            {% endif %}
+
+        </section>
+
+
+
+        <!-- =================================================
+             DOWNLOAD BOX
+             ================================================= -->
+
+        <section
+            id="download-box"
+            class="oxygen-tab-panel oxygen-download-box-panel"
+        >
+
+            <div class="oxygen-download-box">
+
+
+                <div class="oxygen-download-box-title">
+
+                    <span class="oxygen-download-dot">
+                        •
+                    </span>
+
+                    <span>
+                        Download Box
+                    </span>
+
+                    <span class="oxygen-download-dot">
+                        •
+                    </span>
+
+                </div>
+
+
+
+                <div class="oxygen-download-notices">
+
+
+                    <!-- NOTICE 1 -->
+
+                    <div class="oxygen-download-notice">
+
+                        <div class="oxygen-download-notice-icon">
+                            !
+                        </div>
+
+                        <div class="oxygen-download-notice-text">
+                            Online streaming 1 is only available with the Chrome browser.
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- NOTICE 2 -->
+
+                    <div class="oxygen-download-notice">
+
+                        <div class="oxygen-download-notice-icon">
+                            !
+                        </div>
+
+                        <div class="oxygen-download-notice-text">
+                            Online streaming 2 is available after installing KMPlayer.
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- NOTICE 3 -->
+
+                    <div class="oxygen-download-notice">
+
+                        <div class="oxygen-download-notice-icon">
+                            !
+                        </div>
+
+                        <div class="oxygen-download-notice-text">
+                            If you encounter a 503 error while downloading, please turn off your VPN.
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- =================================================
+                         DOWNLOAD ACTION BUTTONS
+                         ================================================= -->
+
+                    <div class="oxygen-download-actions">
+
+
+                        <!-- SHARE -->
+
+                        <button
+                            type="button"
+                            class="oxygen-download-action oxygen-share-button"
+                            id="oxygenShareButton"
+                        >
+
+                            <span class="oxygen-download-action-content">
+
+                                <svg
+                                    class="oxygen-download-icon"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    aria-hidden="true"
+                                >
+
+                                    <circle
+                                        cx="18"
+                                        cy="5"
+                                        r="3"
+                                    ></circle>
+
+                                    <circle
+                                        cx="6"
+                                        cy="12"
+                                        r="3"
+                                    ></circle>
+
+                                    <circle
+                                        cx="18"
+                                        cy="19"
+                                        r="3"
+                                    ></circle>
+
+                                    <path d="M8.7 10.5L15.3 6.5"></path>
+                                    <path d="M8.7 13.5L15.3 17.5"></path>
+
+                                </svg>
+
+
+                                <span>
+                                    Share
+                                </span>
+
+                            </span>
+
+                        </button>
+
+
+
+                        <!-- REPORT BROKEN LINK -->
+
+                        <button
+                            type="button"
+                            class="oxygen-download-action oxygen-report-button"
+                            id="oxygenReportButton"
+                            data-movie-id="{{ movie.pk }}"
+                            data-report-url="{% url 'blog:report_broken_link' %}"
+                        >
+
+                            <span class="oxygen-download-action-content">
+
+                                <svg
+                                    class="oxygen-download-icon"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    aria-hidden="true"
+                                >
+
+                                    <path
+                                        d="M12 3L22 20H2L12 3Z"
+                                    ></path>
+
+                                    <path d="M12 9V14"></path>
+
+                                    <circle
+                                        cx="12"
+                                        cy="17"
+                                        r="0.8"
+                                    ></circle>
+
+                                </svg>
+
+
+                                <span>
+                                    Report Broken Link
+                                </span>
+
+                            </span>
+
+                        </button>
+
+                    </div>
+
+
+
+                    <!-- =================================================
+                         DOWNLOAD LINKS
+                         ================================================= -->
+
+                    <div class="oxygen-download-links-section">
+
+
+                        <!-- =================================================
+                             DOWNLOAD INTRO
+                             ================================================= -->
+
+                        <div class="oxygen-download-links-intro">
+
+                            <div class="oxygen-download-links-intro-icon">
+
+                                <svg
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    aria-hidden="true"
+                                >
+
+                                    <path d="M12 3V15"></path>
+
+                                    <path d="M7 10L12 15L17 10"></path>
+
+                                    <path d="M5 21H19"></path>
+
+                                </svg>
+
+                            </div>
+
+
+                            <div class="oxygen-download-links-intro-text">
+                                Download links for the movie or series are available below.
+                            </div>
+
+                        </div>
+
+
+
+                        {% if movie.download_links.all %}
+
+                            <div class="oxygen-download-links-list">
+
+                                {% for download in movie.download_links.all %}
+
+                                    {% if download.is_active %}
+
+                                    <div class="oxygen-download-item">
+
+
+                                        <!-- =========================================
+                                             DOWNLOAD INFORMATION
+                                             ========================================= -->
+
+                                        <div class="oxygen-download-item-info">
+
+                                            <div class="oxygen-download-details">
+
+
+                                                <!-- QUALITY -->
+
+                                                <div class="oxygen-download-detail">
+
+                                                    <span class="oxygen-download-detail-label">
+                                                        Quality:
+                                                    </span>
+
+                                                    <span class="oxygen-download-detail-value">
+                                                        {{ download.get_quality_display }}
+                                                    </span>
+
+                                                </div>
+
+
+                                                <!-- SOURCE -->
+
+                                                <div class="oxygen-download-detail">
+
+                                                    <span class="oxygen-download-detail-label">
+                                                        Source:
+                                                    </span>
+
+                                                    <span class="oxygen-download-detail-value">
+                                                        {{ download.get_source_display }}
+                                                    </span>
+
+                                                </div>
+
+
+                                                <!-- ENCODER -->
+
+                                                <div class="oxygen-download-detail">
+
+                                                    <span class="oxygen-download-detail-label">
+                                                        Encoder:
+                                                    </span>
+
+                                                    <span class="oxygen-download-detail-value">
+                                                        {{ download.get_encoder_display }}
+                                                    </span>
+
+                                                </div>
+
+
+                                            </div>
+
+                                        </div>
+
+
+
+                                        <!-- =========================================
+                                             DOWNLOAD BUTTONS
+                                             ========================================= -->
+
+                                        <div class="oxygen-download-item-actions">
+
+
+                                            <!-- =====================================
+                                                 DIRECT DOWNLOAD
+                                                 ===================================== -->
+
+                                            {% if download.download_url %}
+
+                                                <a
+                                                    href="{{ download.download_url }}"
+                                                    class="oxygen-download-version-button"
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                >
+                                                    Download Directly
+                                                </a>
+
+                                            {% elif download.video_file %}
+
+                                                <a
+                                                    href="{{ download.video_file.url }}"
+                                                    class="oxygen-download-version-button"
+                                                    download
+                                                >
+                                                    Download Directly
+                                                </a>
+
+                                            {% endif %}
+
+
+
+                                            <!-- =====================================
+                                                 WATCH ONLINE
+                                                 ===================================== -->
+
+                                            {% if download.streaming_url %}
+
+                                                <a
+                                                    href="{{ download.streaming_url }}"
+                                                    class="oxygen-download-version-button"
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                >
+                                                    Watch Online
+                                                </a>
+
+                                            {% elif download.video_file %}
+
+                                                <a
+                                                    href="{{ download.video_file.url }}"
+                                                    class="oxygen-download-version-button"
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                >
+                                                    Watch Online
+                                                </a>
+
+                                            {% endif %}
+
+
+                                        </div>
+
+                                    </div>
+
+                                    {% endif %}
+
+                                {% endfor %}
+
+                            </div>
+
+                        {% else %}
+
+                            <div class="oxygen-download-empty">
+                                No download links are currently available.
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             COMMENTS + PERSONAL RATING
+             ================================================= -->
+
+        <section id="comments" class="oxygen-tab-panel">
+
+            <!-- USER REVIEWS HEADER -->
+            <div class="oxygen-comments-reviews-header">
+
+                <h2 class="oxygen-comments-reviews-title">
+                    User Reviews
+                </h2>
+
+                <span
+                    id="oxygenApprovedCommentsCount"
+                    class="oxygen-comments-count">
+                    {{ approved_comments_count }} Comments
+                </span>
+
+            </div>
+
+
+            <!-- =================================================
+                 PERSONAL MOVIE RATING
+                 This section appears ABOVE all comments.
+                 ================================================= -->
+
+            <section
+                class="oxygen-personal-rating"
+                id="personal-rating"
+                data-movie-id="{{ movie.pk }}"
+                data-rating-url="{% url 'blog:submit_movie_rating' %}"
+            >
+
+                <div class="oxygen-personal-rating-header">
+
+                    <div class="oxygen-personal-rating-heading">
+
+                        <span class="oxygen-personal-rating-eyebrow">
+                            YOUR OPINION MATTERS
+                        </span>
+
+                        <h3>
+                            Rate This Title
+                        </h3>
+
+                        <p>
+                            Share your personal rating for this movie or series.
+                        </p>
+
+                    </div>
+
+                    <div class="oxygen-personal-rating-score">
+
+                        <span id="personal-rating-value">
+                            {% if user_movie_rating %}
+                                {{ user_movie_rating.rating }}
+                            {% else %}
+                                —
+                            {% endif %}
+                        </span>
+
+                        <span class="oxygen-personal-rating-out-of">
+                            / 10
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                {% if request.user.is_authenticated %}
+
+                    <form
+                        id="personal-rating-form"
+                        class="oxygen-personal-rating-form"
+                    >
+
+                        {% csrf_token %}
+
+                        <fieldset class="oxygen-personal-rating-fieldset">
+
+                            <legend>
+                                Choose your score
+                            </legend>
+
+                            <div
+                                class="oxygen-personal-rating-options"
+                                role="radiogroup"
+                                aria-label="Choose a rating from 1 to 10"
+                            >
+
+                                {% for value in rating_options %}
+
+                                    <label
+                                        class="oxygen-rating-option"
+                                        for="personal-rating-{{ value }}"
+                                    >
+
+                                        <input
+                                            type="radio"
+                                            id="personal-rating-{{ value }}"
+                                            name="rating"
+                                            value="{{ value }}"
+                                            {% if user_movie_rating and user_movie_rating.rating == value %}
+                                                checked
+                                            {% endif %}
+                                            required
+                                        >
+
+                                        <span>
+                                            {{ value }}
+                                        </span>
+
+                                    </label>
+
+                                {% endfor %}
+
+                            </div>
+
+                        </fieldset>
+
+
+                        <div class="oxygen-personal-rating-footer">
+
+                            <p
+                                id="personal-rating-message"
+                                class="oxygen-personal-rating-message"
+                                role="status"
+                                aria-live="polite"
+                            >
+                                {% if user_movie_rating %}
+                                    Your current rating is
+                                    {{ user_movie_rating.rating }}/10.
+                                    You can change it anytime.
+                                {% else %}
+                                    Select a score from 1 to 10.
+                                {% endif %}
+                            </p>
+
+                            <button
+                                type="submit"
+                                id="personal-rating-submit"
+                                class="oxygen-personal-rating-submit"
+                            >
+                                {% if user_movie_rating %}
+                                    Update Rating
+                                {% else %}
+                                    Submit Rating
+                                {% endif %}
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                {% else %}
+
+                    <div class="oxygen-personal-rating-login">
+
+                        <p>
+                            Log in to share your personal rating.
+                        </p>
+
+                        <a
+                            href="{% url 'login' %}?next={{ request.path|urlencode }}"
+                            class="oxygen-personal-rating-login-link"
+                        >
+                            Log In
+                        </a>
+
+                    </div>
+
+                {% endif %}
+
+            </section>
+
+
+            <!-- =================================================
+                 COMMENTS LIST
+                 ================================================= -->
+
+            <div class="oxygen-comments-list">
+
+                {% for comment in comments %}
+
+                    <article class="oxygen-comment-item">
+
+                        <div class="oxygen-comment-meta">
+
+                            <span class="oxygen-comment-author">
+                                {{ comment.name }}
+                            </span>
+
+                            <span class="oxygen-comment-date">
+                                {{ comment.posted|date:"F j, Y" }}
+                            </span>
+
+                        </div>
+
+
+                        <div class="
+                            oxygen-comment-content
+                            {% if comment.contains_spoiler %}
+                                oxygen-comment-content-spoiler
+                            {% endif %}
+                        ">
+
+                            {% if comment.contains_spoiler %}
+
+                                <div class="oxygen-comment-spoiler-overlay">
+
+                                    <button
+                                        type="button"
+                                        class="oxygen-comment-spoiler-button"
+                                    >
+                                        CONTAINS SPOILER
+                                    </button>
+
+                                </div>
+
+                            {% endif %}
+
+                            <p>{{ comment.content }}</p>
+
+                        </div>
+
+                    </article>
+
+                {% empty %}
+
+                    <div class="oxygen-no-comments">
+                        No comments yet.
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+
+            <!-- =================================================
+                 WRITE COMMENT BOX
+                 ================================================= -->
+
+            <div class="oxygen-comments-box">
+
+                <div class="oxygen-comments-title">
+
+                    <span class="oxygen-comments-title-dot">
+                        •
+                    </span>
+
+                    <span>
+                        Write Your Comment
+                    </span>
+
+                    <span class="oxygen-comments-title-dot">
+                        •
+                    </span>
+
+                </div>
+
+
+                <form
+                    id="oxygenCommentForm"
+                    class="oxygen-comments-form"
+                    data-comment-url="{% url 'blog:submit_comment' %}"
+                >
+
+                    {% csrf_token %}
+
+                    <input
+                        type="hidden"
+                        name="movie_id"
+                        value="{{ movie.pk }}"
+                    >
+
+
+                    <!-- NAME -->
+                    <div class="oxygen-comment-field oxygen-comment-name">
+
+                        <input
+                            type="text"
+                            name="name"
+                            placeholder="Full Name"
+                            autocomplete="name"
+                        >
+
+                        <span class="oxygen-comment-field-icon">
+                            ...
+                        </span>
+
+                    </div>
+
+
+                    <!-- EMAIL -->
+                    <div class="oxygen-comment-field oxygen-comment-email">
+
+                        <input
+                            type="email"
+                            name="email"
+                            placeholder="Email"
+                            autocomplete="email"
+                        >
+
+                        <span class="oxygen-comment-field-icon">
+                            ...
+                        </span>
+
+                    </div>
+
+
+                    <!-- SPOILER -->
+                    <div class="oxygen-comment-spoiler-row">
+
+                        <span class="oxygen-comment-spoiler-label">
+                            Contains Spoiler
+                        </span>
+
+                        <label
+                            class="oxygen-comment-switch"
+                            aria-label="Contains Spoiler"
+                        >
+
+                            <input
+                                type="checkbox"
+                                name="contains_spoiler"
+                            >
+
+                            <span class="oxygen-comment-switch-slider"></span>
+
+                        </label>
+
+                    </div>
+
+
+                    <!-- COMMENT -->
+                    <div class="oxygen-comment-message">
+
+                        <textarea
+                            name="comment"
+                            placeholder="Write your comment..."
+                        ></textarea>
+
+                        <button
+                            type="submit"
+                            class="oxygen-comment-submit"
+                        >
+                            Submit Comment
+                        </button>
+
+                    </div>
+
+
+                    <!-- STATUS MESSAGE -->
+                    <div
+                        id="oxygenCommentMessage"
+                        class="oxygen-comment-status"
+                    ></div>
+
+                </form>
+
+            </div>
+
+        </section>
+
+    </div>
+
+
+
+    <!-- =====================================================
+         REPORT BROKEN LINK MODAL
+         ===================================================== -->
+
+    <div
+        class="oxygen-report-modal-overlay"
+        id="oxygenReportModal"
+        aria-hidden="true"
+    >
+
+        <div
+            class="oxygen-report-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="oxygenReportModalTitle"
+        >
+
+
+            <!-- MODAL HEADER -->
+
+            <div class="oxygen-report-modal-header">
+
+                <h3 id="oxygenReportModalTitle">
+                    Report Broken Link
+                </h3>
+
+
+                <button
+                    type="button"
+                    class="oxygen-report-modal-close"
+                    id="oxygenReportModalClose"
+                    aria-label="Close"
+                >
+                    &times;
+                </button>
+
+            </div>
+
+
+
+            <!-- MODAL BODY -->
+
+            <div class="oxygen-report-modal-body">
+
+                {% csrf_token %}
+
+                <textarea
+                    id="oxygenReportReason"
+                    class="oxygen-report-textarea"
+                    placeholder="Please describe the problem..."
+                ></textarea>
+
+            </div>
+
+
+
+            <!-- MODAL ACTIONS -->
+
+            <div class="oxygen-report-modal-actions">
+
+                <button
+                    type="button"
+                    class="oxygen-report-modal-button"
+                    id="oxygenReportCancel"
+                >
+                    Cancel
+                </button>
+
+
+                <button
+                    type="button"
+                    class="oxygen-report-modal-button"
+                    id="oxygenReportSubmit"
+                >
+                    Submit Report
+                </button>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+
+</div>
+
+{% endblock %}
