@@ -1,0 +1,396 @@
+{% extends 'blog/base.html' %}
+{% load static %}
+
+{% block title %}
+    | TV Shows
+{% endblock %}
+
+{% block custome-header %}
+
+<link
+    rel="stylesheet"
+    href="{% static 'blog/css/tv-shows.css' %}"
+>
+
+{% endblock %}
+
+{% block main %}
+
+<div class="oxygen-tv-page">
+
+
+    <!-- =====================================================
+         DEMO / FEATURED AREA
+
+         Hidden when page first loads.
+         Appears after clicking a poster.
+         ===================================================== -->
+
+    <section
+        class="oxygen-tv-demo-area"
+        id="oxygenTvDemoArea"
+        hidden
+    >
+
+        <div
+            class="oxygen-tv-demo-player"
+            id="oxygenTvDemoPlayer"
+        >
+
+
+            <!-- =================================================
+                 BACKDROP
+                 ================================================= -->
+
+            <img
+                id="oxygenTvDemoBackdrop"
+                class="oxygen-tv-demo-backdrop"
+                src=""
+                alt=""
+            >
+
+
+            <!-- =================================================
+                 VIDEO
+                 ================================================= -->
+
+            <video
+                id="oxygenTvDemoVideo"
+                class="oxygen-tv-demo-video"
+                preload="metadata"
+                playsinline
+            >
+                <source
+                    id="oxygenTvDemoSource"
+                    src=""
+                >
+            </video>
+
+
+            <!-- =================================================
+                 DARK OVERLAY
+                 ================================================= -->
+
+            <div
+                class="oxygen-tv-demo-overlay"
+                id="oxygenTvDemoOverlay"
+            ></div>
+
+
+            <!-- =================================================
+                 PLAY BUTTON
+                 ================================================= -->
+
+            <button
+                type="button"
+                class="oxygen-tv-demo-play"
+                id="oxygenTvDemoPlay"
+                aria-label="Play demo"
+            >
+                ▶
+            </button>
+
+
+            <!-- =================================================
+                 DEMO INFORMATION
+                 ================================================= -->
+
+            <div
+                class="oxygen-tv-demo-info"
+                id="oxygenTvDemoInfo"
+            >
+
+                <h1
+                    class="oxygen-tv-demo-title"
+                    id="oxygenTvDemoTitle"
+                ></h1>
+
+
+                <div
+                    class="oxygen-tv-demo-meta"
+                    id="oxygenTvDemoMeta"
+                >
+
+                    <span
+                        id="oxygenTvDemoType"
+                    ></span>
+
+                    <span
+                        id="oxygenTvDemoYear"
+                    ></span>
+
+                    <span
+                        id="oxygenTvDemoAge"
+                    ></span>
+
+                    <span
+                        id="oxygenTvDemoScore"
+                    ></span>
+
+                </div>
+
+
+                <!-- =================================================
+                     RATING
+                     ================================================= -->
+
+                <div class="oxygen-tv-demo-rating">
+
+                    <div class="oxygen-tv-demo-stars">
+
+                        <span
+                            class="oxygen-tv-demo-stars-empty"
+                        >
+                            ★★★★★
+                        </span>
+
+                        <span
+                            class="oxygen-tv-demo-stars-filled"
+                            id="oxygenTvDemoStarsFilled"
+                        >
+                            ★★★★★
+                        </span>
+
+                    </div>
+
+
+                    <span
+                        class="oxygen-tv-demo-votes"
+                        id="oxygenTvDemoVotes"
+                    ></span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         CONTENT SECTION
+         ===================================================== -->
+
+    <section class="oxygen-tv-content-section">
+
+
+        <!-- =================================================
+             HEADER
+             ================================================= -->
+
+        <div class="oxygen-tv-section-header">
+
+            <h1 class="oxygen-tv-section-title">
+                TV Shows
+            </h1>
+
+        </div>
+
+
+        {% if tv_shows %}
+
+
+            <!-- =================================================
+                 MOVIE GRID
+                 ================================================= -->
+
+            <div class="oxygen-tv-grid">
+
+
+                {% for show in tv_shows %}
+
+                    <article
+                        class="oxygen-tv-card"
+
+                        data-title="{{ show.title_en|escape }}"
+
+                        data-type="{{ show.get_content_type_display|escape }}"
+
+                        data-year="{{ show.release_year|default:'' }}"
+
+                        data-age="{{ show.age_rating|default:'' }}"
+
+                        data-rating="{{ show.rating|default:'0' }}"
+
+                        data-rating-count="{{ show.rating_count|default:'0' }}"
+
+                        data-video-url="{{ show.tv_demo_video_url|default:''|escape }}"
+
+                        data-backdrop-url="{{ show.tv_demo_backdrop_url|default:''|escape }}"
+                    >
+
+
+                        <!-- =================================================
+                             POSTER
+                             ================================================= -->
+
+                        <button
+                            type="button"
+                            class="oxygen-tv-card-button"
+                            aria-label="Preview {{ show.title_en }}"
+                        >
+
+                            <div class="oxygen-tv-card-poster">
+
+
+                                {% if show.poster %}
+
+                                    <img
+                                        src="{{ show.poster.url }}"
+                                        alt="{{ show.title_en }}"
+                                        loading="lazy"
+                                    >
+
+                                {% else %}
+
+                                    <div class="oxygen-tv-card-placeholder">
+
+                                        <i class="fas fa-film"></i>
+
+                                    </div>
+
+                                {% endif %}
+
+
+                                <!-- =================================================
+                                     HOVER PLAY
+                                     ================================================= -->
+
+                                <span class="oxygen-tv-card-play">
+                                    ▶
+                                </span>
+
+                            </div>
+
+                        </button>
+
+
+                        <!-- =================================================
+                             TITLE
+                             ================================================= -->
+
+                        <h2 class="oxygen-tv-card-title">
+                            {{ show.title_en }}
+                        </h2>
+
+
+                        <!-- =================================================
+                             TYPE + YEAR
+                             ================================================= -->
+
+                        <div class="oxygen-tv-card-meta">
+
+                            <span>
+                                {{ show.get_content_type_display }}
+                            </span>
+
+
+                            {% if show.release_year %}
+
+                                <span class="oxygen-tv-card-dot">
+                                    •
+                                </span>
+
+                                <span>
+                                    {{ show.release_year }}
+                                </span>
+
+                            {% endif %}
+
+                        </div>
+
+                    </article>
+
+                {% endfor %}
+
+            </div>
+
+
+            <!-- =====================================================
+                 PAGINATION
+                 ===================================================== -->
+
+            {% if pagination_items %}
+
+                <nav
+                    class="oxygen-tv-pagination"
+                    aria-label="TV Shows pages"
+                >
+
+                    {% for item in pagination_items %}
+
+
+                        {% if item == 'ellipsis' %}
+
+                            <span
+                                class="
+                                    oxygen-tv-page-button
+                                    oxygen-tv-page-ellipsis
+                                "
+                            >
+                                •••
+                            </span>
+
+
+                        {% else %}
+
+                            <a
+                                href="?page={{ item }}"
+                                class="
+                                    oxygen-tv-page-button
+                                    {% if page_obj.number == item %}
+                                        is-active
+                                    {% endif %}
+                                "
+                            >
+                                {{ item }}
+                            </a>
+
+                        {% endif %}
+
+
+                    {% endfor %}
+
+                </nav>
+
+            {% endif %}
+
+
+        {% else %}
+
+
+            <!-- =================================================
+                 EMPTY STATE
+                 ================================================= -->
+
+            <div class="oxygen-tv-empty">
+
+                <div class="oxygen-tv-empty-icon">
+                    <i class="fas fa-tv"></i>
+                </div>
+
+                <h2>
+                    No content available
+                </h2>
+
+                <p>
+                    There are no published titles available yet.
+                </p>
+
+            </div>
+
+        {% endif %}
+
+
+    </section>
+
+</div>
+
+
+<script
+    src="{% static 'blog/js/oxygen-tv-shows.js' %}"
+></script>
+
+{% endblock %}
+
