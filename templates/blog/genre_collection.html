@@ -1,0 +1,182 @@
+{% extends 'blog/base.html' %}
+{% load static %}
+
+{% block title %}
+    | {{ genre.title_en }}
+{% endblock %}
+
+
+{% block main %}
+
+<div class="oxygen-genre-page">
+
+    <section class="oxygen-section genre-section">
+
+        <!-- =================================================
+             GENRE HEADER
+             ================================================= -->
+
+        <div class="oxygen-section-header genre-page-header">
+
+            <div>
+
+                <h1 class="genre-page-title">
+                    {{ genre.title_en }}
+                </h1>
+
+                <p class="genre-page-subtitle">
+                    Movies and shows in {{ genre.title_en }}
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             MOVIE GRID
+             ================================================= -->
+
+        <div class="oxygen-genre-grid">
+
+            {% for movie in genre_movies %}
+
+                <article class="oxygen-genre-movie-card">
+
+                    <!-- POSTER -->
+
+                    <a
+                        href="{% url 'blog:movie_detail' movie.slug %}"
+                        class="oxygen-genre-poster-link"
+                    >
+
+                        {% if movie.poster %}
+
+                            <img
+                                src="{{ movie.poster.url }}"
+                                alt="{{ movie.title_en }}"
+                                class="oxygen-genre-poster"
+                            >
+
+                        {% else %}
+
+                            <div class="oxygen-genre-poster-placeholder">
+                                No Poster
+                            </div>
+
+                        {% endif %}
+
+                    </a>
+
+
+                    <!-- MOVIE INFORMATION -->
+
+                    <div class="oxygen-genre-movie-info">
+
+                        <h2 class="oxygen-genre-movie-title">
+
+                            <a
+                                href="{% url 'blog:movie_detail' movie.slug %}"
+                            >
+                                {{ movie.title_en|default:movie.title_fa }}
+                            </a>
+
+                        </h2>
+
+
+                        <div class="oxygen-genre-movie-meta">
+
+                            <span>
+                                {{ movie.get_content_type_display }}
+                            </span>
+
+                            <span class="oxygen-genre-meta-dot">
+                                •
+                            </span>
+
+                            <span>
+                                {{ movie.release_year }}
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+            {% empty %}
+
+                <div class="oxygen-genre-empty">
+
+                    <h2>
+                        No movies found
+                    </h2>
+
+                    <p>
+                        There are currently no published movies in this genre.
+                    </p>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+
+        <!-- =================================================
+             PAGINATION
+             ================================================= -->
+
+        {% if pagination_items %}
+
+            <nav
+                class="oxygen-genre-pagination"
+                aria-label="Genre pagination"
+            >
+
+                {% for item in pagination_items %}
+
+                    {% if item == 'ellipsis' %}
+
+                        <span class="oxygen-pagination-ellipsis">
+                            ...
+                        </span>
+
+                    {% else %}
+
+                        <a
+                            href="?page={{ item }}"
+                            class="
+                                oxygen-pagination-number
+                                {% if page_obj.number == item %}
+                                    active
+                                {% endif %}
+                            "
+                        >
+                            {{ item }}
+                        </a>
+
+                    {% endif %}
+
+                {% endfor %}
+
+            </nav>
+
+        {% endif %}
+
+    </section>
+
+</div>
+
+{% endblock %}
+
+
+{% block custome-header %}
+
+<link
+    rel="stylesheet"
+    href="{% static 'blog/css/genre-collection.css' %}"
+>
+
+{% endblock %}
+
