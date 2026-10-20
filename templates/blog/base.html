@@ -1,0 +1,387 @@
+{% load static %}
+{% load base_tags %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="utf-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1, shrink-to-fit=no"
+    >
+
+    <meta
+        name="description"
+        content=""
+    >
+
+    <meta
+        name="author"
+        content=""
+    >
+
+    <title>
+        PersianOxygen{% block title %}{% endblock %}
+    </title>
+
+
+    <!-- =====================================================
+         BOOTSTRAP
+         ===================================================== -->
+
+    <link
+        href="{% static 'blog/vendor/bootstrap/css/bootstrap.min.css' %}"
+        rel="stylesheet"
+    >
+
+
+    <!-- =====================================================
+         FONT AWESOME
+         ===================================================== -->
+
+    <link
+        href="{% static 'blog/vendor/fontawesome-free/css/all.min.css' %}"
+        rel="stylesheet"
+        type="text/css"
+    >
+
+
+    <!-- =====================================================
+         INTER FONT
+         ===================================================== -->
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400&display=swap"
+        rel="stylesheet"
+    >
+
+
+    <!-- =====================================================
+         CLEAN BLOG
+         ===================================================== -->
+
+    <link
+        href="{% static 'blog/css/clean-blog.min.css' %}"
+        rel="stylesheet"
+    >
+
+
+    <!-- =====================================================
+         RTL
+         ===================================================== -->
+
+
+    <!-- =====================================================
+         PERSIAN OXYGEN
+         ===================================================== -->
+
+    <link
+        href="{% static 'blog/css/persian-oxygen.css' %}"
+        rel="stylesheet"
+    >
+
+
+    <!-- =====================================================
+         NOTIFICATIONS
+         ===================================================== -->
+
+    <link
+        href="{% static 'blog/css/oxygen-notifications.css' %}"
+        rel="stylesheet"
+    >
+
+
+    <!-- =====================================================
+         STAR RATINGS
+         ===================================================== -->
+
+    <link
+        rel="stylesheet"
+        href="{% static 'star-ratings/css/star-ratings.css' %}"
+    >
+
+    <script
+        type="text/javascript"
+        src="{% static 'star-ratings/js/dist/star-ratings.min.js' %}"
+    ></script>
+
+
+    <!-- =====================================================
+         CUSTOM HEADER
+         ===================================================== -->
+
+    {% block custome-header %}
+    {% endblock %}
+
+</head>
+
+
+<body>
+
+
+    <!-- =====================================================
+         NAVIGATION
+         ===================================================== -->
+
+    <nav
+        class="navbar navbar-expand-lg navbar-light fixed-top"
+        id="mainNav"
+    >
+
+        <div class="container">
+
+
+            <!-- LOGO -->
+
+            <a
+                class="navbar-brand"
+                href="{% url 'blog:home' %}"
+            >
+                {% title %}
+            </a>
+
+
+            <!-- MOBILE MENU BUTTON -->
+
+            <button
+                class="navbar-toggler navbar-toggler-right"
+                type="button"
+                data-toggle="collapse"
+                data-target="#navbarResponsive"
+                aria-controls="navbarResponsive"
+                aria-expanded="false"
+                aria-label="Toggle navigation"
+            >
+
+                Menu
+
+                <i class="fas fa-bars"></i>
+
+            </button>
+
+
+            <!-- NAVIGATION -->
+
+            {% category_navbar %}
+
+        </div>
+
+    </nav>
+
+
+    <!-- =====================================================
+         MAIN CONTENT
+         ===================================================== -->
+
+    {% block main %}
+    {% endblock %}
+
+
+
+
+    <!-- =====================================================
+         FOOTER
+         ===================================================== -->
+
+    <footer class="site-footer">
+
+        <div class="footer-container">
+
+
+            <!-- FOOTER BRAND -->
+
+            <div class="footer-brand">
+
+                <a href="{% url 'blog:home' %}">
+
+                    <span class="brand-persian">
+                        Persian
+                    </span>
+
+                    <span class="brand-oxygen">
+                        Oxygen
+                    </span>
+
+                </a>
+
+            </div>
+
+
+            <!-- FOOTER SOCIAL -->
+
+            <div class="footer-social">
+
+                <a
+                    href="#"
+                    aria-label="X"
+                >
+
+                    <svg
+                        class="x-logo"
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                    >
+
+                        <path
+                            d="M18.244 2.25h3.308l-7.227 8.26
+                            8.502 11.24H16.17l-5.214-6.817
+                            -5.964 6.817H1.68l7.73-8.835
+                            L1.254 2.25H8.08l4.713 6.231
+                            L18.244 2.25Zm-1.161 17.52h1.833
+                            L7.084 4.126H5.117L17.083 19.77Z"
+                        />
+
+                    </svg>
+
+                </a>
+
+
+                <a
+                    href="#"
+                    aria-label="YouTube"
+                >
+                    <i class="fab fa-youtube"></i>
+                </a>
+
+
+                <a
+                    href="#"
+                    aria-label="TikTok"
+                >
+                    <span class="tiktok-icon">
+                        ♪
+                    </span>
+                </a>
+
+
+                <a
+                    href="#"
+                    aria-label="Instagram"
+                >
+                    <i class="fab fa-instagram"></i>
+                </a>
+
+
+                <a
+                    href="#"
+                    aria-label="Spotify"
+                >
+                    <i class="fab fa-spotify"></i>
+                </a>
+
+            </div>
+
+
+            <!-- FOOTER COPYRIGHT -->
+
+            <div class="footer-copy">
+                © 2026 PersianOxygen.
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- =====================================================
+         JAVASCRIPT
+         ===================================================== -->
+
+    <script src="{% static 'blog/vendor/jquery/jquery.min.js' %}"></script>
+
+    <script src="{% static 'blog/vendor/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+
+    <script src="{% static 'blog/js/clean-blog.min.js' %}"></script>
+
+    <!-- Persian Oxygen Notification System -->
+
+    <script src="{% static 'blog/js/oxygen-notifications.js' %}"></script>
+    <script src="{% static 'blog/js/oxygen-search.js' %}"></script>
+    <script src="{% static 'blog/js/oxygen-my-list.js' %}"></script>
+    <script src="{% static 'blog/js/oxygen-genres.js' %}"></script>
+
+
+    <!-- =====================================================
+        MY LIST LOGIN MODAL
+        ===================================================== -->
+
+    <div
+    class="oxygen-my-list-overlay"
+    id="oxygenMyListOverlay"
+    hidden
+    >
+
+    <div
+        class="oxygen-my-list-modal"
+        id="oxygenMyListModal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="oxygenMyListTitle"
+    >
+
+        <!-- Decorative envelope -->
+
+        <div class="oxygen-my-list-envelope">
+
+        <i class="far fa-envelope"></i>
+
+        <span class="oxygen-my-list-envelope-check">
+            <i class="fas fa-check"></i>
+        </span>
+
+        </div>
+
+
+        <!-- Decorative hearts -->
+
+        <div class="oxygen-my-list-heart oxygen-my-list-heart-large">
+        <i class="fas fa-heart"></i>
+        </div>
+
+        <div class="oxygen-my-list-heart oxygen-my-list-heart-medium">
+        <i class="fas fa-heart"></i>
+        </div>
+
+        <div class="oxygen-my-list-heart oxygen-my-list-heart-small">
+        <i class="fas fa-heart"></i>
+        </div>
+
+
+        <!-- Inner card -->
+
+        <div class="oxygen-my-list-inner">
+
+        <div class="oxygen-my-list-content">
+
+            <h2 id="oxygenMyListTitle">
+            Your List Awaits
+            </h2>
+
+            <p>
+            Please sign in to your account to access
+            My List and keep track of your favorite
+            movies and shows.
+            </p>
+
+            <a
+            href="http://127.0.0.1:8000/login/"
+            class="oxygen-my-list-login-button"
+            >
+            Sign In
+            </a>
+
+        </div>
+
+        </div>
+
+    </div>
+
+    </div>
+
+</body>
+
+</html>
+
