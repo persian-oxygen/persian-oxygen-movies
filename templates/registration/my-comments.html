@@ -1,0 +1,247 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Comments | Persian Oxygen</title>
+
+    <link rel="stylesheet"
+          href="{% static 'blog/vendor/fontawesome-free/css/all.min.css' %}">
+    <link rel="stylesheet"
+          href="{% static 'blog/css/account-dashboard.css' %}">
+    <link rel="stylesheet"
+          href="{% static 'blog/css/my-comments.css' %}">
+</head>
+<body>
+
+<div class="account-page">
+
+    {% include "registration/includes/account_sidebar.html" %}
+
+    <main class="account-main comments-main">
+
+        <!-- PAGE HEADER -->
+        <header class="comments-page-header">
+            <div>
+                <span class="comments-eyebrow">YOUR ACTIVITY</span>
+                <h1>My Comments</h1>
+                <p>Keep track of your thoughts, reviews, and conversations.</p>
+            </div>
+
+            <a href="{% url 'blog:movies' %}" class="comments-explore">
+                <i class="fas fa-film"></i>
+                Explore Movies
+            </a>
+        </header>
+
+        <!-- STATISTICS -->
+        <section class="comments-stats">
+
+            <article class="comment-stat-card">
+                <div class="comment-stat-icon purple">
+                    <i class="fas fa-comments"></i>
+                </div>
+                <div>
+                    <span>Total Comments</span>
+                    <!--<strong>{{ comments|length }}</strong>-->
+                    <strong>{{ comments_count }}</strong>
+                    <small>Your contributions</small>
+                </div>
+            </article>
+
+            <article class="comment-stat-card">
+                <div class="comment-stat-icon green">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <div>
+                    <span>Approved</span>
+                    <strong>{{ approved_count|default:0 }}</strong>
+                    <small>Published comments</small>
+                </div>
+            </article>
+
+            <article class="comment-stat-card">
+                <div class="comment-stat-icon amber">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <div>
+                    <span>Pending</span>
+                    <strong>{{ pending_count|default:0 }}</strong>
+                    <small>Awaiting review</small>
+                </div>
+            </article>
+
+            <article class="comment-stat-card">
+                <div class="comment-stat-icon blue">
+                    <i class="fas fa-film"></i>
+                </div>
+                <div>
+                    <span>Discussions</span>
+                    <strong>{{ discussion_count|default:0 }}</strong>
+                    <small>Titles you've discussed</small>
+                </div>
+            </article>
+
+        </section>
+
+        <!-- COMMENT HISTORY -->
+        <section class="comments-panel">
+
+            <div class="comments-panel-header">
+                <div>
+                    <span class="comments-eyebrow">YOUR CONVERSATIONS</span>
+                    <h2>Comment History</h2>
+                    <p>Every comment you've shared, all in one place.</p>
+                </div>
+
+                <!--<span class="comments-total">
+                    {{ comments|length }} total
+                </span>-->
+                <span class="comments-total">
+                    {{ comments_count }} total
+                </span>
+            </div>
+
+            <!-- SEARCH AND FILTER -->
+            <div class="comments-toolbar">
+
+                <label class="comments-search">
+                    <i class="fas fa-search"></i>
+                    <input
+                        id="commentSearch"
+                        type="search"
+                        placeholder="Search by movie or comment..."
+                        autocomplete="off"
+                    >
+                </label>
+
+                <label class="comments-filter">
+                    <span class="visually-hidden">Filter by status</span>
+                    <select id="commentStatus">
+                        <option value="all">All statuses</option>
+                        <option value="approved">Approved</option>
+                        <option value="pending">Pending</option>
+                        <option value="rejected">Rejected</option>
+                    </select>
+                    <i class="fas fa-chevron-down"></i>
+                </label>
+
+            </div>
+
+            <!-- COMMENT CARDS -->
+            <div class="comments-list" id="commentsList">
+                {% for comment in comments %}
+                    {% with movie=comment.content_object %}
+                        {% if movie %}
+                        <article
+                            class="user-comment"
+                            data-status="{{ comment.status|lower }}"
+                            data-search="{{ movie.title_fa|default:movie.title_en|lower }} {{ comment.content|lower }}"
+                        >
+
+                            <a class="comment-poster"
+                            href="{% url 'blog:movie_detail' movie.slug %}"
+                            aria-label="View title">
+
+                                {% if movie.poster %}
+                                    <img
+                                        src="{{ movie.poster.url }}"
+                                        alt="{{ movie.title_fa|default:movie.title_en }}"
+                                        loading="lazy"
+                                    >
+                                {% else %}
+                                    <span class="comment-poster-placeholder">
+                                        <i class="fas fa-film"></i>
+                                    </span>
+                                {% endif %}
+                            </a>
+
+                            <div class="comment-body">
+
+                                <div class="comment-topline">
+                                    <div class="comment-title-area">
+                                        <a class="comment-movie-title"
+                                        href="{% url 'blog:movie_detail' movie.slug %}">
+                                            {{ movie.title_fa|default:movie.title_en }}
+                                        </a>
+
+                                        <span class="comment-date">
+                                            <i class="far fa-calendar-alt"></i>
+                                            {{ comment.posted|date:"M d, Y" }}
+                                        </span>
+                                    </div>
+
+                                    <span class="comment-status status-{{ comment.status|lower }}">
+                                        <span class="status-dot"></span>
+                                        {{ comment.get_status_display }}
+                                    </span>
+                                </div>
+
+                                <p class="comment-message">{{ comment.content }}</p>
+
+                                {% if comment.contains_spoiler %}
+                                    <span class="comment-spoiler">
+                                        <i class="fas fa-eye-slash"></i>
+                                        Contains spoiler
+                                    </span>
+                                {% endif %}
+
+                                <div class="comment-card-footer">
+                                    <span class="comment-context">
+                                        <i class="fas fa-comment-dots"></i>
+                                        Your comment
+                                    </span>
+
+                                    <a class="comment-view-link"
+                                    href="{% url 'blog:movie_detail' movie.slug %}">
+                                        View discussion
+                                        <i class="fas fa-arrow-right"></i>
+                                    </a>
+                                </div>
+
+                            </div>
+                        </article>
+                        {% endif %}
+                    {% endwith %}
+
+
+                {% empty %}
+                <div class="comments-empty" id="commentsEmpty">
+                    <div class="comments-empty-icon">
+                        <i class="far fa-comment-dots"></i>
+                    </div>
+                    <h3>Your story starts here</h3>
+                    <p>
+                        You haven't joined a conversation yet.
+                        Explore a movie or series and share your thoughts.
+                    </p>
+                    <a href="{% url 'blog:movies' %}" class="comments-explore">
+                        <i class="fas fa-play"></i>
+                        Discover Movies
+                    </a>
+                </div>
+                {% endfor %}
+
+                <div class="comments-no-results" id="commentsNoResults" hidden>
+                    <i class="fas fa-search"></i>
+                    <h3>No comments found</h3>
+                    <p>Try changing your search or selected status.</p>
+                </div>
+
+            </div>
+        </section>
+
+        <footer class="account-footer">
+            <span>© 2026 Persian Oxygen. All Rights Reserved.</span>
+            <a href="{% url 'blog:home' %}">Back to Home</a>
+        </footer>
+
+    </main>
+</div>
+
+<script src="{% static 'blog/js/my-comments.js' %}" defer></script>
+</body>
+</html>
