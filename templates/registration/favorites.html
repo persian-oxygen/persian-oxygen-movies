@@ -1,0 +1,144 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Favorites | Persian Oxygen</title>
+
+    <link rel="stylesheet" href="{% static 'blog/vendor/fontawesome-free/css/all.min.css' %}">
+    <link rel="stylesheet" href="{% static 'blog/css/account-dashboard.css' %}">
+    <link rel="stylesheet" href="{% static 'blog/css/watch-history.css' %}">
+</head>
+<body>
+<div class="account-page">
+    <aside class="account-sidebar">
+        <div class="sidebar-brand">
+            <a href="{% url 'blog:home' %}">
+                <span class="brand-persian">Persian</span><span class="brand-oxygen"> Oxygen</span>
+            </a>
+        </div>
+
+        <div class="sidebar-user">
+            <div class="user-avatar"><i class="fas fa-user"></i></div>
+            <div class="user-info">
+                <span class="user-name">{{ request.user.username }}</span>
+                <span class="user-email">{{ request.user.email }}</span>
+            </div>
+        </div>
+
+        <nav class="account-nav">
+            <div class="nav-section-title">MAIN</div>
+            <a class="nav-item" href="{% url 'blog:home' %}"><i class="fas fa-home"></i><span>Home</span></a>
+            <a class="nav-item" href="{% url 'blog:movies' %}"><i class="fas fa-film"></i><span>Movies</span></a>
+            <a class="nav-item" href="{% url 'blog:tv_shows' %}"><i class="fas fa-tv"></i><span>TV Shows</span></a>
+            <a class="nav-item" href="{% url 'blog:search' %}"><i class="fas fa-search"></i><span>Search</span></a>
+
+            <div class="nav-section-title">YOUR ACCOUNT</div>
+            <a class="nav-item" href="{% url 'account:dashboard' %}"><i class="fas fa-th-large"></i><span>Dashboard</span></a>
+            <a class="nav-item active" href="{% url 'account:favorites' %}">
+                <i class="fas fa-star"></i><span>Favorites</span>
+                <span class="nav-count">{{ page_obj.paginator.count }}</span>
+            </a>
+            <a class="nav-item" href="{% url 'account:watchlist' %}"><i class="fas fa-heart"></i><span>Watchlist</span></a>
+            <a class="nav-item" href="{% url 'account:history' %}"><i class="fas fa-history"></i><span>Watched History</span></a>
+            <a class="nav-item" href="{% url 'account:profile' %}"><i class="fas fa-user-circle"></i><span>Profile</span></a>
+            <a class="nav-item" href="{% url 'account:security' %}"><i class="fas fa-shield-alt"></i><span>Security</span></a>
+            <a class="nav-item" href="{% url 'account:settings' %}"><i class="fas fa-cog"></i><span>Settings</span></a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <form method="post" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button type="submit" class="logout-button">
+                    <i class="fas fa-sign-out-alt"></i> Log out
+                </button>
+            </form>
+        </div>
+    </aside>
+
+    <main class="account-main">
+        <header class="account-topbar">
+            <div>
+                <span class="topbar-label">YOUR PERSONAL LIBRARY</span>
+                <h1>My Favorites</h1>
+            </div>
+            <a href="{% url 'account:dashboard' %}" class="back-home">Back to Dashboard</a>
+        </header>
+
+        <section class="history-intro">
+            <span class="history-eyebrow">YOUR FAVORITE STORIES</span>
+            <h2>The movies you love, all in one place.</h2>
+            <p>Keep your favorite movies together so you can easily find them again.</p>
+        </section>
+
+        <section class="history-section">
+            <div class="history-section-heading">
+                <div>
+                    <span class="section-label">YOUR COLLECTION</span>
+                    <h2>Favorites</h2>
+                </div>
+                <span class="history-total">{{ page_obj.paginator.count }} titles</span>
+            </div>
+
+            <div class="history-grid">
+                {% for item in favorites %}
+                    <a class="history-card" href="{% url 'blog:movie_detail' item.movie.slug %}" title="{{ item.movie.title_en|default:item.movie.title_fa }}">
+                        <div class="history-backdrop">
+                            {% if item.movie.backdrop %}
+                                <img src="{{ item.movie.backdrop.url }}" alt="{{ item.movie.title_en|default:item.movie.title_fa }}" loading="lazy">
+                            {% elif item.movie.poster %}
+                                <img src="{{ item.movie.poster.url }}" alt="{{ item.movie.title_en|default:item.movie.title_fa }}" loading="lazy">
+                            {% else %}
+                                <div class="history-image-placeholder"><i class="fas fa-film"></i></div>
+                            {% endif %}
+                            <div class="history-image-overlay">
+                                <span class="history-play"><i class="fas fa-play"></i></span>
+                            </div>
+                        </div>
+                        <div class="history-card-info">
+                            <h3>{{ item.movie.title_en|default:item.movie.title_fa }}</h3>
+                            <span>{{ item.movie.release_year|default:"—" }}</span>
+                        </div>
+                    </a>
+                {% empty %}
+                    <div class="empty-state history-empty">
+                        <div class="empty-icon"><i class="fas fa-star"></i></div>
+                        <h3>You haven't added any favorites yet</h3>
+                        <p>Open a movie's detail page and select “Add to favorites” to save it here.</p>
+                        <a href="{% url 'blog:movies' %}">Explore Movies <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                {% endfor %}
+            </div>
+
+            {% if is_paginated %}
+                <nav class="history-pagination" aria-label="Favorites pages">
+                    {% if page_obj.has_previous %}
+                        <a class="history-page-arrow" href="?page={{ page_obj.previous_page_number }}" aria-label="Previous page"><i class="fas fa-chevron-left"></i></a>
+                    {% endif %}
+                    {% for page_number in page_range %}
+                        {% if page_number == paginator.ELLIPSIS %}
+                            <span class="history-page-ellipsis">…</span>
+                        {% elif page_number == page_obj.number %}
+                            <span class="history-page-number active" aria-current="page">{{ page_number }}</span>
+                        {% else %}
+                            <a class="history-page-number" href="?page={{ page_number }}">{{ page_number }}</a>
+                        {% endif %}
+                    {% endfor %}
+                    {% if page_obj.has_next %}
+                        <a class="history-page-arrow" href="?page={{ page_obj.next_page_number }}" aria-label="Next page"><i class="fas fa-chevron-right"></i></a>
+                    {% endif %}
+                </nav>
+            {% endif %}
+        </section>
+
+        <footer class="account-footer">
+            <span>© 2026 Persian Oxygen</span>
+            <a href="{% url 'blog:home' %}">Back to website</a>
+        </footer>
+    </main>
+</div>
+</body>
+</html>
+
