@@ -1,0 +1,275 @@
+{% load static %}
+
+<div class="collapse navbar-collapse nav" id="navbarResponsive">
+
+  <ul class="navbar-nav">
+
+    <li class="nav-item">
+      <a
+        class="nav-link"
+        href="{% url 'blog:home' %}"
+      >
+        Home
+      </a>
+    </li>
+
+    <li class="nav-item">
+      <a class="nav-link" href="{% url 'blog:tv_shows' %}">
+          Tv Shows
+      </a>
+    </li>
+
+    <li class="nav-item">
+      <a
+          class="nav-link"
+          href="{% url 'blog:movies' %}"
+      >
+          Movies
+      </a>
+    </li>
+
+    <li class="nav-item">
+      <a class="nav-link" href="{% url 'blog:about_contact' %}">
+        About US & Contact
+      </a>
+    </li>
+
+    <!--<li class="nav-item">
+      <a
+        class="nav-link oxygen-my-list-trigger"
+        href="#"
+        aria-label="My List"
+      >
+        My List
+      </a>
+    </li>-->
+
+  </ul>
+
+
+  <div class="navbar-actions">
+
+
+    <!-- =====================================================
+         SEARCH
+         ===================================================== -->
+
+    <div class="oxygen-search-wrapper">
+
+      <form
+        class="form-inline search-box"
+        id="oxygenSearchForm"
+        action="{% url 'blog:search' %}"
+        method="get"
+        autocomplete="off"
+      >
+
+        <input
+          type="text"
+          name="q"
+          id="oxygenSearchInput"
+          class="search-input"
+          placeholder="Search"
+          autocomplete="off"
+          spellcheck="false"
+          aria-label="Search movies"
+          aria-autocomplete="list"
+          aria-controls="oxygenSearchPanel"
+          aria-expanded="false"
+        >
+
+        <button
+          type="submit"
+          class="search-button"
+          aria-label="Search"
+        >
+          <i class="fas fa-search"></i>
+        </button>
+
+      </form>
+
+
+      <!-- ===================================================
+           SEARCH RESULTS PANEL
+           =================================================== -->
+
+      <div
+        class="oxygen-search-panel"
+        id="oxygenSearchPanel"
+        role="listbox"
+        hidden
+      >
+
+        <div
+          class="oxygen-search-loading"
+          id="oxygenSearchLoading"
+          hidden
+        >
+          <span class="oxygen-search-spinner"></span>
+          <span>Searching...</span>
+        </div>
+
+
+        <div
+          class="oxygen-search-results"
+          id="oxygenSearchResults"
+        >
+        </div>
+
+
+        <div
+          class="oxygen-search-empty"
+          id="oxygenSearchEmpty"
+          hidden
+        >
+
+          <div class="oxygen-search-empty-icon">
+            <i class="fas fa-search"></i>
+          </div>
+
+          <span>
+            No matching movies found.
+          </span>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         NOTIFICATIONS
+         ===================================================== -->
+
+    <div class="notification-item">
+
+      <button
+        type="button"
+        class="notification-link"
+        id="oxygenNotificationButton"
+        aria-label="Notifications"
+        aria-expanded="false"
+      >
+
+        <i class="far fa-bell"></i>
+
+        <span
+          class="notification-badge"
+          id="oxygenNotificationBadge"
+          hidden
+        >
+          0
+        </span>
+
+      </button>
+
+
+      <!-- Notification Panel -->
+
+      <div
+        class="oxygen-notification-panel"
+        id="oxygenNotificationPanel"
+        hidden
+      >
+
+        <div class="oxygen-notification-header">
+
+          <div>
+
+            <h3>
+              Notifications
+            </h3>
+
+            <span
+              class="oxygen-notification-count"
+              id="oxygenNotificationHeaderCount"
+            >
+              0 notifications
+            </span>
+
+          </div>
+
+          <button
+            type="button"
+            class="oxygen-notification-mark-read"
+            id="oxygenNotificationMarkRead"
+          >
+            Mark all as read
+          </button>
+
+        </div>
+
+
+        <div
+          class="oxygen-notification-list"
+          id="oxygenNotificationList"
+        >
+          <!-- Notifications are loaded by JavaScript -->
+        </div>
+
+
+        <div
+          class="oxygen-notification-empty"
+          id="oxygenNotificationEmpty"
+          hidden
+        >
+
+          <div class="oxygen-notification-empty-icon">
+            <i class="far fa-bell"></i>
+          </div>
+
+          <h4>
+            No notifications
+          </h4>
+
+          <p>
+            You're all caught up.
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         ACCOUNT
+         ===================================================== -->
+    <div class="profile-item">
+
+        {% if request.user.is_authenticated %}
+            <a
+                class="profile-link"
+                href="{% url 'account:profile' %}"
+                aria-label="My Profile"
+                title="{{ request.user.username }}"
+            >
+                {% if request.user.profile_photo and request.user.profile_photo.image %}
+                    <img
+                        src="{{ request.user.profile_photo.image.url }}"
+                        alt="Profile photo"
+                        class="navbar-profile-photo"
+                    >
+                {% else %}
+                    <i class="fas fa-user"></i>
+                {% endif %}
+            </a>
+        {% else %}
+            <a
+                class="profile-link"
+                href="/login/"
+                aria-label="Login"
+                title="Login"
+            >
+                <i class="fas fa-user"></i>
+            </a>
+        {% endif %}
+
+    </div>
+
+  </div>
+
+</div>
+
