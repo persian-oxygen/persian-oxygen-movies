@@ -1,0 +1,166 @@
+{% extends "admin/base_site.html" %}
+
+{% block title %}
+    Create Demo | {{ movie.title_en }}
+{% endblock %}
+
+{% block content %}
+
+<div style="
+    max-width: 700px;
+    margin: 30px auto;
+">
+
+    <div style="
+        background: #ffffff;
+        border: 1px solid #d9d9d9;
+        border-radius: 12px;
+        padding: 30px;
+        box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+    ">
+
+        <h1 style="
+            margin-top: 0;
+            margin-bottom: 25px;
+        ">
+            🎬 Create Demo
+        </h1>
+
+        <div style="
+            background: #f6f6f6;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 25px;
+        ">
+
+            <p>
+                <strong>Movie:</strong>
+                {{ movie.title_en }}
+            </p>
+
+            <p>
+                <strong>Content Type:</strong>
+                {{ movie.get_content_type_display }}
+            </p>
+
+            <p>
+                <strong>Release Year:</strong>
+                {{ movie.release_year }}
+            </p>
+
+            <p>
+                <strong>Source Quality:</strong>
+                {{ download_link.quality }}
+            </p>
+
+            <p>
+                <strong>Source:</strong>
+                {{ download_link.source }}
+            </p>
+
+            <p>
+                <strong>Encoder:</strong>
+                {{ download_link.encoder }}
+            </p>
+
+            <p style="
+                margin-bottom: 0;
+                word-break: break-all;
+            ">
+                <strong>Video File:</strong><br>
+                {{ download_link.video_file.name }}
+            </p>
+
+        </div>
+
+        {% if movie.demo_file %}
+
+        <div style="
+            background: #fff7ed;
+            border: 1px solid #fed7aa;
+            color: #9a3412;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 25px;
+        ">
+
+            ⚠️ This movie already has a Demo.
+
+            <br>
+
+            Creating a new Demo will replace the existing Demo.
+
+        </div>
+
+        {% endif %}
+
+        <div style="
+            background: #f5f3ff;
+            border: 1px solid #ddd6fe;
+            color: #4c1d95;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 25px;
+        ">
+
+            <strong>Demo Settings</strong>
+
+            <p style="margin-bottom: 0;">
+                FFmpeg will create a
+                <strong>60-second MP4 Demo</strong>
+                from the beginning of the selected video.
+            </p>
+
+        </div>
+
+        <form method="post">
+
+            {% csrf_token %}
+
+            <div style="
+                display: flex;
+                gap: 10px;
+                align-items: center;
+            ">
+
+                <button
+                    type="submit"
+                    style="
+                        border: none;
+                        background: #8b5cf6;
+                        color: white;
+                        padding: 10px 20px;
+                        border-radius: 7px;
+                        font-weight: 600;
+                        cursor: pointer;
+                    "
+                >
+                    🎬 Create Demo
+                </button>
+
+                <a
+                    href="{% url 'admin:blog_movie_change' movie.pk %}"
+                    style="
+                        display: inline-block;
+                        background: #e5e7eb;
+                        color: #111827;
+                        padding: 10px 20px;
+                        border-radius: 7px;
+                        text-decoration: none;
+                        font-weight: 600;
+                    "
+                >
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+
