@@ -1,0 +1,1110 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="Persian Oxygen - About Us and Contact"
+    >
+
+    <title>About Us & Contact | Persian Oxygen</title>
+
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <!-- ABOUT / CONTACT ONLY -->
+    <link
+        rel="stylesheet"
+        href="{% static 'blog/css/about-contact.css' %}"
+    >
+
+</head>
+
+
+<body class="oxygen-about-contact-page">
+
+
+<!-- =========================================================
+     HEADER
+========================================================= -->
+
+<header class="oxygen-about-header">
+
+    <div class="oxygen-about-header-inner">
+
+        <!-- LOGO -->
+        <a
+            href="{% url 'blog:home' %}"
+            class="oxygen-about-logo"
+            aria-label="Persian Oxygen Home"
+        >
+
+            <span class="oxygen-about-logo-persian">
+                Persian
+            </span>
+
+            <span class="oxygen-about-logo-oxygen">
+                Oxygen
+            </span>
+
+        </a>
+
+
+        <!-- MOBILE MENU BUTTON -->
+        <button
+            type="button"
+            class="oxygen-about-menu-toggle"
+            id="oxygenAboutMenuToggle"
+            aria-label="Open menu"
+            aria-expanded="false"
+        >
+            <i class="fa-solid fa-bars"></i>
+        </button>
+
+
+        <!-- NAVIGATION -->
+        <nav
+            class="oxygen-about-navigation"
+            id="oxygenAboutNavigation"
+        >
+
+            <a
+                href="{% url 'blog:home' %}"
+                class="oxygen-about-nav-link"
+            >
+                Home
+            </a>
+
+            <a
+                href="{% url 'blog:tv_shows' %}"
+                class="oxygen-about-nav-link"
+            >
+                TV Shows
+            </a>
+
+            <a
+                href="{% url 'blog:movies' %}"
+                class="oxygen-about-nav-link"
+            >
+                Movies
+            </a>
+
+            <a
+                href="{% url 'blog:about_contact' %}"
+                class="oxygen-about-nav-link active"
+            >
+                About Us & Contact
+            </a>
+
+            <a
+                href="#"
+                class="oxygen-about-nav-link oxygen-about-my-list-trigger"
+            >
+                My List
+            </a>
+
+        </nav>
+
+
+        <!-- HEADER ACTIONS -->
+        <div class="oxygen-about-actions">
+
+            <a
+                href="http://127.0.0.1:8000/login/"
+                class="oxygen-about-profile-link"
+                aria-label="Account"
+                title="Account"
+            >
+                <i class="fa-solid fa-user"></i>
+            </a>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+
+<!-- =========================================================
+     HERO
+========================================================= -->
+
+<section class="about-hero">
+
+    <div class="about-hero-glow"></div>
+
+    <div class="about-hero-wave"></div>
+
+    <div class="about-container">
+
+        <div class="about-hero-content">
+
+            <span class="about-eyebrow">
+                <i class="fa-solid fa-circle-info"></i>
+                Persian Oxygen
+            </span>
+
+            <h1>
+                About Us & Contact
+            </h1>
+
+            <h2>
+                Your Home for Movies & Series
+            </h2>
+
+            <p>
+                Discover movies, TV shows, series and unforgettable stories
+                in one place. Persian Oxygen is designed to make discovering
+                and enjoying your favorite content simple and enjoyable.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================================
+     CONTACT CARDS
+========================================================= -->
+
+<section class="contact-section">
+
+    <div class="about-container">
+
+        <div class="section-heading">
+
+            <span class="section-heading-small">
+                GET IN TOUCH
+            </span>
+
+            <h2>
+                Contact Persian Oxygen
+            </h2>
+
+            <p>
+                Have a question, suggestion, or need help?
+                We're here to hear from you.
+            </p>
+
+        </div>
+
+
+        <div class="contact-grid">
+
+
+            <!-- EMAIL -->
+            <div class="contact-card contact-card-featured">
+
+                <div class="contact-icon">
+                    <i class="fa-solid fa-envelope"></i>
+                </div>
+
+                <div class="contact-card-content">
+
+                    <span class="contact-card-label">
+                        EMAIL
+                    </span>
+
+                    <h3>
+                        Email Us
+                    </h3>
+
+                    <a href="mailto:contact@persianoxygen.com">
+                        contact@persianoxygen.com
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- SUPPORT -->
+            <div class="contact-card">
+
+                <div class="contact-icon">
+                    <i class="fa-solid fa-headset"></i>
+                </div>
+
+                <div class="contact-card-content">
+
+                    <span class="contact-card-label">
+                        SUPPORT
+                    </span>
+
+                    <h3>
+                        Customer Support
+                    </h3>
+
+                    <p>
+                        Need help with the website?
+                        Contact our support team.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- SOCIAL -->
+            <div class="contact-card">
+
+                <div class="contact-icon">
+                    <i class="fa-solid fa-share-nodes"></i>
+                </div>
+
+                <div class="contact-card-content">
+
+                    <span class="contact-card-label">
+                        SOCIAL
+                    </span>
+
+                    <h3>
+                        Follow Us
+                    </h3>
+
+                    <p>
+                        Stay connected with Persian Oxygen
+                        and discover new updates.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================================
+     INFORMATION
+========================================================= -->
+
+<section class="information-section">
+
+    <div class="about-container">
+
+        <div class="information-grid">
+
+
+            <!-- WORKING HOURS -->
+            <div class="working-hours-block">
+
+                <div class="section-heading">
+
+                    <span class="section-heading-small">
+                        AVAILABILITY
+                    </span>
+
+                    <h2>
+                        Working Hours
+                    </h2>
+
+                    <p>
+                        Our support team is available during
+                        the following hours.
+                    </p>
+
+                </div>
+
+
+                <div class="hours-list">
+
+                    <div class="hours-row">
+
+                        <span class="hours-day">
+                            Monday
+                        </span>
+
+                        <span class="hours-time">
+                            09:00 AM – 06:00 PM
+                        </span>
+
+                    </div>
+
+
+                    <div class="hours-row">
+
+                        <span class="hours-day">
+                            Tuesday
+                        </span>
+
+                        <span class="hours-time">
+                            09:00 AM – 06:00 PM
+                        </span>
+
+                    </div>
+
+
+                    <div class="hours-row">
+
+                        <span class="hours-day">
+                            Wednesday
+                        </span>
+
+                        <span class="hours-time">
+                            09:00 AM – 06:00 PM
+                        </span>
+
+                    </div>
+
+
+                    <div class="hours-row">
+
+                        <span class="hours-day">
+                            Thursday
+                        </span>
+
+                        <span class="hours-time">
+                            09:00 AM – 06:00 PM
+                        </span>
+
+                    </div>
+
+
+                    <div class="hours-row">
+
+                        <span class="hours-day">
+                            Friday
+                        </span>
+
+                        <span class="hours-time">
+                            09:00 AM – 04:00 PM
+                        </span>
+
+                    </div>
+
+
+                    <div class="hours-row">
+
+                        <span class="hours-day">
+                            Saturday
+                        </span>
+
+                        <span class="hours-time">
+                            Closed
+                        </span>
+
+                    </div>
+
+
+                    <div class="hours-row">
+
+                        <span class="hours-day">
+                            Sunday
+                        </span>
+
+                        <span class="hours-time">
+                            Closed
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- LOCATION -->
+            <div class="location-block">
+
+                <div class="section-heading">
+
+                    <span class="section-heading-small">
+                        LOCATION
+                    </span>
+
+                    <h2>
+                        Find Us
+                    </h2>
+
+                    <p>
+                        Persian Oxygen is an online movie and
+                        series platform.
+                    </p>
+
+                </div>
+
+
+                <div class="map-wrapper">
+
+                    <iframe
+                        src="https://www.google.com/maps?q=New%20York&output=embed"
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"
+                        title="Persian Oxygen Location"
+                    ></iframe>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================================
+     MESSAGE SECTION
+========================================================= -->
+
+<section class="message-section">
+
+    <div class="about-container">
+
+        <div class="message-layout">
+
+
+            <!-- INTRO -->
+            <div class="message-introduction">
+
+                <span class="section-heading-small">
+                    SEND US A MESSAGE
+                </span>
+
+                <h2>
+                    We'd Love to Hear From You
+                </h2>
+
+                <p>
+                    Whether you have a question about Persian Oxygen,
+                    want to report an issue, or simply want to share
+                    your feedback, feel free to send us a message.
+                </p>
+
+                <div class="message-introduction-points">
+
+                    <div>
+                        <i class="fa-solid fa-check"></i>
+                        <span>
+                            Questions and suggestions are welcome.
+                        </span>
+                    </div>
+
+                    <div>
+                        <i class="fa-solid fa-check"></i>
+                        <span>
+                            Report website problems.
+                        </span>
+                    </div>
+
+                    <div>
+                        <i class="fa-solid fa-check"></i>
+                        <span>
+                            Share your feedback with us.
+                        </span>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- FORM -->
+            <div class="message-card">
+
+                <form
+                    method="post"
+                    action=""
+                    class="contact-form"
+                >
+
+                    {% if message_success %}
+                        <div class="contact-form-success">
+                            {{ message_success }}
+                        </div>
+                    {% endif %}
+
+                    {% if message_error %}
+                        <div class="contact-form-error">
+                            {{ message_error }}
+                        </div>
+                    {% endif %}
+
+                    {% csrf_token %}
+
+
+                    <div class="form-group">
+
+                        <label for="contactName">
+                            Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="contactName"
+                            name="name"
+                            placeholder="Your name"
+                            autocomplete="name"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="contactEmail">
+                            Email
+                        </label>
+
+                        <input
+                            type="email"
+                            id="contactEmail"
+                            name="email"
+                            placeholder="Your email address"
+                            autocomplete="email"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="contactSubject">
+                            Subject
+                        </label>
+
+                        <input
+                            type="text"
+                            id="contactSubject"
+                            name="subject"
+                            placeholder="What is your message about?"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="contactMessage">
+                            Message
+                        </label>
+
+                        <textarea
+                            id="contactMessage"
+                            name="message"
+                            rows="6"
+                            placeholder="Write your message here..."
+                        ></textarea>
+
+                    </div>
+
+
+                    <button
+                        type="submit"
+                        class="contact-submit"
+                    >
+
+                        <span>
+                            Send Message
+                        </span>
+
+                        <i class="fa-solid fa-paper-plane"></i>
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================================
+     SOCIAL
+========================================================= -->
+
+<section class="social-section">
+
+    <div class="about-container">
+
+        <div class="section-heading center-heading">
+
+            <span class="section-heading-small">
+                FOLLOW US
+            </span>
+
+            <h2>
+                Stay Connected
+            </h2>
+
+            <p>
+                Follow Persian Oxygen for the latest updates,
+                releases and announcements.
+            </p>
+
+        </div>
+
+
+        <div class="social-links">
+
+            <a
+                href="#"
+                class="social-link"
+                aria-label="X"
+            >
+                <i class="fa-brands fa-x-twitter"></i>
+            </a>
+
+
+            <a
+                href="#"
+                class="social-link"
+                aria-label="YouTube"
+            >
+                <i class="fa-brands fa-youtube"></i>
+            </a>
+
+
+            <a
+                href="#"
+                class="social-link"
+                aria-label="Spotify"
+            >
+                <i class="fa-brands fa-spotify"></i>
+            </a>
+
+
+            <a
+                href="#"
+                class="social-link"
+                aria-label="Instagram"
+            >
+                <i class="fa-brands fa-instagram"></i>
+            </a>
+
+
+            <a
+                href="#"
+                class="social-link"
+                aria-label="TikTok"
+            >
+                <i class="fa-brands fa-tiktok"></i>
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================================
+     FOOTER
+========================================================= -->
+
+<footer class="about-footer">
+
+    <div class="about-container">
+
+        <div class="about-footer-grid">
+
+
+            <!-- BRAND -->
+            <div class="about-footer-brand">
+
+                <a
+                    href="{% url 'blog:home' %}"
+                    class="about-footer-logo"
+                >
+
+                    <span>
+                        Persian
+                    </span>
+
+                    <strong>
+                        Oxygen
+                    </strong>
+
+                </a>
+
+
+                <p>
+                    Your destination for discovering movies,
+                    TV shows and unforgettable stories.
+                </p>
+
+
+                <div class="about-footer-social">
+
+                    <a href="#" aria-label="X">
+                        <i class="fa-brands fa-x-twitter"></i>
+                    </a>
+
+                    <a href="#" aria-label="YouTube">
+                        <i class="fa-brands fa-youtube"></i>
+                    </a>
+
+                    <a href="#" aria-label="Instagram">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- QUICK LINKS -->
+            <div class="about-footer-column">
+
+                <h3>
+                    Explore
+                </h3>
+
+                <a href="{% url 'blog:home' %}">
+                    Home
+                </a>
+
+                <a href="{% url 'blog:movies' %}">
+                    Movies
+                </a>
+
+                <a href="{% url 'blog:tv_shows' %}">
+                    TV Shows
+                </a>
+
+                <a href="{% url 'blog:about_contact' %}">
+                    About Us & Contact
+                </a>
+
+            </div>
+
+
+
+            <!-- CONTACT -->
+            <div class="about-footer-column about-footer-contact">
+
+                <h3>
+                    Contact
+                </h3>
+
+                <a href="mailto:contact@persianoxygen.com">
+                    <i class="fa-solid fa-envelope"></i>
+                    contact@persianoxygen.com
+                </a>
+
+                <div class="about-footer-address">
+
+                    <i class="fa-solid fa-location-dot"></i>
+
+                    <span>
+                        Persian Oxygen
+                        <br>
+                        Online Movie & Series Platform
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- FOOTER BOTTOM -->
+        <div class="about-footer-bottom">
+
+            <span>
+                © 2026 Persian Oxygen. All rights reserved.
+            </span>
+
+            <span>
+                Movies • Series • Entertainment
+            </span>
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+
+<!-- =========================================================
+     MY LIST MODAL
+========================================================= -->
+
+<div
+    class="oxygen-about-my-list-overlay"
+    id="oxygenAboutMyListOverlay"
+    aria-hidden="true"
+>
+
+    <div class="oxygen-about-my-list-modal">
+
+        <button
+            type="button"
+            class="oxygen-about-my-list-close"
+            id="oxygenAboutMyListClose"
+            aria-label="Close"
+        >
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+
+        <div class="oxygen-about-my-list-icon">
+
+            <i class="fa-solid fa-bookmark"></i>
+
+        </div>
+
+
+        <h2>
+            My List
+        </h2>
+
+
+        <p>
+            Sign in to create your personal list
+            of favorite movies and TV shows.
+        </p>
+
+
+        <a
+            href="http://127.0.0.1:8000/login/"
+            class="oxygen-about-my-list-login"
+        >
+            Sign In
+        </a>
+
+    </div>
+
+</div>
+
+
+
+<!-- =========================================================
+     PAGE JAVASCRIPT
+========================================================= -->
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    /* ==========================================
+       MOBILE MENU
+    ========================================== */
+
+    const menuToggle = document.getElementById(
+        "oxygenAboutMenuToggle"
+    );
+
+    const navigation = document.getElementById(
+        "oxygenAboutNavigation"
+    );
+
+
+    if (menuToggle && navigation) {
+
+        menuToggle.addEventListener("click", function () {
+
+            const isOpen =
+                navigation.classList.toggle("is-open");
+
+            menuToggle.setAttribute(
+                "aria-expanded",
+                isOpen ? "true" : "false"
+            );
+
+            const icon =
+                menuToggle.querySelector("i");
+
+            if (icon) {
+
+                icon.className = isOpen
+                    ? "fa-solid fa-xmark"
+                    : "fa-solid fa-bars";
+
+            }
+
+        });
+
+
+        navigation
+            .querySelectorAll("a")
+            .forEach(function (link) {
+
+                link.addEventListener("click", function () {
+
+                    navigation.classList.remove("is-open");
+
+                    menuToggle.setAttribute(
+                        "aria-expanded",
+                        "false"
+                    );
+
+                    const icon =
+                        menuToggle.querySelector("i");
+
+                    if (icon) {
+
+                        icon.className =
+                            "fa-solid fa-bars";
+
+                    }
+
+                });
+
+            });
+
+    }
+
+
+
+    /* ==========================================
+       MY LIST MODAL
+    ========================================== */
+
+    const myListTriggers =
+        document.querySelectorAll(
+            ".oxygen-about-my-list-trigger"
+        );
+
+    const myListOverlay =
+        document.getElementById(
+            "oxygenAboutMyListOverlay"
+        );
+
+    const myListClose =
+        document.getElementById(
+            "oxygenAboutMyListClose"
+        );
+
+
+    function openMyList() {
+
+        if (!myListOverlay) {
+            return;
+        }
+
+        myListOverlay.classList.add("is-visible");
+
+        myListOverlay.setAttribute(
+            "aria-hidden",
+            "false"
+        );
+
+        document.body.classList.add(
+            "oxygen-about-modal-open"
+        );
+
+    }
+
+
+    function closeMyList() {
+
+        if (!myListOverlay) {
+            return;
+        }
+
+        myListOverlay.classList.remove(
+            "is-visible"
+        );
+
+        myListOverlay.setAttribute(
+            "aria-hidden",
+            "true"
+        );
+
+        document.body.classList.remove(
+            "oxygen-about-modal-open"
+        );
+
+    }
+
+
+    myListTriggers.forEach(function (trigger) {
+
+        trigger.addEventListener("click", function (event) {
+
+            event.preventDefault();
+
+            openMyList();
+
+        });
+
+    });
+
+
+    if (myListClose) {
+
+        myListClose.addEventListener(
+            "click",
+            closeMyList
+        );
+
+    }
+
+
+    if (myListOverlay) {
+
+        myListOverlay.addEventListener(
+            "click",
+            function (event) {
+
+                if (
+                    event.target === myListOverlay
+                ) {
+
+                    closeMyList();
+
+                }
+
+            }
+        );
+
+    }
+
+
+    document.addEventListener(
+        "keydown",
+        function (event) {
+
+            if (event.key === "Escape") {
+
+                closeMyList();
+
+            }
+
+        }
+    );
+
+});
+
+</script>
+
+
+</body>
+</html>
