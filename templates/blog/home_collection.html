@@ -1,0 +1,580 @@
+{% extends 'blog/base.html' %}
+{% load static %}
+
+{% block title %}
+    | {{ collection_title }}
+{% endblock %}
+
+{% block custome-header %}
+
+<style>
+
+    /* =====================================================
+       HOME COLLECTION PAGE
+       ===================================================== */
+
+    .oxygen-collection-page {
+        width: min(
+            1250px,
+            calc(100% - 80px)
+        );
+
+        margin: 0 auto;
+
+        padding:
+            45px 0
+            80px;
+    }
+
+
+    /* =====================================================
+       HEADER
+       ===================================================== */
+
+    .oxygen-collection-header {
+        display: flex;
+
+        align-items: center;
+        justify-content: space-between;
+
+        margin-bottom: 30px;
+    }
+
+    .oxygen-collection-title {
+        margin: 0;
+
+        color: #ffffff;
+
+        font-size: 30px;
+        font-weight: 800;
+
+        line-height: 1.2;
+    }
+
+
+    /* =====================================================
+       GRID
+       ===================================================== */
+
+    .oxygen-collection-grid {
+        display: grid;
+
+        grid-template-columns:
+            repeat(
+                5,
+                minmax(0, 1fr)
+            );
+
+        column-gap: 20px;
+        row-gap: 35px;
+    }
+
+
+    /* =====================================================
+       CARD
+       ===================================================== */
+
+    .oxygen-collection-card {
+        min-width: 0;
+
+        color: #ffffff;
+
+        transition:
+            transform 0.25s ease;
+    }
+
+    .oxygen-collection-card:hover {
+        transform:
+            translateY(-5px);
+    }
+
+
+    .oxygen-collection-poster {
+        position: relative;
+
+        width: 100%;
+
+        aspect-ratio:
+            2 / 3;
+
+        overflow: hidden;
+
+        border-radius: 10px;
+
+        background: #1b222b;
+
+        box-shadow:
+            0 10px 25px
+            rgba(0, 0, 0, 0.30);
+    }
+
+
+    .oxygen-collection-poster img {
+        width: 100%;
+        height: 100%;
+
+        display: block;
+
+        object-fit: cover;
+
+        transition:
+            transform 0.35s ease,
+            filter 0.35s ease;
+    }
+
+
+    .oxygen-collection-card:hover
+    .oxygen-collection-poster img {
+        transform: scale(1.045);
+
+        filter:
+            brightness(0.72);
+    }
+
+
+    /* =====================================================
+       CARD INFO
+       ===================================================== */
+
+    .oxygen-collection-info {
+        min-width: 0;
+    }
+
+
+    .oxygen-collection-card-title {
+        margin:
+            11px 0 5px;
+
+        color: #ffffff;
+
+        font-size: 14px;
+        font-weight: 700;
+
+        line-height: 1.35;
+
+        white-space: nowrap;
+
+        overflow: hidden;
+
+        text-overflow: ellipsis;
+    }
+
+
+    .oxygen-collection-card-meta {
+        display: flex;
+
+        align-items: center;
+
+        gap: 6px;
+
+        color: #8e96a1;
+
+        font-size: 12px;
+        font-weight: 500;
+
+        line-height: 1.3;
+    }
+
+
+    .oxygen-collection-dot {
+        color: #646c76;
+    }
+
+
+    /* =====================================================
+       PAGINATION
+       ===================================================== */
+
+    .oxygen-collection-pagination {
+        display: flex;
+
+        align-items: center;
+        justify-content: center;
+
+        flex-wrap: wrap;
+
+        gap: 9px;
+
+        margin-top: 60px;
+    }
+
+
+    .oxygen-collection-page-button {
+        width: 38px;
+        height: 38px;
+
+        display: inline-flex;
+
+        align-items: center;
+        justify-content: center;
+
+        border-radius: 50%;
+
+        color: #ffffff;
+
+        background: #4b3b61;
+
+        font-size: 13px;
+        font-weight: 600;
+
+        text-decoration: none;
+
+        transition:
+            background 0.2s ease,
+            transform 0.2s ease;
+    }
+
+
+    .oxygen-collection-page-button:hover {
+        color: #ffffff;
+
+        background: #7657a1;
+
+        transform:
+            translateY(-2px);
+    }
+
+
+    .oxygen-collection-page-button.is-active {
+        color: #ffffff;
+
+        background: #9b67e7;
+
+        font-weight: 800;
+
+        box-shadow:
+            0 5px 18px
+            rgba(
+                155,
+                103,
+                231,
+                0.25
+            );
+    }
+
+
+    .oxygen-collection-page-ellipsis {
+        cursor: default;
+
+        font-size: 10px;
+
+        letter-spacing: 1px;
+    }
+
+
+    .oxygen-collection-page-ellipsis:hover {
+        transform: none;
+
+        background: #4b3b61;
+    }
+
+
+    /* =====================================================
+       EMPTY
+       ===================================================== */
+
+    .oxygen-collection-empty {
+        min-height: 400px;
+
+        display: flex;
+
+        flex-direction: column;
+
+        align-items: center;
+        justify-content: center;
+
+        text-align: center;
+    }
+
+
+    .oxygen-collection-empty h2 {
+        margin:
+            0 0 10px;
+
+        color: #ffffff;
+
+        font-size: 24px;
+    }
+
+
+    .oxygen-collection-empty p {
+        margin: 0;
+
+        color: #8f97a2;
+
+        font-size: 14px;
+    }
+
+
+    /* =====================================================
+       RESPONSIVE
+       ===================================================== */
+
+    @media (max-width: 1100px) {
+
+        .oxygen-collection-page {
+            width:
+                min(
+                    100% - 50px,
+                    1000px
+                );
+        }
+
+        .oxygen-collection-grid {
+            grid-template-columns:
+                repeat(
+                    4,
+                    minmax(0, 1fr)
+                );
+
+            column-gap: 18px;
+        }
+    }
+
+
+    @media (max-width: 800px) {
+
+        .oxygen-collection-page {
+            width:
+                calc(100% - 30px);
+
+            padding-top: 35px;
+        }
+
+        .oxygen-collection-grid {
+            grid-template-columns:
+                repeat(
+                    3,
+                    minmax(0, 1fr)
+                );
+
+            column-gap: 15px;
+
+            row-gap: 28px;
+        }
+
+        .oxygen-collection-title {
+            font-size: 24px;
+        }
+    }
+
+
+    @media (max-width: 600px) {
+
+        .oxygen-collection-page {
+            width:
+                calc(100% - 20px);
+
+            padding:
+                25px 0
+                50px;
+        }
+
+        .oxygen-collection-grid {
+            grid-template-columns:
+                repeat(
+                    2,
+                    minmax(0, 1fr)
+                );
+
+            column-gap: 12px;
+
+            row-gap: 25px;
+        }
+
+        .oxygen-collection-title {
+            font-size: 22px;
+        }
+
+        .oxygen-collection-card-title {
+            font-size: 13px;
+        }
+
+        .oxygen-collection-card-meta {
+            font-size: 11px;
+        }
+
+        .oxygen-collection-pagination {
+            gap: 7px;
+
+            margin-top: 45px;
+        }
+
+        .oxygen-collection-page-button {
+            width: 35px;
+            height: 35px;
+
+            font-size: 12px;
+        }
+    }
+
+</style>
+
+{% endblock %}
+
+
+{% block main %}
+
+<div class="oxygen-collection-page">
+
+    <!-- =================================================
+         HEADER
+         ================================================= -->
+
+    <div class="oxygen-collection-header">
+
+        <h1 class="oxygen-collection-title">
+            {{ collection_title }}
+        </h1>
+
+    </div>
+
+
+    <!-- =================================================
+         CONTENT
+         ================================================= -->
+
+    {% if collection_items %}
+
+        <div class="oxygen-collection-grid">
+
+            {% for movie in collection_items %}
+
+                <article
+                    class="oxygen-collection-card"
+                >
+
+                    <a
+                        href="{% url 'blog:movie_detail' movie.slug %}"
+                    >
+
+                        <div
+                            class="oxygen-collection-poster"
+                        >
+
+                            {% if movie.poster %}
+
+                                <img
+                                    src="{{ movie.poster.url }}"
+                                    alt="{{ movie.title_en }}"
+                                    loading="lazy"
+                                >
+
+                            {% endif %}
+
+                        </div>
+
+                    </a>
+
+
+                    <div
+                        class="oxygen-collection-info"
+                    >
+
+                        <h2
+                            class="oxygen-collection-card-title"
+                        >
+                            {{ movie.title_en }}
+                        </h2>
+
+
+                        <div
+                            class="oxygen-collection-card-meta"
+                        >
+
+                            <span>
+                                {{ movie.get_content_type_display }}
+                            </span>
+
+                            {% if movie.release_year %}
+
+                                <span
+                                    class="oxygen-collection-dot"
+                                >
+                                    •
+                                </span>
+
+                                <span>
+                                    {{ movie.release_year }}
+                                </span>
+
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+            {% endfor %}
+
+        </div>
+
+
+        <!-- =================================================
+             PAGINATION
+
+             IMPORTANT:
+             Even one page displays "1".
+             ================================================= -->
+
+        <nav
+            class="oxygen-collection-pagination"
+            aria-label="{{ collection_title }} pages"
+        >
+
+            {% for item in pagination_items %}
+
+                {% if item == 'ellipsis' %}
+
+                    <span
+                        class="
+                            oxygen-collection-page-button
+                            oxygen-collection-page-ellipsis
+                        "
+                    >
+                        •••
+                    </span>
+
+                {% else %}
+
+                    <a
+                        href="?page={{ item }}"
+                        class="
+                            oxygen-collection-page-button
+                            {% if page_obj.number == item %}
+                                is-active
+                            {% endif %}
+                        "
+                    >
+                        {{ item }}
+                    </a>
+
+                {% endif %}
+
+            {% endfor %}
+
+        </nav>
+
+    {% else %}
+
+        <div
+            class="oxygen-collection-empty"
+        >
+
+            <h2>
+                No content available
+            </h2>
+
+            <p>
+                There are no titles available in this section yet.
+            </p>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}
+
