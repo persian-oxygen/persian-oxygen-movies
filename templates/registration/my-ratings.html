@@ -1,0 +1,243 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Ratings | Persian Oxygen</title>
+
+    <link rel="stylesheet"
+          href="{% static 'blog/vendor/fontawesome-free/css/all.min.css' %}">
+    <link rel="stylesheet"
+          href="{% static 'blog/css/account-dashboard.css' %}">
+    <link rel="stylesheet"
+          href="{% static 'blog/css/my-ratings.css' %}">
+</head>
+
+<body>
+<div class="account-page">
+
+    {% include "registration/includes/account_sidebar.html" %}
+
+    <main class="account-main">
+
+        <header class="account-topbar">
+            <div>
+                <span class="topbar-label">YOUR ACTIVITY</span>
+                <h1>My Ratings</h1>
+            </div>
+
+            <a href="{% url 'account:dashboard' %}" class="back-home">
+                <i class="fas fa-arrow-left"></i>
+                Back to Dashboard
+            </a>
+        </header>
+
+        <section class="ratings-intro">
+            <span class="ratings-eyebrow">YOUR PERSONAL SCORES</span>
+            <h2>Your taste. Your ratings.</h2>
+            <p>
+                Every movie and series you've rated, collected in one place.
+                These are your personal scores, not the community ratings.
+            </p>
+
+            <div class="ratings-summary">
+                <div class="ratings-summary-item">
+                    <span class="ratings-summary-icon">
+                        <i class="fas fa-star"></i>
+                    </span>
+                    <div>
+                        <strong>{{ ratings_count|default:0 }}</strong>
+                        <span>Titles rated</span>
+                    </div>
+                </div>
+
+                <div class="ratings-summary-divider"></div>
+
+                <div class="ratings-summary-item">
+                    <span class="ratings-summary-icon">
+                        <i class="fas fa-chart-bar"></i>
+                    </span>
+                    <div>
+                        <strong>
+                            {% if average_rating != None %}
+                                {{ average_rating|floatformat:1 }}<small>/10</small>
+                            {% else %}
+                                —<small>/10</small>
+                            {% endif %}
+                        </strong>
+                        <span>Your average score</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="ratings-section">
+
+            <div class="ratings-section-heading">
+                <div>
+                    <span class="section-label">YOUR COLLECTION</span>
+                    <h2>Rated Titles</h2>
+                </div>
+
+                <span class="ratings-total">
+                    {{ page_obj.paginator.count }} titles
+                </span>
+            </div>
+
+            <div class="ratings-grid">
+
+                {% for item in ratings %}
+                    <article class="rating-card">
+
+                        <a class="rating-image-link"
+                           href="{% url 'blog:movie_detail' item.movie.slug %}"
+                           title="{{ item.movie.title_en|default:item.movie.title_fa }}">
+
+                            <div class="rating-backdrop">
+
+                                {% if item.movie.backdrop %}
+                                    <img
+                                        src="{{ item.movie.backdrop.url }}"
+                                        alt="{{ item.movie.title_en|default:item.movie.title_fa }}"
+                                        loading="lazy">
+                                {% elif item.movie.poster %}
+                                    <img
+                                        src="{{ item.movie.poster.url }}"
+                                        alt="{{ item.movie.title_en|default:item.movie.title_fa }}"
+                                        loading="lazy">
+                                {% else %}
+                                    <div class="rating-image-placeholder">
+                                        <i class="fas fa-film"></i>
+                                    </div>
+                                {% endif %}
+
+                                <span class="rating-score">
+                                    <i class="fas fa-star"></i>
+                                    {{ item.rating }}<small>/10</small>
+                                </span>
+
+                                <span class="rating-image-overlay">
+                                    <span class="rating-view-icon">
+                                        <i class="fas fa-play"></i>
+                                    </span>
+                                </span>
+                            </div>
+                        </a>
+
+                        <div class="rating-card-info">
+                            <a href="{% url 'blog:movie_detail' item.movie.slug %}"
+                               class="rating-title">
+                                {{ item.movie.title_en|default:item.movie.title_fa }}
+                            </a>
+
+                            <div class="rating-metadata">
+                                <span>{{ item.movie.release_year|default:"—" }}</span>
+                                {% if item.movie.content_type %}
+                                    <span class="rating-type">
+                                        {{ item.movie.get_content_type_display }}
+                                    </span>
+                                {% endif %}
+                            </div>
+
+                            <div class="rating-stars"
+                                 aria-label="Your rating: {{ item.rating }} out of 10">
+                                {% for star in "1234567890" %}
+                                    {% if forloop.counter <= item.rating %}
+                                        <i class="fas fa-star filled"></i>
+                                    {% else %}
+                                        <i class="far fa-star"></i>
+                                    {% endif %}
+                                {% endfor %}
+                            </div>
+
+                            <div class="rating-updated">
+                                <i class="far fa-clock"></i>
+                                Updated {{ item.updated|date:"M j, Y" }}
+                            </div>
+
+                            <div class="rating-score-track"
+                                 role="progressbar"
+                                 aria-label="Your personal score"
+                                 aria-valuemin="0"
+                                 aria-valuemax="10"
+                                 aria-valuenow="{{ item.rating }}">
+                                <span style="width: {{ item.rating }}0%;"></span>
+                            </div>
+                        </div>
+
+                    </article>
+
+                {% empty %}
+                    <div class="empty-state ratings-empty">
+                        <div class="empty-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+
+                        <h3>You haven't rated any titles yet</h3>
+                        <p>
+                            Explore movies and series, give them your scores,
+                            and they'll appear in your personal collection.
+                        </p>
+
+                        <a href="{% url 'blog:movies' %}">
+                            Explore Movies
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                {% endfor %}
+
+            </div>
+
+            {% if is_paginated %}
+                <nav class="ratings-pagination" aria-label="Rating pages">
+
+                    {% if page_obj.has_previous %}
+                        <a class="ratings-page-arrow"
+                           href="?page={{ page_obj.previous_page_number }}"
+                           aria-label="Previous page">
+                            <i class="fas fa-chevron-left"></i>
+                        </a>
+                    {% endif %}
+
+                    {% for page_number in page_range %}
+                        {% if page_number == paginator.ELLIPSIS %}
+                            <span class="ratings-page-ellipsis">…</span>
+                        {% elif page_number == page_obj.number %}
+                            <span class="ratings-page-number active"
+                                  aria-current="page">
+                                {{ page_number }}
+                            </span>
+                        {% else %}
+                            <a class="ratings-page-number"
+                               href="?page={{ page_number }}">
+                                {{ page_number }}
+                            </a>
+                        {% endif %}
+                    {% endfor %}
+
+                    {% if page_obj.has_next %}
+                        <a class="ratings-page-arrow"
+                           href="?page={{ page_obj.next_page_number }}"
+                           aria-label="Next page">
+                            <i class="fas fa-chevron-right"></i>
+                        </a>
+                    {% endif %}
+
+                </nav>
+            {% endif %}
+
+        </section>
+
+        <footer class="account-footer">
+            <span>© 2026 Persian Oxygen</span>
+            <a href="{% url 'blog:home' %}">Back to website</a>
+        </footer>
+
+    </main>
+</div>
+</body>
+</html>
+
