@@ -1,0 +1,256 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Watched History | Persian Oxygen</title>
+
+    <link rel="stylesheet"
+          href="{% static 'blog/vendor/fontawesome-free/css/all.min.css' %}">
+    <link rel="stylesheet"
+          href="{% static 'blog/css/account-dashboard.css' %}">
+    <link rel="stylesheet"
+          href="{% static 'blog/css/watch-history.css' %}">
+</head>
+
+<body>
+<div class="account-page">
+
+    <aside class="account-sidebar">
+        <div class="sidebar-brand">
+            <a href="{% url 'blog:home' %}">
+                <span class="brand-persian">Persian</span>
+                <span class="brand-oxygen"> Oxygen</span>
+            </a>
+        </div>
+
+        <div class="sidebar-user">
+            <div class="user-avatar">
+                <i class="fas fa-user"></i>
+            </div>
+            <div class="user-info">
+                <span class="user-name">{{ request.user.username }}</span>
+                <span class="user-email">{{ request.user.email }}</span>
+            </div>
+        </div>
+
+        <nav class="account-nav">
+            <div class="nav-section-title">MAIN</div>
+
+            <a href="{% url 'blog:home' %}" class="nav-item">
+                <i class="fas fa-home"></i><span>Home</span>
+            </a>
+            <a href="{% url 'blog:movies' %}" class="nav-item">
+                <i class="fas fa-film"></i><span>Movies</span>
+            </a>
+            <a href="{% url 'blog:tv_shows' %}" class="nav-item">
+                <i class="fas fa-tv"></i><span>Series</span>
+            </a>
+            <a href="{% url 'blog:search' %}" class="nav-item">
+                <i class="fas fa-search"></i><span>Search</span>
+            </a>
+
+            <div class="nav-section-title">YOUR ACCOUNT</div>
+
+            <a href="{% url 'account:dashboard' %}" class="nav-item">
+                <i class="fas fa-th-large"></i><span>Dashboard</span>
+            </a>
+            <a href="{% url 'account:favorites' %}" class="nav-item">
+                <i class="fas fa-heart"></i><span>Favorites</span>
+            </a>
+            <a href="{% url 'account:watchlist' %}" class="nav-item">
+                <i class="fas fa-bookmark"></i><span>Watchlist</span>
+            </a>
+            <a href="{% url 'account:history' %}" class="nav-item active">
+                <i class="fas fa-history"></i><span>Watched History</span>
+                <span class="nav-count">{{ page_obj.paginator.count }}</span>
+            </a>
+            <a href="{% url 'account:profile' %}" class="nav-item">
+                <i class="fas fa-user-circle"></i><span>My Profile</span>
+            </a>
+            <a href="{% url 'account:security' %}" class="nav-item">
+                <i class="fas fa-shield-alt"></i><span>Security</span>
+            </a>
+            <a href="{% url 'account:settings' %}" class="nav-item">
+                <i class="fas fa-cog"></i><span>Account Settings</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <form method="post" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button type="submit" class="logout-button">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </button>
+            </form>
+        </div>
+    </aside>
+
+    <main class="account-main">
+
+        <header class="account-topbar">
+            <div>
+                <span class="topbar-label">YOUR ACTIVITY</span>
+                <h1>Watched History</h1>
+            </div>
+
+            <a href="{% url 'account:dashboard' %}" class="back-home">
+                <i class="fas fa-arrow-left"></i>
+                Back to Dashboard
+            </a>
+        </header>
+
+        <section class="history-intro">
+            <span class="history-eyebrow">YOUR PERSONAL COLLECTION</span>
+            <h2>Every story, right where you left it.</h2>
+            <p>
+                Your watched movies and playback progress are collected here.
+            </p>
+        </section>
+
+        <section class="history-section">
+
+            <div class="history-section-heading">
+                <div>
+                    <span class="section-label">YOUR LIBRARY</span>
+                    <h2>Recently Watched</h2>
+                </div>
+                <span class="history-total">
+                    {{ page_obj.paginator.count }} titles
+                </span>
+            </div>
+
+            <div class="history-grid">
+
+                {% for item in history %}
+                    <a
+                        class="history-card"
+                        href="{% url 'blog:movie_detail' item.movie.slug %}?resume={{ item.position_seconds }}"
+                        title="{{ item.movie.title_en }}"
+                    >
+                        <div class="history-backdrop">
+
+                            {% if item.movie.backdrop %}
+                                <img
+                                    src="{{ item.movie.backdrop.url }}"
+                                    alt="{{ item.movie.title_en }}"
+                                    loading="lazy"
+                                >
+                            {% elif item.movie.poster %}
+                                <img
+                                    src="{{ item.movie.poster.url }}"
+                                    alt="{{ item.movie.title_en }}"
+                                    loading="lazy"
+                                >
+                            {% else %}
+                                <div class="history-image-placeholder">
+                                    <i class="fas fa-film"></i>
+                                </div>
+                            {% endif %}
+
+                            <div class="history-image-overlay">
+                                <span class="history-play">
+                                    <i class="fas fa-play"></i>
+                                </span>
+                            </div>
+
+                            <div
+                                class="history-progress-track"
+                                role="progressbar"
+                                aria-label="Playback progress"
+                                aria-valuemin="0"
+                                aria-valuemax="100"
+                                aria-valuenow="{{ item.progress_percentage }}"
+                            >
+                                <span
+                                    class="history-progress-fill"
+                                    style="width: {{ item.progress_percentage }}%;"
+                                ></span>
+                            </div>
+                        </div>
+
+                        <div class="history-card-info">
+                            <h3>{{ item.movie.title_en|default:item.movie.title_fa }}</h3>
+                            <span>{{ item.movie.release_year|default:"—" }}</span>
+                        </div>
+                    </a>
+
+                {% empty %}
+                    <div class="empty-state history-empty">
+                        <div class="empty-icon">
+                            <i class="fas fa-history"></i>
+                        </div>
+                        <h3>Your watch history is empty</h3>
+                        <p>
+                            Start playing a movie and it will appear here.
+                        </p>
+                        <a href="{% url 'blog:movies' %}">
+                            Explore Movies
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                {% endfor %}
+
+            </div>
+
+            {% if is_paginated %}
+                <nav class="history-pagination" aria-label="History pages">
+
+                    {% if page_obj.has_previous %}
+                        <a class="history-page-arrow"
+                           href="?page={{ page_obj.previous_page_number }}"
+                           aria-label="Previous page">
+                            <i class="fas fa-chevron-left"></i>
+                        </a>
+                    {% endif %}
+
+                    {% for page_number in page_range %}
+                        {% if page_number == paginator.ELLIPSIS %}
+                            <span class="history-page-ellipsis">…</span>
+                        {% elif page_number == page_obj.number %}
+                            <span class="history-page-number active"
+                                  aria-current="page">
+                                {{ page_number }}
+                            </span>
+                        {% else %}
+                            <a class="history-page-number"
+                               href="?page={{ page_number }}">
+                                {{ page_number }}
+                            </a>
+                        {% endif %}
+                    {% endfor %}
+
+                    {% if page_obj.has_next %}
+                        <a class="history-page-arrow"
+                           href="?page={{ page_obj.next_page_number }}"
+                           aria-label="Next page">
+                            <i class="fas fa-chevron-right"></i>
+                        </a>
+                    {% endif %}
+
+                </nav>
+            {% else %}
+                <nav class="history-pagination" aria-label="History pages">
+                    <span class="history-page-number active"
+                          aria-current="page">1</span>
+                </nav>
+            {% endif %}
+
+        </section>
+
+        <footer class="account-footer">
+            <span>© 2026 Persian Oxygen</span>
+            <a href="{% url 'blog:home' %}">Back to website</a>
+        </footer>
+
+    </main>
+</div>
+</body>
+</html>
+
+
