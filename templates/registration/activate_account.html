@@ -1,0 +1,9 @@
+{% autoescape off %}
+
+Hello {{ user.username }}،
+
+Click this link to activate your account:
+
+http://{{ domain }}{% url 'account:activate' uidb64=uid token=token %}
+
+{% endautoescape %}
