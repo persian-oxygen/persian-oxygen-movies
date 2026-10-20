@@ -1,0 +1,272 @@
+{% extends 'blog/base.html' %}
+{% load static %}
+
+{% block title %}
+    | Movies
+{% endblock %}
+
+{% block custome-header %}
+<link rel="stylesheet" href="{% static 'blog/css/movies.css' %}">
+{% endblock %}
+
+{% block main %}
+
+<div class="oxygen-movies-page">
+
+    <!-- =====================================================
+         FULL MOVIES BACKGROUND / HERO
+         ===================================================== -->
+
+    <section class="oxygen-movies-hero">
+
+        {% if hero_movies %}
+
+            <div class="oxygen-movies-hero-slides">
+
+                {% for movie in hero_movies %}
+
+                    <article
+                        class="oxygen-movies-hero-slide {% if forloop.first %}is-active{% endif %}"
+                        data-movie-slug="{{ movie.slug }}"
+                        data-backdrop="
+                        {% if movie.backdrop %}
+                            {{ movie.backdrop.url }}
+                        {% elif movie.poster %}
+                            {{ movie.poster.url }}
+                        {% endif %}
+                        "
+                    >
+
+                        <div class="oxygen-movies-hero-background"></div>
+
+                        <div class="oxygen-movies-hero-overlay"></div>
+
+
+                        <!-- =================================================
+                             HERO INFORMATION
+                             ================================================= -->
+
+                        <div class="oxygen-movies-hero-content">
+
+                            <h1 class="oxygen-movies-hero-title">
+                                {{ movie.title_en }}
+                            </h1>
+
+
+                            <!-- META -->
+
+                            <div class="oxygen-movies-hero-meta">
+
+                                <span>
+                                    {{ movie.get_content_type_display }}
+                                </span>
+
+                                {% if movie.release_year %}
+                                    <span>
+                                        {{ movie.release_year }}
+                                    </span>
+                                {% endif %}
+
+                                {% if movie.age_rating %}
+                                    <span>
+                                        {{ movie.age_rating }}
+                                    </span>
+                                {% endif %}
+
+                                {% if movie.formatted_duration %}
+                                    <span>
+                                        {{ movie.formatted_duration }}
+                                    </span>
+                                {% endif %}
+
+                            </div>
+
+
+                            <!-- DESCRIPTION -->
+
+                            {% if movie.description_en %}
+                                <p class="oxygen-movies-hero-description">
+                                    {{ movie.description_en }}
+                                </p>
+                            {% endif %}
+
+
+                            <!-- =================================================
+                                 DATABASE RATING
+                                 ================================================= -->
+
+                            <div class="oxygen-movies-hero-rating">
+
+                                <div
+                                    class="oxygen-movies-stars"
+                                    data-rating="{{ movie.rating|default:'0' }}"
+                                >
+
+                                    <div class="oxygen-movies-stars-empty">
+                                        ★★★★★
+                                    </div>
+
+                                    <div class="oxygen-movies-stars-filled">
+                                        ★★★★★
+                                    </div>
+
+                                </div>
+
+
+                                <span class="oxygen-movies-rating-score">
+                                    {{ movie.rating|default:"0.0" }}/10
+                                </span>
+
+
+                                <span class="oxygen-movies-rating-votes">
+                                    {{ movie.rating_count|default:"0" }} votes
+                                </span>
+
+                            </div>
+
+
+                            <!-- BUTTONS -->
+
+                            <div class="oxygen-movies-hero-actions">
+
+                                {% if movie.watch_online_url %}
+
+                                    <a
+                                        href="{{ movie.watch_online_url }}"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        class="oxygen-movies-watch-button"
+                                    >
+                                        <i class="fas fa-play"></i>
+                                        Watch Now
+                                    </a>
+
+                                {% else %}
+
+                                    <button
+                                        type="button"
+                                        class="oxygen-movies-watch-button is-disabled"
+                                        disabled
+                                    >
+                                        <i class="fas fa-play"></i>
+                                        Watch Now
+                                    </button>
+
+                                {% endif %}
+
+
+                                <a
+                                    href="{% url 'blog:movie_detail' movie.slug %}"
+                                    class="oxygen-movies-trailer-button"
+                                >
+                                    <i class="fas fa-play"></i>
+                                    Play Trailer
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <div class="oxygen-movies-empty-hero">
+
+                <h1>Movies</h1>
+
+                <p>
+                    No movies are available yet.
+                </p>
+
+            </div>
+
+        {% endif %}
+
+    </section>
+
+
+    <!-- =====================================================
+         RECOMMENDED FOR YOU
+         ===================================================== -->
+
+    <section class="oxygen-movies-recommended-section">
+
+        <h2 class="oxygen-movies-recommended-title">
+            Recommended for you
+        </h2>
+
+
+        {% if recommended_movies %}
+
+            <div class="oxygen-movies-recommended-box">
+
+                <div class="oxygen-movies-track-wrapper">
+
+                    <div class="oxygen-movies-track">
+
+                        {% for movie in recommended_movies %}
+
+                            <a
+                                href="{% url 'blog:movie_detail' movie.slug %}"
+                                class="oxygen-movie-card"
+                                data-movie-slug="{{ movie.slug }}"
+                            >
+
+                                <div class="oxygen-movie-card-image">
+
+                                    {% if movie.backdrop %}
+
+                                        <img
+                                            src="{{ movie.backdrop.url }}"
+                                            alt="{{ movie.title_en }}"
+                                            loading="lazy"
+                                        >
+
+                                    {% elif movie.poster %}
+
+                                        <img
+                                            src="{{ movie.poster.url }}"
+                                            alt="{{ movie.title_en }}"
+                                            loading="lazy"
+                                        >
+
+                                    {% else %}
+
+                                        <div class="oxygen-movie-card-placeholder">
+                                            <i class="fas fa-film"></i>
+                                        </div>
+
+                                    {% endif %}
+
+                                </div>
+
+                            </a>
+
+                        {% endfor %}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        {% endif %}
+
+    </section>
+
+</div>
+
+
+<!-- =====================================================
+     MOVIES PAGE JAVASCRIPT
+     ===================================================== -->
+
+<script src="{% static 'blog/js/oxygen-movies.js' %}"></script>
+
+{% endblock %}
+
