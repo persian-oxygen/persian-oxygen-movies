@@ -1,0 +1,459 @@
+{% extends "registration/account_base.html" %}
+{% load static crispy_forms_tags %}
+
+{% block title-meta %}
+My Profile | Persian Oxygen
+{% endblock %}
+
+{% block page_heading %}
+My Profile
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'account/css/profile.css' %}">
+{% endblock %}
+
+{% block account_content %}
+
+<div class="profile-page">
+
+    <!-- Profile Header -->
+    <div class="profile-header">
+        <div class="profile-header-content">
+            <div class="profile-header-icon">
+                <i class="fas fa-user-circle"></i>
+            </div>
+
+            <div>
+                <h2>My Profile</h2>
+                <p>Manage your account information and profile photos.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Django Messages -->
+    {% if messages %}
+        <div class="profile-messages">
+            {% for message in messages %}
+                <div class="profile-message profile-message-{{ message.tags }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+
+    <!-- Account Information -->
+    <section class="profile-card">
+
+        <div class="profile-card-header">
+            <h3>
+                <i class="fas fa-id-card"></i>
+                Account Information
+            </h3>
+        </div>
+
+        <div class="profile-card-body">
+
+            <!-- Current Profile Photo -->
+            <div class="profile-current-photo">
+
+                {% if selected_profile_photo %}
+                    <img
+                        src="{{ selected_profile_photo.image.url }}"
+                        alt="Current Profile Photo"
+                        class="profile-avatar"
+                    >
+                {% else %}
+                    <div class="profile-avatar profile-avatar-placeholder">
+                        <i class="fas fa-user"></i>
+                    </div>
+                {% endif %}
+
+                <div class="profile-current-photo-info">
+                    <h4>{{ request.user.username }}</h4>
+                    <p>{{ request.user.email }}</p>
+                    <span>Current Profile Photo</span>
+                </div>
+
+            </div>
+
+
+            <!-- Update Account Information -->
+            <form method="post" class="profile-form">
+                {% csrf_token %}
+
+                {% if form.non_field_errors %}
+                    <div class="profile-form-errors">
+                        {{ form.non_field_errors }}
+                    </div>
+                {% endif %}
+
+                <div class="profile-form-grid">
+
+                    <div class="profile-form-field">
+                        {{ form.username|as_crispy_field }}
+                    </div>
+
+                    <div class="profile-form-field">
+                        {{ form.email|as_crispy_field }}
+                    </div>
+
+                    <div class="profile-form-field">
+                        {{ form.first_name|as_crispy_field }}
+                    </div>
+
+                    <div class="profile-form-field">
+                        {{ form.last_name|as_crispy_field }}
+                    </div>
+
+                    <div class="profile-form-field">
+                        {{ form.special_user|as_crispy_field }}
+                    </div>
+
+                    <div class="profile-form-field">
+                        {{ form.is_author|as_crispy_field }}
+                    </div>
+
+                </div>
+
+                <!-- Password Information -->
+                <div class="profile-password-notice">
+                    <i class="fas fa-lock"></i>
+
+                    <div>
+                        <strong>Change Password</strong>
+                        <p>
+                            To change your account password,
+                            <a href="#profile-password-panel">
+                                click here
+                            </a>.
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Inline Password Change Form -->
+                <details
+                    id="profile-password-panel"
+                    class="profile-password-panel"
+                    {% if show_password_form %}open{% endif %}
+                >
+                    <summary>Change Password Form</summary>
+
+                    <div class="profile-password-panel-body">
+                        <form method="post" class="profile-form">
+                            {% csrf_token %}
+
+                            <input
+                                type="hidden"
+                                name="change_password"
+                                value="1"
+                            >
+
+                            {% if password_form.non_field_errors %}
+                                <div class="profile-form-errors">
+                                    {{ password_form.non_field_errors }}
+                                </div>
+                            {% endif %}
+
+                            <div class="profile-form-grid">
+
+                                <!-- Current Password -->
+                                <div class="profile-form-field">
+                                    <label for="{{ password_form.old_password.id_for_label }}">
+                                        Current Password
+                                    </label>
+
+                                    {{ password_form.old_password }}
+
+                                    {% for error in password_form.old_password.errors %}
+                                        <p class="profile-field-error">{{ error }}</p>
+                                    {% endfor %}
+                                </div>
+
+                                <!-- New Password -->
+                                <div class="profile-form-field">
+                                    <label for="{{ password_form.new_password1.id_for_label }}">
+                                        New Password
+                                    </label>
+
+                                    {{ password_form.new_password1 }}
+
+                                    {% for error in password_form.new_password1.errors %}
+                                        <p class="profile-field-error">{{ error }}</p>
+                                    {% endfor %}
+
+                                    {% if password_form.new_password1.help_text %}
+                                        <div class="profile-password-help">
+                                            {{ password_form.new_password1.help_text|safe }}
+                                        </div>
+                                    {% endif %}
+                                </div>
+
+                                <!-- Confirm New Password -->
+                                <div class="profile-form-field">
+                                    <label for="{{ password_form.new_password2.id_for_label }}">
+                                        Confirm New Password
+                                    </label>
+
+                                    {{ password_form.new_password2 }}
+
+                                    {% for error in password_form.new_password2.errors %}
+                                        <p class="profile-field-error">{{ error }}</p>
+                                    {% endfor %}
+                                </div>
+
+                            </div>
+
+                            <div class="profile-form-actions">
+                                <button
+                                    type="submit"
+                                    class="profile-btn profile-btn-primary"
+                                >
+                                    <i class="fas fa-lock"></i>
+                                    Update Password
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </details>
+
+
+                <!-- Save Changes -->
+                <div class="profile-form-actions">
+                    <button
+                        type="submit"
+                        class="profile-btn profile-btn-primary"
+                    >
+                        <i class="fas fa-save"></i>
+                        Save Changes
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+    </section>
+
+
+    <!-- Upload Profile Photo -->
+    <section class="profile-card">
+
+        <div class="profile-card-header">
+            <h3>
+                <i class="fas fa-camera"></i>
+                Upload Profile Photo
+            </h3>
+        </div>
+
+        <div class="profile-card-body">
+
+            <form
+                method="post"
+                enctype="multipart/form-data"
+                class="profile-upload-form"
+            >
+                {% csrf_token %}
+
+                <div class="profile-upload-box">
+
+                    <div class="profile-upload-icon">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                    </div>
+
+                    <h4>Select a Photo</h4>
+
+                    <p>
+                        Supported formats: JPEG, PNG, WEBP, and GIF
+                    </p>
+
+                    <p class="profile-upload-limit">
+                        Maximum file size: 5 MB
+                    </p>
+
+                    {% if photo_form %}
+                        <div class="profile-upload-field">
+
+                            {{ photo_form.image.label_tag }}
+                            {{ photo_form.image }}
+
+                            {% if photo_form.image.help_text %}
+                                <small>
+                                    {{ photo_form.image.help_text }}
+                                </small>
+                            {% endif %}
+
+                            {% for error in photo_form.image.errors %}
+                                <div class="profile-form-error">
+                                    {{ error }}
+                                </div>
+                            {% endfor %}
+
+                        </div>
+                    {% endif %}
+
+                    <!-- Selected Photo Preview -->
+                    <div
+                        class="profile-photo-preview"
+                        data-profile-photo-preview
+                        hidden
+                    >
+                        <img src="" alt="Selected Photo Preview">
+
+                        <p data-profile-photo-filename></p>
+                    </div>
+
+                    {% if photo_form and photo_form.non_field_errors %}
+                        <div class="profile-form-errors">
+                            {{ photo_form.non_field_errors }}
+                        </div>
+                    {% endif %}
+
+                    <button
+                        type="submit"
+                        name="upload_photo"
+                        value="1"
+                        class="profile-btn profile-btn-primary"
+                    >
+                        <i class="fas fa-upload"></i>
+                        Upload Photo
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+    </section>
+
+
+    <!-- Profile Photo Gallery -->
+    <section class="profile-card">
+
+        <div class="profile-card-header">
+            <h3>
+                <i class="fas fa-images"></i>
+                Profile Photo Gallery
+            </h3>
+        </div>
+
+        <div class="profile-card-body">
+
+            {% if profile_photos %}
+
+                <div class="profile-gallery-grid">
+
+                    {% for photo in profile_photos %}
+
+                        <div class="profile-gallery-item">
+
+                            <!-- Gallery Image -->
+                            <div class="profile-gallery-image">
+
+                                <img
+                                    src="{{ photo.image.url }}"
+                                    alt="Profile Photo {{ forloop.counter }}"
+                                    loading="lazy"
+                                >
+
+                                {% if selected_profile_photo and selected_profile_photo.pk == photo.pk %}
+                                    <span class="profile-photo-selected">
+                                        <i class="fas fa-check-circle"></i>
+                                        Current Photo
+                                    </span>
+                                {% endif %}
+
+                            </div>
+
+                            <!-- Gallery Information -->
+                            <div class="profile-gallery-info">
+
+                                <span class="profile-photo-date">
+                                    {{ photo.created_at|date:"M d, Y" }}
+                                </span>
+
+                                <div class="profile-gallery-actions">
+
+                                    <!-- Select Photo -->
+                                    {% if not selected_profile_photo or selected_profile_photo.pk != photo.pk %}
+
+                                        <form method="post">
+                                            {% csrf_token %}
+
+                                            <input
+                                                type="hidden"
+                                                name="photo_id"
+                                                value="{{ photo.pk }}"
+                                            >
+
+                                            <button
+                                                type="submit"
+                                                name="select_photo"
+                                                value="1"
+                                                class="profile-btn profile-btn-secondary"
+                                            >
+                                                <i class="fas fa-check"></i>
+                                                Select
+                                            </button>
+                                        </form>
+
+                                    {% endif %}
+
+                                    <!-- Delete Photo -->
+                                    <form method="post">
+                                        {% csrf_token %}
+
+                                        <input
+                                            type="hidden"
+                                            name="photo_id"
+                                            value="{{ photo.pk }}"
+                                        >
+
+                                        <button
+                                            type="submit"
+                                            name="delete_photo"
+                                            value="1"
+                                            class="profile-btn profile-btn-danger"
+                                        >
+                                            <i class="fas fa-trash-alt"></i>
+                                            Delete
+                                        </button>
+                                    </form>
+
+                                </div>
+                            </div>
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            {% else %}
+
+                <!-- Empty Gallery -->
+                <div class="profile-empty-gallery">
+                    <i class="far fa-images"></i>
+
+                    <h4>No Profile Photos Yet</h4>
+
+                    <p>
+                        Once you upload a photo, you can manage it from this section.
+                    </p>
+                </div>
+
+            {% endif %}
+
+        </div>
+    </section>
+
+</div>
+
+{% endblock %}
+
+
+{% block extra_js %}
+<script src="{% static 'account/js/profile.js' %}" defer></script>
+{% endblock %}
+
+
