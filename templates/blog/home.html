@@ -1,0 +1,611 @@
+{% extends 'blog/base.html' %}
+{% load static %}
+
+{% block title %}
+    | Home
+{% endblock %}
+
+{% block main %}
+
+<div class="oxygen-home">
+
+    <!-- =====================================================
+         1. HERO / FEATURED MOVIES SLIDER
+         ===================================================== -->
+    {% if featured_movies %}
+        <div class="oxygen-hero-wrapper">
+
+            <section class="oxygen-hero">
+
+                {% for movie in featured_movies %}
+
+                    <div
+                        class="oxygen-hero-slide {% if forloop.first %}active{% endif %}"
+                    >
+
+                        <div
+                            class="oxygen-hero-background"
+                            style="background-image: url('{{ movie.backdrop.url }}');"
+                        ></div>
+
+                        <div class="oxygen-hero-overlay"></div>
+
+                        <div class="oxygen-hero-content">
+
+                            <h1 class="oxygen-hero-title">
+                                {{ movie.title_en }}
+                            </h1>
+
+                            <div class="oxygen-hero-meta">
+
+                                <span>
+                                    {{ movie.release_year }}
+                                </span>
+
+                                <span>•</span>
+
+                                <span>
+                                    {{ movie.get_content_type_display }}
+                                </span>
+
+                                <span>•</span>
+
+                                <span class="oxygen-hero-stars">
+
+                                    <span class="oxygen-stars">
+
+                                        <span class="oxygen-stars-empty">
+                                            ★★★★★
+                                        </span>
+
+                                        <span
+                                            class="oxygen-stars-filled"
+                                            style="width: {% widthratio movie.rating 5 100 %}%;"
+                                        >
+                                            ★★★★★
+                                        </span>
+
+                                    </span>
+
+                                </span>
+
+                            </div>
+
+                            <p class="oxygen-hero-description">
+                                {{ movie.description_en }}
+                            </p>
+
+                            <div class="oxygen-hero-buttons">
+
+                                <a
+                                    href="{% url 'blog:movie_detail' movie.slug %}"
+                                    class="oxygen-btn oxygen-btn-play"
+                                >
+                                    ▶ Play Now
+                                </a>
+
+                                <a
+                                    href="#"
+                                    class="oxygen-btn oxygen-btn-list oxygen-my-list-trigger"
+                                >
+                                    ＋ My List
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                {% endfor %}
+
+            </section>
+
+
+            <!-- HERO PREVIOUS -->
+
+            <button
+                type="button"
+                class="oxygen-hero-arrow oxygen-hero-arrow-left"
+                aria-label="Previous slide"
+            >
+                ‹
+            </button>
+
+
+            <!-- HERO NEXT -->
+
+            <button
+                type="button"
+                class="oxygen-hero-arrow oxygen-hero-arrow-right"
+                aria-label="Next slide"
+            >
+                ›
+            </button>
+
+
+            <!-- HERO INDICATORS -->
+
+            <div class="oxygen-hero-indicators">
+
+                {% for movie in featured_movies %}
+
+                    <button
+                        type="button"
+                        class="oxygen-hero-dot {% if forloop.first %}active{% endif %}"
+                        aria-label="Go to slide {{ forloop.counter }}"
+                    ></button>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+    {% endif %}
+
+
+    <!-- =====================================================
+     2. CONTINUE WATCHING
+     ===================================================== -->
+
+<!--    <section class="oxygen-section">
+
+        <div class="oxygen-section-header">
+
+            <h2>
+                Continue Watching
+            </h2>
+
+            {% if continue_watching_has_more %}
+                <a
+                    href="{% url 'blog:continue_watching' %}"
+                    class="oxygen-section-arrow"
+                    aria-label="View all Continue Watching"
+                    title="View all"
+                >
+                    →
+                </a>
+            {% endif %}
+
+        </div>
+
+        <div class="oxygen-movie-row">
+
+            {% for movie in continue_watching %}
+
+                <div class="oxygen-movie-card">
+
+                    <a
+                        href="{% url 'blog:movie_detail' movie.slug %}"
+                    >
+
+                        <img
+                            src="{{ movie.poster.url }}"
+                            alt="{{ movie.title_en }}"
+                        >
+
+                    </a>
+
+                    <div class="oxygen-movie-info">
+
+                        <h3>
+                            {{ movie.title_en }}
+                        </h3>
+
+                        <div class="oxygen-movie-meta">
+
+                            <span class="oxygen-movie-year">
+                                {{ movie.release_year }}
+                            </span>
+
+                            <span class="oxygen-content-type">
+                                {{ movie.get_content_type_display }}
+                            </span>
+
+                            <span class="oxygen-rating">
+
+                                <span class="oxygen-stars">
+
+                                    <span class="oxygen-stars-empty">
+                                        ★★★★★
+                                    </span>
+
+                                    <span
+                                        class="oxygen-stars-filled"
+                                        style="width: {% widthratio movie.rating 5 100 %}%;"
+                                    >
+                                        ★★★★★
+                                    </span>
+
+                                </span>
+
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            {% empty %}
+
+                <p>
+                    No movies to continue watching.
+                </p>
+
+            {% endfor %}
+
+        </div>
+
+    </section>-->
+
+
+    <!-- =====================================================
+     3. TRENDING MOVIES
+     ===================================================== -->
+
+    <section class="oxygen-section">
+
+        <div class="oxygen-section-header">
+
+            <h2>
+                Trending Movies
+            </h2>
+
+            {% if trending_movies_has_more %}
+
+                <a
+                    href="{% url 'blog:trending_movies' %}"
+                    class="oxygen-section-arrow"
+                    aria-label="View all Trending Movies"
+                    title="View all"
+                >
+                    →
+                </a>
+
+            {% endif %}
+
+        </div>
+
+        <div class="oxygen-movie-row">
+
+            {% for movie in trending_movies %}
+
+                <div class="oxygen-movie-card">
+
+                    <a
+                        href="{% url 'blog:movie_detail' movie.slug %}"
+                    >
+
+                        <img
+                            src="{{ movie.poster.url }}"
+                            alt="{{ movie.title_en }}"
+                        >
+
+                    </a>
+
+                    <div class="oxygen-movie-info">
+
+                        <h3>
+                            {{ movie.title_en }}
+                        </h3>
+
+                        <div class="oxygen-movie-meta">
+
+                            <span class="oxygen-movie-year">
+                                {{ movie.release_year }}
+                            </span>
+
+                            <span class="oxygen-content-type">
+                                {{ movie.get_content_type_display }}
+                            </span>
+
+                            <span class="oxygen-rating">
+
+                                <span class="oxygen-stars">
+
+                                    <span class="oxygen-stars-empty">
+                                        ★★★★★
+                                    </span>
+
+                                    <span
+                                        class="oxygen-stars-filled"
+                                        style="width: {% widthratio movie.rating 5 100 %}%;"
+                                    >
+                                        ★★★★★
+                                    </span>
+
+                                </span>
+
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            {% empty %}
+
+                <p>
+                    No trending movies found.
+                </p>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+     4. NEW RELEASE TV SHOWS
+     ===================================================== -->
+
+    <section class="oxygen-section">
+
+        <div class="oxygen-section-header">
+
+            <h2>
+                New Release TV Shows
+            </h2>
+
+            {% if new_release_tv_shows_has_more %}
+
+                <a
+                    href="{% url 'blog:new_release_tv_shows' %}"
+                    class="oxygen-section-arrow"
+                    aria-label="View all New Release TV Shows"
+                    title="View all"
+                >
+                    →
+                </a>
+
+            {% endif %}
+
+        </div>
+
+        <div class="oxygen-movie-row">
+
+            {% for movie in new_release_tv_shows %}
+
+                <div class="oxygen-movie-card">
+
+                    <a
+                        href="{% url 'blog:movie_detail' movie.slug %}"
+                    >
+
+                        <img
+                            src="{{ movie.poster.url }}"
+                            alt="{{ movie.title_en }}"
+                        >
+
+                    </a>
+
+                    <div class="oxygen-movie-info">
+
+                        <h3>
+                            {{ movie.title_en }}
+                        </h3>
+
+                        <div class="oxygen-movie-meta">
+
+                            <span class="oxygen-movie-year">
+                                {{ movie.release_year }}
+                            </span>
+
+                            <span class="oxygen-content-type">
+                                {{ movie.get_content_type_display }}
+                            </span>
+
+                            <span class="oxygen-rating">
+
+                                <span class="oxygen-stars">
+
+                                    <span class="oxygen-stars-empty">
+                                        ★★★★★
+                                    </span>
+
+                                    <span
+                                        class="oxygen-stars-filled"
+                                        style="width: {% widthratio movie.rating 5 100 %}%;"
+                                    >
+                                        ★★★★★
+                                    </span>
+
+                                </span>
+
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            {% empty %}
+
+                <p>
+                    No TV shows found.
+                </p>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         5. POPULAR GENRES
+         ===================================================== -->
+
+    <section
+        class="oxygen-section"
+        id="popular-genres"
+        style="scroll-margin-top: 100px;"
+    >
+        <div class="oxygen-section-header"> 
+            <h2>Popular Genres</h2> 
+        </div>
+
+        <div class="oxygen-genre-slider-wrapper">
+
+            <button
+                type="button"
+                class="oxygen-genre-slider-btn oxygen-genre-slider-prev"
+                aria-label="Previous genres">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+
+            <div class="oxygen-genre-slider" id="oxygenGenreSlider">
+
+                {% for genre in popular_genres %}
+
+                    <a href="{% url 'blog:genre_collection' genre.slug %}"
+                    class="oxygen-home-genre-card">
+
+                        {% if genre.first_movie and genre.first_movie.poster %}
+                            <img
+                                src="{{ genre.first_movie.poster.url }}"
+                                alt="{{ genre.title_en }}"
+                                class="oxygen-home-genre-image">
+                        {% else %}
+                            <div class="oxygen-home-genre-placeholder"></div>
+                        {% endif %}
+
+                        <div class="oxygen-home-genre-overlay"></div>
+
+                        <div class="oxygen-home-genre-title">
+                            {{ genre.title_en }}
+                        </div>
+
+                    </a>
+
+                {% empty %}
+
+                    <p>No genres found.</p>
+
+                {% endfor %}
+
+            </div>
+
+            <button
+                type="button"
+                class="oxygen-genre-slider-btn oxygen-genre-slider-next"
+                aria-label="Next genres">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+
+        </div>
+    </section>
+
+    <!-- =====================================================
+     6. AWARD-WINNING FILMS
+     ===================================================== -->
+
+    <section class="oxygen-section">
+
+        <div class="oxygen-section-header">
+
+            <h2>
+                Award-Winning Films
+            </h2>
+
+            {% if award_winning_films_has_more %}
+
+                <a
+                    href="{% url 'blog:award_winning_films' %}"
+                    class="oxygen-section-arrow"
+                    aria-label="View all Award-Winning Films"
+                    title="View all"
+                >
+                    →
+                </a>
+
+            {% endif %}
+
+        </div>
+
+        <div class="oxygen-movie-row">
+
+            {% for movie in award_winning_films %}
+
+                <div class="oxygen-movie-card">
+
+                    <a
+                        href="{% url 'blog:movie_detail' movie.slug %}"
+                    >
+
+                        <img
+                            src="{{ movie.poster.url }}"
+                            alt="{{ movie.title_en }}"
+                        >
+
+                    </a>
+
+                    <div class="oxygen-movie-info">
+
+                        <h3>
+                            {{ movie.title_en }}
+                        </h3>
+
+                        <div class="oxygen-movie-meta">
+
+                            <span class="oxygen-movie-year">
+                                {{ movie.release_year }}
+                            </span>
+
+                            <span class="oxygen-content-type">
+                                {{ movie.get_content_type_display }}
+                            </span>
+
+                            <span class="oxygen-rating">
+
+                                <span class="oxygen-stars">
+
+                                    <span class="oxygen-stars-empty">
+                                        ★★★★★
+                                    </span>
+
+                                    <span
+                                        class="oxygen-stars-filled"
+                                        style="width: {% widthratio movie.rating 5 100 %}%;"
+                                    >
+                                        ★★★★★
+                                    </span>
+
+                                </span>
+
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            {% empty %}
+
+                <p>
+                    No award-winning films found.
+                </p>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+</div>
+
+
+<!-- =====================================================
+     HOME HERO SLIDER JAVASCRIPT
+     ===================================================== -->
+
+<script src="{% static 'blog/js/oxygen-slider.js' %}"></script>
+
+{% endblock %}
+
