@@ -1,12 +1,12 @@
-{% load static %}
-
+{% load static i18n %}
 <!DOCTYPE html>
-<html lang="en">
+{% get_current_language as CURRENT_LANGUAGE %}
+<html lang="{{ CURRENT_LANGUAGE }}" dir="ltr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>My Ratings | Persian Oxygen</title>
+    <title>{% trans "My Ratings" %} | Persian Oxygen</title>
 
     <link rel="stylesheet"
           href="{% static 'blog/vendor/fontawesome-free/css/all.min.css' %}">
@@ -25,22 +25,21 @@
 
         <header class="account-topbar">
             <div>
-                <span class="topbar-label">YOUR ACTIVITY</span>
-                <h1>My Ratings</h1>
+                <span class="topbar-label">{% trans "YOUR ACTIVITY" %}</span>
+                <h1>{% trans "My Ratings" %}</h1>
             </div>
 
             <a href="{% url 'account:dashboard' %}" class="back-home">
                 <i class="fas fa-arrow-left"></i>
-                Back to Dashboard
+                {% trans "Back to Dashboard" %}
             </a>
         </header>
 
         <section class="ratings-intro">
-            <span class="ratings-eyebrow">YOUR PERSONAL SCORES</span>
-            <h2>Your taste. Your ratings.</h2>
+            <span class="ratings-eyebrow">{% trans "YOUR PERSONAL SCORES" %}</span>
+            <h2>{% trans "Your taste. Your ratings." %}</h2>
             <p>
-                Every movie and series you've rated, collected in one place.
-                These are your personal scores, not the community ratings.
+                {% trans "Every movie and series you've rated, collected in one place. These are your personal scores, not the community ratings." %}
             </p>
 
             <div class="ratings-summary">
@@ -50,7 +49,7 @@
                     </span>
                     <div>
                         <strong>{{ ratings_count|default:0 }}</strong>
-                        <span>Titles rated</span>
+                        <span>{% trans "Titles rated" %}</span>
                     </div>
                 </div>
 
@@ -68,7 +67,7 @@
                                 —<small>/10</small>
                             {% endif %}
                         </strong>
-                        <span>Your average score</span>
+                        <span>{% trans "Your average score" %}</span>
                     </div>
                 </div>
             </div>
@@ -78,12 +77,16 @@
 
             <div class="ratings-section-heading">
                 <div>
-                    <span class="section-label">YOUR COLLECTION</span>
-                    <h2>Rated Titles</h2>
+                    <span class="section-label">{% trans "YOUR COLLECTION" %}</span>
+                    <h2>{% trans "Rated Titles" %}</h2>
                 </div>
 
                 <span class="ratings-total">
-                    {{ page_obj.paginator.count }} titles
+                    {% blocktrans count count=page_obj.paginator.count %}
+                        {{ count }} title
+                    {% plural %}
+                        {{ count }} titles
+                    {% endblocktrans %}
                 </span>
             </div>
 
@@ -143,7 +146,7 @@
                             </div>
 
                             <div class="rating-stars"
-                                 aria-label="Your rating: {{ item.rating }} out of 10">
+                                 aria-label="{% blocktrans with rating=item.rating %}Your rating: {{ rating }} out of 10{% endblocktrans %}"></div>
                                 {% for star in "1234567890" %}
                                     {% if forloop.counter <= item.rating %}
                                         <i class="fas fa-star filled"></i>
@@ -155,12 +158,12 @@
 
                             <div class="rating-updated">
                                 <i class="far fa-clock"></i>
-                                Updated {{ item.updated|date:"M j, Y" }}
+                                {% trans "Updated" %} {{ item.updated|date:"M j, Y" }}
                             </div>
 
                             <div class="rating-score-track"
                                  role="progressbar"
-                                 aria-label="Your personal score"
+                                 aria-label="{% trans 'Your personal score' %}"
                                  aria-valuemin="0"
                                  aria-valuemax="10"
                                  aria-valuenow="{{ item.rating }}">
@@ -176,14 +179,14 @@
                             <i class="fas fa-star"></i>
                         </div>
 
-                        <h3>You haven't rated any titles yet</h3>
+                        <h3>{% trans "You haven't rated any titles yet" %}</h3>
+
                         <p>
-                            Explore movies and series, give them your scores,
-                            and they'll appear in your personal collection.
+                            {% trans "Explore movies and series, give them your scores, and they'll appear in your personal collection." %}
                         </p>
 
                         <a href="{% url 'blog:movies' %}">
-                            Explore Movies
+                            {% trans "Explore Movies" %}
                             <i class="fas fa-arrow-right"></i>
                         </a>
                     </div>
@@ -192,12 +195,12 @@
             </div>
 
             {% if is_paginated %}
-                <nav class="ratings-pagination" aria-label="Rating pages">
+                <nav class="ratings-pagination" aria-label="{% trans 'Rating pages' %}">
 
                     {% if page_obj.has_previous %}
                         <a class="ratings-page-arrow"
                            href="?page={{ page_obj.previous_page_number }}"
-                           aria-label="Previous page">
+                           aria-label="{% trans 'Previous page' %}">
                             <i class="fas fa-chevron-left"></i>
                         </a>
                     {% endif %}
@@ -221,7 +224,7 @@
                     {% if page_obj.has_next %}
                         <a class="ratings-page-arrow"
                            href="?page={{ page_obj.next_page_number }}"
-                           aria-label="Next page">
+                           aria-label="{% trans 'Next page' %}">
                             <i class="fas fa-chevron-right"></i>
                         </a>
                     {% endif %}
@@ -233,7 +236,9 @@
 
         <footer class="account-footer">
             <span>© 2026 Persian Oxygen</span>
-            <a href="{% url 'blog:home' %}">Back to website</a>
+            <a href="{% url 'blog:home' %}">
+                {% trans "Back to website" %}
+            </a>
         </footer>
 
     </main>
