@@ -1,5 +1,5 @@
 {% extends "registration/account_base.html" %}
-{% load static crispy_forms_tags %}
+{% load static crispy_forms_tags i18n %}
 
 {% block title-meta %}
 My Profile | Persian Oxygen
@@ -25,8 +25,8 @@ My Profile
             </div>
 
             <div>
-                <h2>My Profile</h2>
-                <p>Manage your account information and profile photos.</p>
+                <h2>>{% trans "My Profile" %}<</h2>
+                <p>>{% trans "Manage your account information and profile photos." %}<</p>
             </div>
         </div>
     </div>
@@ -48,9 +48,9 @@ My Profile
 
         <div class="profile-card-header">
             <h3>
-                <i class="fas fa-id-card"></i>
-                Account Information
-            </h3>
+                <i class="fas fa-id-card"></i>>
+                {% trans "Account Information" %}
+            <</h3>
         </div>
 
         <div class="profile-card-body">
@@ -61,7 +61,7 @@ My Profile
                 {% if selected_profile_photo %}
                     <img
                         src="{{ selected_profile_photo.image.url }}"
-                        alt="Current Profile Photo"
+                        alt="{% trans 'Current Profile Photo' %}"
                         class="profile-avatar"
                     >
                 {% else %}
@@ -73,7 +73,7 @@ My Profile
                 <div class="profile-current-photo-info">
                     <h4>{{ request.user.username }}</h4>
                     <p>{{ request.user.email }}</p>
-                    <span>Current Profile Photo</span>
+                    <span>>{% trans "Current Profile Photo" %}<</span>
                 </div>
 
             </div>
@@ -117,17 +117,30 @@ My Profile
 
                 </div>
 
+                <!-- Save Changes -->
+                <div class="profile-form-actions">
+                    <button
+                        type="submit"
+                        class="profile-btn profile-btn-primary"
+                    >
+                        <i class="fas fa-save"></i>>
+                        {% trans "Save Changes" %}
+                    <</button>
+                </div>
+
+            </form>
+
                 <!-- Password Information -->
                 <div class="profile-password-notice">
                     <i class="fas fa-lock"></i>
 
                     <div>
-                        <strong>Change Password</strong>
+                        <strong>>{% trans "Change Password" %}<</strong>
                         <p>
-                            To change your account password,
-                            <a href="#profile-password-panel">
-                                click here
-                            </a>.
+                            {% trans "To change your account password," %}
+                            <a href="#profile-password-panel">>
+                                {% trans "click here" %}
+                            <</a>.
                         </p>
                     </div>
                 </div>
@@ -138,7 +151,7 @@ My Profile
                     class="profile-password-panel"
                     {% if show_password_form %}open{% endif %}
                 >
-                    <summary>Change Password Form</summary>
+                    <summary>>{% trans "Change Password Form" %}<</summary>
 
                     <div class="profile-password-panel-body">
                         <form method="post" class="profile-form">
@@ -160,9 +173,9 @@ My Profile
 
                                 <!-- Current Password -->
                                 <div class="profile-form-field">
-                                    <label for="{{ password_form.old_password.id_for_label }}">
-                                        Current Password
-                                    </label>
+                                    <label for="{{ password_form.old_password.id_for_label }}">>
+                                        {% trans "Current Password" %}
+                                    <</label>
 
                                     {{ password_form.old_password }}
 
@@ -173,9 +186,9 @@ My Profile
 
                                 <!-- New Password -->
                                 <div class="profile-form-field">
-                                    <label for="{{ password_form.new_password1.id_for_label }}">
-                                        New Password
-                                    </label>
+                                    <label for="{{ password_form.new_password1.id_for_label }}">>
+                                        {% trans "New Password" %}
+                                    <</label>
 
                                     {{ password_form.new_password1 }}
 
@@ -192,9 +205,9 @@ My Profile
 
                                 <!-- Confirm New Password -->
                                 <div class="profile-form-field">
-                                    <label for="{{ password_form.new_password2.id_for_label }}">
-                                        Confirm New Password
-                                    </label>
+                                    <label for="{{ password_form.new_password2.id_for_label }}">>
+                                        {% trans "Confirm New Password" %}
+                                    <</label>
 
                                     {{ password_form.new_password2 }}
 
@@ -210,27 +223,16 @@ My Profile
                                     type="submit"
                                     class="profile-btn profile-btn-primary"
                                 >
-                                    <i class="fas fa-lock"></i>
-                                    Update Password
-                                </button>
+                                    <i class="fas fa-lock"></i>>
+                                    {% trans "Update Password" %}
+                                <</button>
                             </div>
                         </form>
                     </div>
                 </details>
 
 
-                <!-- Save Changes -->
-                <div class="profile-form-actions">
-                    <button
-                        type="submit"
-                        class="profile-btn profile-btn-primary"
-                    >
-                        <i class="fas fa-save"></i>
-                        Save Changes
-                    </button>
-                </div>
 
-            </form>
 
         </div>
     </section>
@@ -241,9 +243,9 @@ My Profile
 
         <div class="profile-card-header">
             <h3>
-                <i class="fas fa-camera"></i>
-                Upload Profile Photo
-            </h3>
+                <i class="fas fa-camera"></i>>
+                {% trans "Upload Profile Photo" %}
+            <</h3>
         </div>
 
         <div class="profile-card-body">
@@ -261,15 +263,15 @@ My Profile
                         <i class="fas fa-cloud-upload-alt"></i>
                     </div>
 
-                    <h4>Select a Photo</h4>
+                    <h4>>{% trans "Select a Photo" %}<</h4>
 
-                    <p>
-                        Supported formats: JPEG, PNG, WEBP, and GIF
-                    </p>
+                    <p>>
+                        {% trans "Supported formats: JPEG, PNG, WEBP, and GIF" %}
+                    <</p>
 
-                    <p class="profile-upload-limit">
-                        Maximum file size: 5 MB
-                    </p>
+                    <p class="profile-upload-limit">>
+                        {% trans "Maximum file size: 5 MB" %}
+                    <</p>
 
                     {% if photo_form %}
                         <div class="profile-upload-field">
@@ -298,7 +300,7 @@ My Profile
                         data-profile-photo-preview
                         hidden
                     >
-                        <img src="" alt="Selected Photo Preview">
+                        <img src="" alt="{% trans 'Selected Photo Preview' %}">
 
                         <p data-profile-photo-filename></p>
                     </div>
@@ -315,9 +317,9 @@ My Profile
                         value="1"
                         class="profile-btn profile-btn-primary"
                     >
-                        <i class="fas fa-upload"></i>
-                        Upload Photo
-                    </button>
+                        <i class="fas fa-upload"></i>>
+                        {% trans "Upload Photo" %}
+                    <</button>
 
                 </div>
 
@@ -332,9 +334,9 @@ My Profile
 
         <div class="profile-card-header">
             <h3>
-                <i class="fas fa-images"></i>
-                Profile Photo Gallery
-            </h3>
+                <i class="fas fa-images"></i>>
+                {% trans "Profile Photo Gallery" %}
+            <</h3>
         </div>
 
         <div class="profile-card-body">
@@ -352,15 +354,15 @@ My Profile
 
                                 <img
                                     src="{{ photo.image.url }}"
-                                    alt="Profile Photo {{ forloop.counter }}"
+                                    alt="{% blocktrans with number=forloop.counter %}Profile Photo {{ number }}{% endblocktrans %}"
                                     loading="lazy"
                                 >
 
                                 {% if selected_profile_photo and selected_profile_photo.pk == photo.pk %}
                                     <span class="profile-photo-selected">
-                                        <i class="fas fa-check-circle"></i>
-                                        Current Photo
-                                    </span>
+                                        <i class="fas fa-check-circle"></i>>
+                                        {% trans "Current Photo" %}
+                                    <</span>
                                 {% endif %}
 
                             </div>
@@ -369,7 +371,7 @@ My Profile
                             <div class="profile-gallery-info">
 
                                 <span class="profile-photo-date">
-                                    {{ photo.created_at|date:"M d, Y" }}
+                                    {{ photo.created_at|date:"DATE_FORMAT" }}
                                 </span>
 
                                 <div class="profile-gallery-actions">
@@ -392,9 +394,9 @@ My Profile
                                                 value="1"
                                                 class="profile-btn profile-btn-secondary"
                                             >
-                                                <i class="fas fa-check"></i>
-                                                Select
-                                            </button>
+                                                <i class="fas fa-check"></i>>
+                                                {% trans "Select" %}
+                                            <</button>
                                         </form>
 
                                     {% endif %}
@@ -415,9 +417,9 @@ My Profile
                                             value="1"
                                             class="profile-btn profile-btn-danger"
                                         >
-                                            <i class="fas fa-trash-alt"></i>
-                                            Delete
-                                        </button>
+                                            <i class="fas fa-trash-alt"></i>>
+                                            {% trans "Delete" %}
+                                        <</button>
                                     </form>
 
                                 </div>
@@ -435,11 +437,11 @@ My Profile
                 <div class="profile-empty-gallery">
                     <i class="far fa-images"></i>
 
-                    <h4>No Profile Photos Yet</h4>
+                    <h4>>{% trans "No Profile Photos Yet" %}<</h4>
 
-                    <p>
-                        Once you upload a photo, you can manage it from this section.
-                    </p>
+                    <p>>
+                        {% trans "Once you upload a photo, you can manage it from this section." %}
+                    <</p>
                 </div>
 
             {% endif %}
