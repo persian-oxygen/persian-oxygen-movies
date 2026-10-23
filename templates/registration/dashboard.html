@@ -1,7 +1,8 @@
-{% load static %}
+{% load static i18n %}
 
 <!DOCTYPE html>
-<html lang="en">
+{% get_current_language as CURRENT_LANGUAGE %}
+<html lang="{{ CURRENT_LANGUAGE }}" dir="ltr">
 <head>
 
     <meta charset="UTF-8">
@@ -10,7 +11,7 @@
         content="width=device-width, initial-scale=1.0"
     >
 
-    <title>Dashboard | Persian Oxygen</title>
+    <title>{% trans "Dashboard" %} | Persian Oxygen</title>
 
     <link
         rel="stylesheet"
@@ -32,317 +33,7 @@
          SIDEBAR
          ===================================================== -->
 
-    <aside class="account-sidebar">
-
-        <div class="sidebar-brand">
-
-            <a href="{% url 'blog:home' %}">
-
-                <span class="brand-persian">
-                    Persian
-                </span>
-
-                <span class="brand-oxygen">
-                    Oxygen
-                </span>
-
-            </a>
-
-        </div>
-
-
-        <div class="sidebar-user">
-
-            <div class="user-avatar">
-                {% if request.user.is_authenticated and request.user.profile_photo and request.user.profile_photo.image %}
-                    <img
-                        src="{{ request.user.profile_photo.image.url }}"
-                        alt="{{ request.user.username }}'s profile photo"
-                        class="account-user-avatar-image"
-                    >
-                {% else %}
-                    <i class="fas fa-user"></i>
-                {% endif %}
-            </div>
-
-            <div class="user-info">
-
-                <span class="user-name">
-                    {{ request.user.username }}
-                </span>
-
-                <span class="user-email">
-                    {{ request.user.email }}
-                </span>
-
-            </div>
-
-        </div>
-
-
-        <!-- MAIN MENU -->
-
-        <nav class="account-nav">
-
-            <div class="nav-section-title">
-                MAIN
-            </div>
-
-
-            <a
-                href="{% url 'blog:home' %}"
-                class="nav-item"
-            >
-                <i class="fas fa-home"></i>
-                <span>Home</span>
-            </a>
-
-
-            <!--<a href="{% url 'account:movies' %}" class="nav-item">-->
-
-            <a
-                href="{% url 'blog:movies' %}"
-                class="nav-item"
-            >
-                <i class="fas fa-film"></i>
-                <span>Movies</span>
-            </a>
-
-
-            <!--<a href="{% url 'account:series' %}" class="nav-item">-->
-
-            <a
-                href="{% url 'blog:tv_shows' %}"
-                class="nav-item"
-            >
-                <i class="fas fa-tv"></i>
-                <span>Series</span>
-            </a>
-
-
-            <a
-                href="{% url 'blog:home' %}#popular-genres"
-                class="nav-item"
-            >
-                <i class="fas fa-layer-group"></i>
-                <span>Genres</span>
-            </a>
-
-
-            <!-- SIDEBAR SEARCH
-                 This remains a normal menu link. -->
-
-            <a
-                href="{% url 'blog:search' %}"
-                class="nav-item"
-            >
-                <i class="fas fa-search"></i>
-                <span>Search</span>
-            </a>
-
-
-            <div class="nav-section-title">
-                YOUR ACCOUNT
-            </div>
-
-
-            <a
-                href="{% url 'account:dashboard' %}"
-                class="nav-item active"
-            >
-
-                <i class="fas fa-th-large"></i>
-
-                <span>
-                    Dashboard
-                </span>
-
-            </a>
-
-
-            <a
-                href="{% url 'account:favorites' %}"
-                class="nav-item"
-            >
-
-                <i class="fas fa-heart"></i>
-
-                <span>
-                    Favorites
-                </span>
-
-                <span class="nav-count">
-                    {{ favorite_count }}
-                </span>
-
-            </a>
-
-
-            <a
-                href="{% url 'account:watchlist' %}"
-                class="nav-item"
-            >
-
-                <i class="fas fa-bookmark"></i>
-
-                <span>
-                    Watchlist
-                </span>
-
-                <span class="nav-count">
-                    {{ watchlist_count }}
-                </span>
-
-            </a>
-
-
-            <a
-                href="{% url 'account:history' %}"
-                class="nav-item"
-            >
-
-                <i class="fas fa-history"></i>
-
-                <span>
-                    Watched History
-                </span>
-
-                <span class="nav-count">
-                    {{ history_count }}
-                </span>
-
-            </a>
-
-
-            <a
-                href="{% url 'account:comments' %}"
-                class="nav-item"
-            >
-
-                <i class="fas fa-comments"></i>
-
-                <span>
-                    My Comments
-                </span>
-
-                <span class="nav-count">
-                    {{ comment_count }}
-                </span>
-
-            </a>
-
-
-            <a
-                href="{% url 'account:ratings' %}"
-                class="nav-item"
-            >
-
-                <i class="fas fa-star"></i>
-
-                <span>
-                    My Ratings
-                </span>
-
-                <span class="nav-count">
-                    {{ rating_count }}
-                </span>
-
-            </a>
-
-
-            <div class="nav-section-title">
-                SETTINGS
-            </div>
-
-
-            <a
-                href="{% url 'account:profile' %}"
-                class="nav-item"
-            >
-
-                <i class="fas fa-user-circle"></i>
-
-                <span>
-                    My Profile
-                </span>
-
-            </a>
-
-
-            <a
-                href="{% url 'account:membership' %}"
-                class="nav-item"
-            >
-
-                <i class="fas fa-crown"></i>
-
-                <span>
-                    Membership
-                </span>
-
-            </a>
-
-
-            <a
-                href="{% url 'account:security' %}"
-                class="nav-item"
-            >
-
-                <i class="fas fa-shield-alt"></i>
-
-                <span>
-                    Security
-                </span>
-
-            </a>
-
-
-            <a
-                href="{% url 'account:settings' %}"
-                class="nav-item"
-            >
-
-                <i class="fas fa-cog"></i>
-
-                <span>
-                    Account Settings
-                </span>
-
-            </a>
-
-        </nav>
-
-
-        <!-- LOGOUT -->
-
-        <div class="sidebar-bottom">
-
-            <form
-                method="post"
-                action="{% url 'logout' %}"
-                style="margin: 0;"
-            >
-
-                {% csrf_token %}
-
-                <button
-                    type="submit"
-                    class="logout-button"
-                >
-
-                    <i class="fas fa-sign-out-alt"></i>
-
-                    <span>
-                        Logout
-                    </span>
-
-                </button>
-
-            </form>
-
-        </div>
-
-    </aside>
+    {% include "registration/includes/account_sidebar.html" %}
 
 
     <!-- =====================================================
@@ -359,11 +50,11 @@
             <div>
 
                 <span class="topbar-label">
-                    YOUR ACCOUNT
+                    {% trans "YOUR ACCOUNT" %}
                 </span>
 
                 <h1>
-                    Dashboard
+                    {% trans "Dashboard" %}
                 </h1>
 
             </div>
@@ -393,10 +84,10 @@
                             type="search"
                             id="dashboardSearchInput"
                             name="q"
-                            placeholder="Search movies, series, actors..."
+                            placeholder="{% trans 'Search movies, series, actors...' %}"
                             autocomplete="off"
                             spellcheck="false"
-                            aria-label="Search"
+                            aria-label="{% trans 'Search' %}"
                             aria-expanded="false"
                         >
 
@@ -420,7 +111,7 @@
 
                     <i class="fas fa-arrow-left"></i>
 
-                    Back to Persian Oxygen
+                    {% trans "Back to Persian Oxygen" %}
 
                 </a>
 
@@ -436,16 +127,15 @@
             <div class="welcome-content">
 
                 <span class="welcome-small">
-                    WELCOME BACK
+                    {% trans "WELCOME BACK" %}
                 </span>
 
                 <h2>
-                    Hello, {{ request.user.username }}.
+                    {% blocktrans with username=request.user.username %}Hello, {{ username }}.{% endblocktrans %}
                 </h2>
 
                 <p>
-                    Manage your movies, watchlist, favorites and
-                    personal activity from your account.
+                    {% trans "Manage your movies, watchlist, favorites and personal activity from your account." %}
                 </p>
 
             </div>
@@ -479,7 +169,7 @@
                 <div class="stat-info">
 
                     <span>
-                        FAVORITES
+                        {% trans "FAVORITES" %}
                     </span>
 
                     <strong>
@@ -503,7 +193,7 @@
                 <div class="stat-info">
 
                     <span>
-                        WATCHLIST
+                        {% trans "WATCHLIST" %}
                     </span>
 
                     <strong>
@@ -527,7 +217,7 @@
                 <div class="stat-info">
 
                     <span>
-                        WATCHED
+                        {% trans "WATCHED" %}
                     </span>
 
                     <strong>
@@ -551,7 +241,7 @@
                 <div class="stat-info">
 
                     <span>
-                        MY RATINGS
+                        {% trans "MY RATINGS" %}
                     </span>
 
                     <strong>
@@ -573,12 +263,12 @@
 
             <div class="section-heading">
                 <div>
-                    <span class="section-label">YOUR ACTIVITY</span>
-                    <h2>Continue Watching</h2>
+                    <span class="section-label">{% trans "YOUR ACTIVITY" %}</span>
+                    <h2>{% trans "Continue Watching" %}</h2>
                 </div>
 
                 <a href="{% url 'account:history' %}">
-                    View All <i class="fas fa-arrow-right"></i>
+                    {% trans "View All" %} <i class="fas fa-arrow-right"></i>
                 </a>
             </div>
 
@@ -589,7 +279,7 @@
                         type="button"
                         class="continue-arrow"
                         data-scroll-direction="right"
-                        aria-label="Show more watched movies"
+                        aria-label="{% trans 'Show more watched movies' %}"
                     >
                         <i class="fas fa-chevron-right"></i>
                     </button>
@@ -645,10 +335,10 @@
                             <div class="empty-icon">
                                 <i class="fas fa-film"></i>
                             </div>
-                            <h3>Nothing to continue yet</h3>
-                            <p>Movies you play will appear here.</p>
+                            <h3>{% trans "Nothing to continue yet" %}</h3>
+                            <p>{% trans "Movies you play will appear here." %}</p>
                             <a href="{% url 'blog:movies' %}">
-                                Explore Movies <i class="fas fa-arrow-right"></i>
+                                {% trans "Explore Movies" %} <i class="fas fa-arrow-right"></i>
                             </a>
                         </div>
                     {% endfor %}
@@ -669,18 +359,18 @@
                 <div>
 
                     <span class="section-label">
-                        YOUR COLLECTION
+                        {% trans "YOUR COLLECTION" %}
                     </span>
 
                     <h2>
-                        Favorites
+                        {% trans "Favorites" %}
                     </h2>
 
                 </div>
 
                 <a href="{% url 'account:favorites' %}">
 
-                    View All
+                    {% trans "View All" %}
 
                     <i class="fas fa-arrow-right"></i>
 
@@ -750,16 +440,16 @@
                         </div>
 
                         <h3>
-                            No favorites yet
+                            {% trans "No favorites yet" %}
                         </h3>
 
                         <p>
-                            Add movies to your favorites to see them here.
+                            {% trans "Add movies to your favorites to see them here." %}
                         </p>
 
-                        <a href="{% url 'account:movies' %}">
+                        <a href="{% url 'blog:movies' %}">
 
-                            Find Movies
+                            {% trans "Find Movies" %}
 
                             <i class="fas fa-arrow-right"></i>
 
@@ -785,18 +475,18 @@
                 <div>
 
                     <span class="section-label">
-                        SAVED FOR LATER
+                        {% trans "SAVED FOR LATER" %}
                     </span>
 
                     <h2>
-                        Watchlist
+                        {% trans "Watchlist" %}
                     </h2>
 
                 </div>
 
                 <a href="{% url 'account:watchlist' %}">
 
-                    View All
+                    {% trans "View All" %}
 
                     <i class="fas fa-arrow-right"></i>
 
@@ -866,16 +556,16 @@
                         </div>
 
                         <h3>
-                            Your watchlist is empty
+                            {% trans "Your watchlist is empty" %}
                         </h3>
 
                         <p>
-                            Save movies and series you want to watch later.
+                            {% trans "Save movies and series you want to watch later." %}
                         </p>
 
-                        <a href="{% url 'account:movies' %}">
+                        <a href="{% url 'blog:movies' %}">
 
-                            Browse Movies
+                            {% trans "Browse Movies" %}
 
                             <i class="fas fa-arrow-right"></i>
 
@@ -901,18 +591,18 @@
                 <div>
 
                     <span class="section-label">
-                        DISCOVER
+                        {% trans "DISCOVER" %}
                     </span>
 
                     <h2>
-                        Recent Movies
+                        {% trans "Recent Movies" %}
                     </h2>
 
                 </div>
 
-                <a href="{% url 'account:movies' %}">
+                <a href="{% url 'blog:movies' %}">
 
-                    Browse All
+                    {% trans "Browse All" %}
 
                     <i class="fas fa-arrow-right"></i>
 
@@ -975,11 +665,11 @@
                         </div>
 
                         <h3>
-                            No movies available
+                            {% trans "No movies available" %}
                         </h3>
 
                         <p>
-                            Movies will appear here when they are published.
+                            {% trans "Movies will appear here when they are published." %}
                         </p>
 
                     </div>
@@ -1002,18 +692,18 @@
                 <div>
 
                     <span class="section-label">
-                        WHAT'S HOT
+                        {% trans "WHAT'S HOT" %}
                     </span>
 
                     <h2>
-                        Trending Now
+                        {% trans "Trending Now" %}
                     </h2>
 
                 </div>
 
                 <a href="{% url 'blog:home' %}">
 
-                    Explore
+                    {% trans "Explore" %}
 
                     <i class="fas fa-arrow-right"></i>
 
@@ -1085,7 +775,7 @@
                         </div>
 
                         <h3>
-                            Nothing trending yet
+                            {% trans "Nothing trending yet" %}
                         </h3>
 
                     </div>
@@ -1102,11 +792,11 @@
         <footer class="account-footer">
 
             <span>
-                © 2026 Persian Oxygen
+                {% trans "© 2026 Persian Oxygen" %}
             </span>
 
             <a href="{% url 'blog:home' %}">
-                Back to website
+                {% trans "Back to website" %}
             </a>
 
         </footer>
