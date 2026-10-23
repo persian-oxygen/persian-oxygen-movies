@@ -1,8 +1,11 @@
 {% extends 'blog/base.html' %}
 {% load static %}
+{% load i18n %}
+{% get_current_language as CURRENT_LANGUAGE %}
+
 
 {% block title %}
-    | Home
+    | {% trans "Home" %}
 {% endblock %}
 
 {% block main %}
@@ -81,14 +84,14 @@
                                     href="{% url 'blog:movie_detail' movie.slug %}"
                                     class="oxygen-btn oxygen-btn-play"
                                 >
-                                    ▶ Play Now
+                                    ▶ {% trans "Play Now" %}
                                 </a>
 
                                 <a
                                     href="#"
                                     class="oxygen-btn oxygen-btn-list oxygen-my-list-trigger"
                                 >
-                                    ＋ My List
+                                    ＋ {% trans "My List" %}
                                 </a>
 
                             </div>
@@ -250,7 +253,7 @@
         <div class="oxygen-section-header">
 
             <h2>
-                Trending Movies
+                {% trans "Trending Movies" %}
             </h2>
 
             {% if trending_movies_has_more %}
@@ -329,7 +332,7 @@
             {% empty %}
 
                 <p>
-                    No trending movies found.
+                    {% trans "No trending movies found." %}
                 </p>
 
             {% endfor %}
@@ -348,7 +351,7 @@
         <div class="oxygen-section-header">
 
             <h2>
-                New Release TV Shows
+                {% trans "New Release TV Shows" %}
             </h2>
 
             {% if new_release_tv_shows_has_more %}
@@ -427,7 +430,7 @@
             {% empty %}
 
                 <p>
-                    No TV shows found.
+                    {% trans "No TV shows found." %}
                 </p>
 
             {% endfor %}
@@ -447,7 +450,7 @@
         style="scroll-margin-top: 100px;"
     >
         <div class="oxygen-section-header"> 
-            <h2>Popular Genres</h2> 
+            <h2>{% trans "Popular Genres" %}</h2> 
         </div>
 
         <div class="oxygen-genre-slider-wrapper">
@@ -478,14 +481,18 @@
                         <div class="oxygen-home-genre-overlay"></div>
 
                         <div class="oxygen-home-genre-title">
-                            {{ genre.title_en }}
+                            {% if CURRENT_LANGUAGE == 'fa' and genre.title_fa %}
+                                {{ genre.title_fa }}
+                            {% else %}
+                                {{ genre.title_en|default:genre.title_fa }}
+                            {% endif %}
                         </div>
 
                     </a>
 
                 {% empty %}
 
-                    <p>No genres found.</p>
+                    <p>{% trans "No genres found." %}</p>
 
                 {% endfor %}
 
@@ -510,7 +517,7 @@
         <div class="oxygen-section-header">
 
             <h2>
-                Award-Winning Films
+                {% trans "Award-Winning Films" %}
             </h2>
 
             {% if award_winning_films_has_more %}
@@ -589,7 +596,7 @@
             {% empty %}
 
                 <p>
-                    No award-winning films found.
+                    {% trans "No award-winning films found." %}
                 </p>
 
             {% endfor %}
