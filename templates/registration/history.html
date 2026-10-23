@@ -1,13 +1,14 @@
 
-{% load static %}
+{% load static i18n %}
 
 <!DOCTYPE html>
-<html lang="en">
+{% get_current_language as CURRENT_LANGUAGE %}
+<html lang="{{ CURRENT_LANGUAGE }}" dir="ltr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Watched History | Persian Oxygen</title>
+    <title>{% trans "Watched History" %} | Persian Oxygen</title>
 
     <link rel="stylesheet"
           href="{% static 'blog/vendor/fontawesome-free/css/all.min.css' %}">
@@ -20,96 +21,27 @@
 <body>
 <div class="account-page">
 
-    <aside class="account-sidebar">
-        <div class="sidebar-brand">
-            <a href="{% url 'blog:home' %}">
-                <span class="brand-persian">Persian</span>
-                <span class="brand-oxygen"> Oxygen</span>
-            </a>
-        </div>
-
-        <div class="sidebar-user">
-            <div class="user-avatar">
-                <i class="fas fa-user"></i>
-            </div>
-            <div class="user-info">
-                <span class="user-name">{{ request.user.username }}</span>
-                <span class="user-email">{{ request.user.email }}</span>
-            </div>
-        </div>
-
-        <nav class="account-nav">
-            <div class="nav-section-title">MAIN</div>
-
-            <a href="{% url 'blog:home' %}" class="nav-item">
-                <i class="fas fa-home"></i><span>Home</span>
-            </a>
-            <a href="{% url 'blog:movies' %}" class="nav-item">
-                <i class="fas fa-film"></i><span>Movies</span>
-            </a>
-            <a href="{% url 'blog:tv_shows' %}" class="nav-item">
-                <i class="fas fa-tv"></i><span>Series</span>
-            </a>
-            <a href="{% url 'blog:search' %}" class="nav-item">
-                <i class="fas fa-search"></i><span>Search</span>
-            </a>
-
-            <div class="nav-section-title">YOUR ACCOUNT</div>
-
-            <a href="{% url 'account:dashboard' %}" class="nav-item">
-                <i class="fas fa-th-large"></i><span>Dashboard</span>
-            </a>
-            <a href="{% url 'account:favorites' %}" class="nav-item">
-                <i class="fas fa-heart"></i><span>Favorites</span>
-            </a>
-            <a href="{% url 'account:watchlist' %}" class="nav-item">
-                <i class="fas fa-bookmark"></i><span>Watchlist</span>
-            </a>
-            <a href="{% url 'account:history' %}" class="nav-item active">
-                <i class="fas fa-history"></i><span>Watched History</span>
-                <span class="nav-count">{{ page_obj.paginator.count }}</span>
-            </a>
-            <a href="{% url 'account:profile' %}" class="nav-item">
-                <i class="fas fa-user-circle"></i><span>My Profile</span>
-            </a>
-            <a href="{% url 'account:security' %}" class="nav-item">
-                <i class="fas fa-shield-alt"></i><span>Security</span>
-            </a>
-            <a href="{% url 'account:settings' %}" class="nav-item">
-                <i class="fas fa-cog"></i><span>Account Settings</span>
-            </a>
-        </nav>
-
-        <div class="sidebar-bottom">
-            <form method="post" action="{% url 'logout' %}">
-                {% csrf_token %}
-                <button type="submit" class="logout-button">
-                    <i class="fas fa-sign-out-alt"></i>
-                    <span>Logout</span>
-                </button>
-            </form>
-        </div>
-    </aside>
+    {% include "registration/includes/account_sidebar.html" %}
 
     <main class="account-main">
 
         <header class="account-topbar">
             <div>
-                <span class="topbar-label">YOUR ACTIVITY</span>
-                <h1>Watched History</h1>
+                <span class="topbar-label">{% trans "YOUR ACTIVITY" %}</span>
+                <h1>{% trans "Watched History" %}</h1>
             </div>
 
             <a href="{% url 'account:dashboard' %}" class="back-home">
                 <i class="fas fa-arrow-left"></i>
-                Back to Dashboard
+                {% trans "Back to Dashboard" %}
             </a>
         </header>
 
         <section class="history-intro">
-            <span class="history-eyebrow">YOUR PERSONAL COLLECTION</span>
-            <h2>Every story, right where you left it.</h2>
+            <span class="history-eyebrow">{% trans "YOUR PERSONAL COLLECTION" %}</span>
+            <h2>{% trans "Every story, right where you left it." %}</h2>
             <p>
-                Your watched movies and playback progress are collected here.
+                {% trans "Your watched movies and playback progress are collected here." %}
             </p>
         </section>
 
@@ -117,11 +49,11 @@
 
             <div class="history-section-heading">
                 <div>
-                    <span class="section-label">YOUR LIBRARY</span>
-                    <h2>Recently Watched</h2>
+                    <span class="section-label">{% trans "YOUR LIBRARY" %}</span>
+                    <h2>{% trans "Recently Watched" %}</h2>
                 </div>
                 <span class="history-total">
-                    {{ page_obj.paginator.count }} titles
+                    {% blocktrans count total=page_obj.paginator.count %}{{ total }} title{% plural %}{{ total }} titles{% endblocktrans %}
                 </span>
             </div>
 
@@ -131,20 +63,20 @@
                     <a
                         class="history-card"
                         href="{% url 'blog:movie_detail' item.movie.slug %}?resume={{ item.position_seconds }}"
-                        title="{{ item.movie.title_en }}"
+                        title="{{ item.movie.title_en|default:item.movie.title_fa }}"
                     >
                         <div class="history-backdrop">
 
                             {% if item.movie.backdrop %}
                                 <img
                                     src="{{ item.movie.backdrop.url }}"
-                                    alt="{{ item.movie.title_en }}"
+                                    alt="{{ item.movie.title_en|default:item.movie.title_fa }}"
                                     loading="lazy"
                                 >
                             {% elif item.movie.poster %}
                                 <img
                                     src="{{ item.movie.poster.url }}"
-                                    alt="{{ item.movie.title_en }}"
+                                    alt="{{ item.movie.title_en|default:item.movie.title_fa }}"
                                     loading="lazy"
                                 >
                             {% else %}
@@ -162,7 +94,7 @@
                             <div
                                 class="history-progress-track"
                                 role="progressbar"
-                                aria-label="Playback progress"
+                                aria-label="{% trans 'Playback progress' %}"
                                 aria-valuemin="0"
                                 aria-valuemax="100"
                                 aria-valuenow="{{ item.progress_percentage }}"
@@ -185,12 +117,12 @@
                         <div class="empty-icon">
                             <i class="fas fa-history"></i>
                         </div>
-                        <h3>Your watch history is empty</h3>
+                        <h3>{% trans "Your watch history is empty" %}</h3>
                         <p>
-                            Start playing a movie and it will appear here.
+                            {% trans "Start playing a movie and it will appear here." %}
                         </p>
                         <a href="{% url 'blog:movies' %}">
-                            Explore Movies
+                            {% trans "Explore Movies" %}
                             <i class="fas fa-arrow-right"></i>
                         </a>
                     </div>
@@ -199,12 +131,12 @@
             </div>
 
             {% if is_paginated %}
-                <nav class="history-pagination" aria-label="History pages">
+                <nav class="history-pagination" aria-label="{% trans 'History pages' %}">
 
                     {% if page_obj.has_previous %}
                         <a class="history-page-arrow"
                            href="?page={{ page_obj.previous_page_number }}"
-                           aria-label="Previous page">
+                           aria-label="{% trans 'Previous page' %}">
                             <i class="fas fa-chevron-left"></i>
                         </a>
                     {% endif %}
@@ -228,14 +160,14 @@
                     {% if page_obj.has_next %}
                         <a class="history-page-arrow"
                            href="?page={{ page_obj.next_page_number }}"
-                           aria-label="Next page">
+                           aria-label="{% trans 'Next page' %}">
                             <i class="fas fa-chevron-right"></i>
                         </a>
                     {% endif %}
 
                 </nav>
             {% else %}
-                <nav class="history-pagination" aria-label="History pages">
+                <nav class="history-pagination" aria-label="{% trans 'History pages' %}">
                     <span class="history-page-number active"
                           aria-current="page">1</span>
                 </nav>
@@ -245,7 +177,7 @@
 
         <footer class="account-footer">
             <span>© 2026 Persian Oxygen</span>
-            <a href="{% url 'blog:home' %}">Back to website</a>
+            <a href="{% url 'blog:home' %}">{% trans "Back to website" %}</a>
         </footer>
 
     </main>
