@@ -1,8 +1,11 @@
 from django.contrib import admin
+from django.conf import settings
+from django.conf.urls.static import static
 from django.contrib.auth import views as auth_views
 from django.urls import include, path, re_path
 
 from account.views import Login, Register, activate
+from django.conf.urls.i18n import set_language
 
 
 urlpatterns = [
@@ -132,15 +135,21 @@ urlpatterns = [
         'comment/',
         include('comment.urls')
     ),
+
+    # =========================================================
+    # LANGUAGE SWITCHING
+    # =========================================================
+    path(
+        'i18n/setlang/',
+        set_language,
+        name='set_language'
+    ),
 ]
 
 
 # =========================================================
 # MEDIA FILES
 # =========================================================
-from django.conf import settings
-from django.conf.urls.static import static
-
 urlpatterns += static(
     settings.MEDIA_URL,
     document_root=settings.MEDIA_ROOT
