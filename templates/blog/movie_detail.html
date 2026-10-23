@@ -1,8 +1,14 @@
 {% extends 'blog/base.html' %}
 {% load static %}
+{% load i18n %}
+{% get_current_language as CURRENT_LANGUAGE %}
 
 {% block title %}
-    | {{ movie.title_en }}
+    | {% if CURRENT_LANGUAGE == 'fa' and movie.title_fa %}
+        {{ movie.title_fa }}
+      {% else %}
+        {{ movie.title_en|default:movie.title_fa }}
+      {% endif %}
 {% endblock %}
 
 
@@ -47,7 +53,11 @@
         <div class="oxygen-detail-content">
 
             <h1 class="oxygen-detail-title">
-                {{ movie.title_en }}
+                {% if CURRENT_LANGUAGE == 'fa' and movie.title_fa %}
+                    {{ movie.title_fa }}
+                {% else %}
+                    {{ movie.title_en|default:movie.title_fa }}
+                {% endif %}
             </h1>
 
 
@@ -95,7 +105,7 @@
                     </span>
 
                     <span>
-                        Play
+                        {% trans "Play" %}
                     </span>
                 </a>
 
@@ -109,7 +119,7 @@
                     </span>
 
                     <span>
-                        My List
+                        {% trans "My List" %}
                     </span>
                 </a>
 
@@ -156,7 +166,7 @@
                         aria-pressed="false"
                     >
                         <span class="oxygen-detail-plus">＋</span>
-                        <span data-favorite-label>Add to favorites</span>
+                        <span data-favorite-label>{% trans "Add to favorites" %}</span>
                     </a>
 
 
@@ -226,11 +236,11 @@
                 <div class="oxygen-detail-info-item">
 
                     <div class="oxygen-detail-info-label">
-                        Title:
+                        {% trans "Title:" %}
                     </div>
 
                     <div class="oxygen-detail-info-value">
-                        {{ movie.title_en }}
+                        {% trans "Title:" %}
                     </div>
 
                 </div>
@@ -242,7 +252,7 @@
                 <div class="oxygen-detail-info-item">
 
                     <div class="oxygen-detail-info-label">
-                        Casts:
+                        {% trans "Casts:" %}
                     </div>
 
                     <div class="oxygen-detail-info-value">
@@ -271,8 +281,8 @@
 
                 <div class="oxygen-detail-info-item">
 
-                    <div class="oxygen-detail-info-label">
-                        Creator:
+                    <div class="oxygen-detail-info-label">                        
+                        {% trans "Creator:" %}
                     </div>
 
                     <div class="oxygen-detail-info-value">
@@ -302,7 +312,7 @@
                 <div class="oxygen-detail-info-item">
 
                     <div class="oxygen-detail-info-label">
-                        Director:
+                        {% trans "Director:" %}
                     </div>
 
                     <div class="oxygen-detail-info-value">
@@ -332,7 +342,7 @@
                 <div class="oxygen-detail-info-item">
 
                     <div class="oxygen-detail-info-label">
-                        Genre:
+                        {% trans "Genre:" %}
                     </div>
 
                     <div class="oxygen-detail-genres">
@@ -340,7 +350,11 @@
                         {% for genre in movie.genres.all %}
 
                             <span class="oxygen-detail-genre">
-                                {{ genre.title_en }}
+                                {% if CURRENT_LANGUAGE == 'fa' and genre.title_fa %}
+                                    {{ genre.title_fa }}
+                                {% else %}
+                                    {{ genre.title_en|default:genre.title_fa }}
+                                {% endif %}
                             </span>
 
                         {% endfor %}
@@ -408,7 +422,7 @@
                             </div>
 
                             <div class="oxygen-popularity-label">
-                                OUT OF 100
+                                {% trans "OUT OF 100" %}
                             </div>
 
                         </div>
@@ -484,7 +498,7 @@
                 class="oxygen-detail-tab active"
                 data-tab="film-information"
             >
-                Film Information
+                {% trans "Film Information" %}
             </button>
 
 
@@ -493,7 +507,7 @@
                 class="oxygen-detail-tab"
                 data-tab="download-box"
             >
-                Download Box
+                {% trans "Download Box" %}
             </button>
 
 
@@ -502,7 +516,7 @@
                 class="oxygen-detail-tab"
                 data-tab="comments"
             >
-                Comments
+                {% trans "Comments" %}
             </button>
 
         </div>
@@ -536,12 +550,16 @@
             <div class="oxygen-film-description">
 
                 <h2 class="oxygen-film-section-title">
-                    Description
+                    {% trans "Description" %}
                 </h2>
 
 
                 <div class="oxygen-film-description-text">
-                    {{ movie.description_en|linebreaks }}
+                    {% if CURRENT_LANGUAGE == 'fa' and movie.description_fa %}
+                        {{ movie.description_fa|linebreaks }}
+                    {% else %}
+                        {{ movie.description_en|default:movie.description_fa|linebreaks }}
+                    {% endif %}
                 </div>
 
             </div>
@@ -593,7 +611,7 @@
                         </svg>
 
                         <span>
-                            Year of Publication
+                            {% trans "Year of Publication" %}
                         </span>
 
                     </div>
@@ -633,7 +651,7 @@
                         </svg>
 
                         <span>
-                            Age Rating
+                            {% trans "Age Rating" %}
                         </span>
 
                     </div>
@@ -675,7 +693,7 @@
                         </svg>
 
                         <span>
-                            Duration
+                            {% trans "Duration" %}
                         </span>
 
                     </div>
@@ -725,7 +743,7 @@
                         </svg>
 
                         <span>
-                            Country
+                            {% trans "Country" %}
                         </span>
 
                     </div>
@@ -768,7 +786,7 @@
                         </svg>
 
                         <span>
-                            Language
+                            {% trans "Language" %}
                         </span>
 
                     </div>
@@ -813,7 +831,7 @@
                         </svg>
 
                         <span>
-                            Network
+                            {% trans "Network" %}
                         </span>
 
                     </div>
@@ -860,15 +878,15 @@
 
                         </svg>
 
-                        <span>
-                            Next Episode
+                        <span>    
+                            {% trans "Next Episode" %}
                         </span>
 
                     </div>
 
 
                     <div class="oxygen-film-information-value">
-                        {{ movie.next_episode|date:"F d, Y" }}
+                        "{{ movie.next_episode|date:"F d, Y" }}
                     </div>
 
                 </div>
@@ -909,8 +927,8 @@
 
                         </svg>
 
-                        <span>
-                            End
+                        <span>  
+                            {% trans "End" %}
                         </span>
 
                     </div>
@@ -959,7 +977,7 @@
                         </svg>
 
                         <span>
-                            Airing
+                            {% trans "Airing" %}
                         </span>
 
                     </div>
@@ -1001,7 +1019,7 @@
                         </svg>
 
                         <span>
-                            Status
+                            {% trans "Status" %}
                         </span>
 
                     </div>
@@ -1028,7 +1046,7 @@
             <div class="oxygen-people-box oxygen-cast-box">
 
                 <div class="oxygen-people-box-title">
-                    Cast
+                     {% trans "Cast" %}
                 </div>
 
 
@@ -1093,8 +1111,8 @@
 
             <div class="oxygen-people-box oxygen-creator-box">
 
-                <div class="oxygen-people-box-title">
-                    Creator
+                <div class="oxygen-people-box-title">   
+                    {% trans "Creator" %}
                 </div>
 
 
@@ -1126,7 +1144,7 @@
                             <!-- ROLE -->
 
                             <div class="oxygen-cast-character">
-                                Creator
+                                {% trans "Creator" %}
                             </div>
 
 
@@ -1160,7 +1178,7 @@
             <div class="oxygen-people-box oxygen-director-box">
 
                 <div class="oxygen-people-box-title">
-                    Director
+                    {% trans "Director" %}
                 </div>
 
 
@@ -1192,7 +1210,7 @@
                             <!-- ROLE -->
 
                             <div class="oxygen-cast-character">
-                                Director
+                                {% trans "Director" %}
                             </div>
 
 
@@ -1238,7 +1256,7 @@
                     </span>
 
                     <span>
-                        Download Box
+                        {% trans "Download Box" %}
                     </span>
 
                     <span class="oxygen-download-dot">
@@ -1261,7 +1279,7 @@
                         </div>
 
                         <div class="oxygen-download-notice-text">
-                            Online streaming 1 is only available with the Chrome browser.
+                            {% trans "Online streaming 1 is only available with the Chrome browser." %}
                         </div>
 
                     </div>
@@ -1277,7 +1295,7 @@
                         </div>
 
                         <div class="oxygen-download-notice-text">
-                            Online streaming 2 is available after installing KMPlayer.
+                            {% trans "Online streaming 2 is available after installing KMPlayer." %}
                         </div>
 
                     </div>
@@ -1293,7 +1311,7 @@
                         </div>
 
                         <div class="oxygen-download-notice-text">
-                            If you encounter a 503 error while downloading, please turn off your VPN.
+                            {% trans "If you encounter a 503 error while downloading, please turn off your VPN." %}
                         </div>
 
                     </div>
@@ -1350,7 +1368,7 @@
 
 
                                 <span>
-                                    Share
+                                    {% trans "Share" %}
                                 </span>
 
                             </span>
@@ -1395,7 +1413,7 @@
 
 
                                 <span>
-                                    Report Broken Link
+                                    {% trans "Report Broken Link" %}
                                 </span>
 
                             </span>
@@ -1440,7 +1458,7 @@
 
 
                             <div class="oxygen-download-links-intro-text">
-                                Download links for the movie or series are available below.
+                                {% trans "Download links for the movie or series are available below." %}
                             </div>
 
                         </div>
@@ -1472,7 +1490,7 @@
                                                 <div class="oxygen-download-detail">
 
                                                     <span class="oxygen-download-detail-label">
-                                                        Quality:
+                                                        {% trans "Quality:" %}
                                                     </span>
 
                                                     <span class="oxygen-download-detail-value">
@@ -1487,7 +1505,7 @@
                                                 <div class="oxygen-download-detail">
 
                                                     <span class="oxygen-download-detail-label">
-                                                        Source:
+                                                        {% trans "Source:" %}
                                                     </span>
 
                                                     <span class="oxygen-download-detail-value">
@@ -1502,7 +1520,7 @@
                                                 <div class="oxygen-download-detail">
 
                                                     <span class="oxygen-download-detail-label">
-                                                        Encoder:
+                                                        {% trans "Encoder:" %}
                                                     </span>
 
                                                     <span class="oxygen-download-detail-value">
@@ -1537,7 +1555,7 @@
                                                     target="_blank"
                                                     rel="noopener noreferrer"
                                                 >
-                                                    Download Directly
+                                                    {% trans "Download Directly" %}
                                                 </a>
 
                                             {% elif download.video_file %}
@@ -1547,7 +1565,7 @@
                                                     class="oxygen-download-version-button"
                                                     download
                                                 >
-                                                    Download Directly
+                                                    {% trans "Download Directly" %}
                                                 </a>
 
                                             {% endif %}
@@ -1566,7 +1584,7 @@
                                                     target="_blank"
                                                     rel="noopener noreferrer"
                                                 >
-                                                    Watch Online
+                                                    {% trans "Watch Online" %}
                                                 </a>
 
                                             {% elif download.video_file %}
@@ -1577,7 +1595,7 @@
                                                     target="_blank"
                                                     rel="noopener noreferrer"
                                                 >
-                                                    Watch Online
+                                                    {% trans "Watch Online" %}
                                                 </a>
 
                                             {% endif %}
@@ -1596,7 +1614,7 @@
                         {% else %}
 
                             <div class="oxygen-download-empty">
-                                No download links are currently available.
+                                {% trans "No download links are currently available." %}
                             </div>
 
                         {% endif %}
@@ -1621,13 +1639,13 @@
             <div class="oxygen-comments-reviews-header">
 
                 <h2 class="oxygen-comments-reviews-title">
-                    User Reviews
+                    {% trans "User Reviews" %}
                 </h2>
 
                 <span
                     id="oxygenApprovedCommentsCount"
                     class="oxygen-comments-count">
-                    {{ approved_comments_count }} Comments
+                    {% trans "{{ approved_comments_count }} Comments" %}
                 </span>
 
             </div>
@@ -1650,15 +1668,15 @@
                     <div class="oxygen-personal-rating-heading">
 
                         <span class="oxygen-personal-rating-eyebrow">
-                            YOUR OPINION MATTERS
+                            {% trans "YOUR OPINION MATTERS" %}
                         </span>
 
                         <h3>
-                            Rate This Title
+                            {% trans "Rate This Title" %}
                         </h3>
 
                         <p>
-                            Share your personal rating for this movie or series.
+                            {% trans "Share your personal rating for this movie or series." %}
                         </p>
 
                     </div>
@@ -1694,7 +1712,7 @@
                         <fieldset class="oxygen-personal-rating-fieldset">
 
                             <legend>
-                                Choose your score
+                                 {% trans "Choose your score" %}
                             </legend>
 
                             <div
@@ -1722,7 +1740,7 @@
                                         >
 
                                         <span>
-                                            {{ value }}
+                                             {% trans "{{ value }}" %}
                                         </span>
 
                                     </label>
@@ -1743,11 +1761,11 @@
                                 aria-live="polite"
                             >
                                 {% if user_movie_rating %}
-                                    Your current rating is
+                                    {% trans "Your current rating is" %}
                                     {{ user_movie_rating.rating }}/10.
-                                    You can change it anytime.
+                                    {% trans "You can change it anytime." %}
                                 {% else %}
-                                    Select a score from 1 to 10.
+                                    {% trans "Select a score from 1 to 10." %}
                                 {% endif %}
                             </p>
 
@@ -1756,10 +1774,10 @@
                                 id="personal-rating-submit"
                                 class="oxygen-personal-rating-submit"
                             >
-                                {% if user_movie_rating %}
-                                    Update Rating
+                                {% if user_movie_rating %}                                 
+                                    {% trans "Update Rating" %}
                                 {% else %}
-                                    Submit Rating
+                                    {% trans "Submit Rating" %}
                                 {% endif %}
                             </button>
 
@@ -1772,14 +1790,14 @@
                     <div class="oxygen-personal-rating-login">
 
                         <p>
-                            Log in to share your personal rating.
+                            {% trans "Log in to share your personal rating." %}
                         </p>
 
                         <a
                             href="{% url 'login' %}?next={{ request.path|urlencode }}"
                             class="oxygen-personal-rating-login-link"
                         >
-                            Log In
+                            {% trans "Log In" %}
                         </a>
 
                     </div>
@@ -1827,7 +1845,7 @@
                                         type="button"
                                         class="oxygen-comment-spoiler-button"
                                     >
-                                        CONTAINS SPOILER
+                                        {% trans "CONTAINS SPOILER" %}
                                     </button>
 
                                 </div>
@@ -1843,7 +1861,7 @@
                 {% empty %}
 
                     <div class="oxygen-no-comments">
-                        No comments yet.
+                        {% trans "No comments yet." %}
                     </div>
 
                 {% endfor %}
@@ -1864,7 +1882,7 @@
                     </span>
 
                     <span>
-                        Write Your Comment
+                        {% trans "Write Your Comment" %}
                     </span>
 
                     <span class="oxygen-comments-title-dot">
@@ -1926,8 +1944,8 @@
                     <!-- SPOILER -->
                     <div class="oxygen-comment-spoiler-row">
 
-                        <span class="oxygen-comment-spoiler-label">
-                            Contains Spoiler
+                        <span class="oxygen-comment-spoiler-label">                           
+                            {% trans "Contains Spoiler" %}
                         </span>
 
                         <label
@@ -1959,7 +1977,7 @@
                             type="submit"
                             class="oxygen-comment-submit"
                         >
-                            Submit Comment
+                            {% trans "Submit Comment" %}
                         </button>
 
                     </div>
@@ -2004,7 +2022,7 @@
             <div class="oxygen-report-modal-header">
 
                 <h3 id="oxygenReportModalTitle">
-                    Report Broken Link
+                    {% trans "Report Broken Link" %}
                 </h3>
 
 
@@ -2045,8 +2063,8 @@
                     type="button"
                     class="oxygen-report-modal-button"
                     id="oxygenReportCancel"
-                >
-                    Cancel
+                >  
+                    {% trans "Cancel" %}
                 </button>
 
 
@@ -2055,7 +2073,7 @@
                     class="oxygen-report-modal-button"
                     id="oxygenReportSubmit"
                 >
-                    Submit Report
+                    {% trans "Submit Report" %}
                 </button>
 
             </div>
