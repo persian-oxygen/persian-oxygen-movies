@@ -1,8 +1,14 @@
 {% load static %}
 {% load base_tags %}
+{% load i18n %}
+{% get_current_language as CURRENT_LANGUAGE %}
 
 <!DOCTYPE html>
-<html lang="en">
+<!--<html
+    lang="{{ CURRENT_LANGUAGE }}"
+    dir="{% if CURRENT_LANGUAGE == 'fa' %}rtl{% else %}ltr{% endif %}"
+>-->
+<html lang="{{ CURRENT_LANGUAGE }}" dir="ltr">
 
 <head>
 
@@ -80,6 +86,16 @@
 
     <link
         href="{% static 'blog/css/persian-oxygen.css' %}"
+        rel="stylesheet"
+    >
+
+
+    <!-- =====================================================
+        LANGUAGE SELECTOR CSS
+        ===================================================== -->
+
+    <link
+        href="{% static 'blog/css/oxygen-language.css' %}"
         rel="stylesheet"
     >
 
@@ -166,6 +182,26 @@
             <!-- NAVIGATION -->
 
             {% category_navbar %}
+           
+            <!-- ALWAYS AVAILABLE LANGUAGE SWITCHER -->
+
+            <button
+                type="button"
+                class="oxygen-language-switcher"
+                id="oxygenLanguageSwitcher"
+                aria-label="Change website language"
+                title="Change language"
+            >
+                <i class="fas fa-globe"></i>
+
+                <span>
+                    {% if CURRENT_LANGUAGE == 'fa' %}
+                        فارسی
+                    {% else %}
+                        EN
+                    {% endif %}
+                </span>
+            </button>
 
         </div>
 
@@ -380,6 +416,129 @@
     </div>
 
     </div>
+
+
+    <!-- =====================================================
+        LANGUAGE SELECTION MODAL
+        ===================================================== -->
+
+    <div
+        class="oxygen-language-overlay"
+        id="oxygenLanguageOverlay"
+        hidden
+    >
+        <div
+            class="oxygen-language-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="oxygenLanguageTitle"
+            aria-describedby="oxygenLanguageDescription"
+        >
+
+            <div class="oxygen-language-inner">
+
+                <div class="oxygen-language-icon">
+                    <i class="fas fa-globe"></i>
+                </div>
+
+                <h2
+                    class="oxygen-language-title"
+                    id="oxygenLanguageTitle"
+                >
+                    Welcome to Persian Oxygen
+                </h2>
+
+                <h3 class="oxygen-language-persian-title">
+                    به پرشین اکسیژن خوش آمدید
+                </h3>
+
+                <p
+                    class="oxygen-language-description"
+                    id="oxygenLanguageDescription"
+                >
+                    Please select your preferred language
+                </p>
+
+                <p class="oxygen-language-description oxygen-language-description-fa">
+                    لطفاً زبان دلخواه خود را انتخاب کنید
+                </p>
+
+                <form
+                    id="oxygenLanguageForm"
+                    action="{% url 'set_language' %}"
+                    method="post"
+                >
+                    {% csrf_token %}
+
+                    <input
+                        type="hidden"
+                        name="next"
+                        value="{{ request.get_full_path }}"
+                    >
+
+                    <div class="oxygen-language-options">
+
+                        <!-- PERSIAN -->
+
+                        <button
+                            type="submit"
+                            name="language"
+                            value="fa"
+                            class="oxygen-language-button"
+                        >
+                            <span class="oxygen-language-flag">
+                                🇮🇷
+                            </span>
+
+                            <span class="oxygen-language-name">
+                                فارسی
+                            </span>
+
+                            <span class="oxygen-language-detail">
+                                زبان فارسی · راست‌چین
+                            </span>
+                        </button>
+
+                        <!-- ENGLISH -->
+
+                        <button
+                            type="submit"
+                            name="language"
+                            value="en"
+                            class="oxygen-language-button"
+                        >
+                            <span class="oxygen-language-flag">
+                                🇬🇧
+                            </span>
+
+                            <span class="oxygen-language-name">
+                                English
+                            </span>
+
+                            <span class="oxygen-language-detail">
+                                English · Left to right
+                            </span>
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>   
+
+
+    <!-- =====================================================
+        LANGUAGE SELECTOR JAVASCRIPT
+        ===================================================== -->
+
+    <script
+        src="{% static 'blog/js/oxygen-language.js' %}"
+    ></script>
+
 
 </body>
 
