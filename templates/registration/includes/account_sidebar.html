@@ -1,7 +1,7 @@
 
-{% load static %}
+{% load static i18n %}
 
-<aside class="account-sidebar">
+<aside class="account-sidebar" dir="ltr">
 
     <!-- BRAND -->
     <div class="sidebar-brand">
@@ -17,7 +17,7 @@
             {% if request.user.is_authenticated and request.user.profile_photo and request.user.profile_photo.image %}
                 <img
                     src="{{ request.user.profile_photo.image.url }}"
-                    alt="{{ request.user.username }}'s profile photo"
+                    alt="{% blocktrans with username=request.user.username %}{{ username }}'s profile photo{% endblocktrans %}"
                     class="account-user-avatar-image"
                 >
             {% else %}
@@ -31,51 +31,55 @@
         </div>
     </div>
 
-    <!-- MAIN -->
-    <nav class="account-nav">
+    <!-- MAIN NAVIGATION -->
+    <nav class="account-nav" aria-label="{% trans 'Account navigation' %}">
 
-        <div class="nav-section-title">MAIN</div>
+        <div class="nav-section-title">
+            {% trans "MAIN" %}
+        </div>
 
         <a href="{% url 'blog:home' %}" class="nav-item">
             <i class="fas fa-home"></i>
-            <span>Home</span>
+            <span>{% trans "Home" %}</span>
         </a>
 
         <a href="{% url 'blog:movies' %}" class="nav-item">
             <i class="fas fa-film"></i>
-            <span>Movies</span>
+            <span>{% trans "Movies" %}</span>
         </a>
 
         <a href="{% url 'blog:tv_shows' %}" class="nav-item">
             <i class="fas fa-tv"></i>
-            <span>Series</span>
+            <span>{% trans "Series" %}</span>
         </a>
 
         <a href="{% url 'blog:home' %}#popular-genres" class="nav-item">
             <i class="fas fa-layer-group"></i>
-            <span>Genres</span>
+            <span>{% trans "Genres" %}</span>
         </a>
 
         <a href="{% url 'blog:search' %}" class="nav-item">
             <i class="fas fa-search"></i>
-            <span>Search</span>
+            <span>{% trans "Search" %}</span>
         </a>
 
         <!-- YOUR ACCOUNT -->
-        <div class="nav-section-title">YOUR ACCOUNT</div>
+        <div class="nav-section-title">
+            {% trans "YOUR ACCOUNT" %}
+        </div>
 
         <a href="{% url 'account:dashboard' %}"
            class="nav-item{% if active_page == 'dashboard' %} active{% endif %}"
            {% if active_page == 'dashboard' %}aria-current="page"{% endif %}>
             <i class="fas fa-th-large"></i>
-            <span>Dashboard</span>
+            <span>{% trans "Dashboard" %}</span>
         </a>
 
         <a href="{% url 'account:favorites' %}"
            class="nav-item{% if active_page == 'favorites' %} active{% endif %}"
            {% if active_page == 'favorites' %}aria-current="page"{% endif %}>
             <i class="fas fa-heart"></i>
-            <span>Favorites</span>
+            <span>{% trans "Favorites" %}</span>
             <span class="nav-count">{{ favorite_count|default:0 }}</span>
         </a>
 
@@ -83,7 +87,7 @@
            class="nav-item{% if active_page == 'watchlist' %} active{% endif %}"
            {% if active_page == 'watchlist' %}aria-current="page"{% endif %}>
             <i class="fas fa-bookmark"></i>
-            <span>Watchlist</span>
+            <span>{% trans "Watchlist" %}</span>
             <span class="nav-count">{{ watchlist_count|default:0 }}</span>
         </a>
 
@@ -91,44 +95,57 @@
            class="nav-item{% if active_page == 'history' %} active{% endif %}"
            {% if active_page == 'history' %}aria-current="page"{% endif %}>
             <i class="fas fa-history"></i>
-            <span>Watched History</span>
+            <span>{% trans "Watched History" %}</span>
             <span class="nav-count">{{ history_count|default:0 }}</span>
         </a>
 
-        <a href="{% url 'account:comments' %}" class="nav-item">
+        <a href="{% url 'account:comments' %}"
+           class="nav-item{% if active_page == 'comments' %} active{% endif %}"
+           {% if active_page == 'comments' %}aria-current="page"{% endif %}>
             <i class="fas fa-comments"></i>
-            <span>My Comments</span>
+            <span>{% trans "My Comments" %}</span>
             <span class="nav-count">{{ comment_count|default:0 }}</span>
         </a>
 
         <a href="{% url 'account:ratings' %}"
-            class="nav-item {% if active_page == 'ratings' %}active{% endif %}">
+           class="nav-item{% if active_page == 'ratings' %} active{% endif %}"
+           {% if active_page == 'ratings' %}aria-current="page"{% endif %}>
             <i class="fas fa-star"></i>
-            <span>My Ratings</span>
-            <span class="nav-count">{{ rating_count }}</span>
+            <span>{% trans "My Ratings" %}</span>
+            <span class="nav-count">{{ rating_count|default:0 }}</span>
         </a>
 
         <!-- SETTINGS -->
-        <div class="nav-section-title">SETTINGS</div>
+        <div class="nav-section-title">
+            {% trans "SETTINGS" %}
+        </div>
 
-        <a href="{% url 'account:profile' %}" class="nav-item">
+        <a href="{% url 'account:profile' %}"
+           class="nav-item{% if active_page == 'profile' %} active{% endif %}"
+           {% if active_page == 'profile' %}aria-current="page"{% endif %}>
             <i class="fas fa-user-circle"></i>
-            <span>My Profile</span>
+            <span>{% trans "My Profile" %}</span>
         </a>
 
-        <a href="{% url 'account:membership' %}" class="nav-item">
+        <a href="{% url 'account:membership' %}"
+           class="nav-item{% if active_page == 'membership' %} active{% endif %}"
+           {% if active_page == 'membership' %}aria-current="page"{% endif %}>
             <i class="fas fa-crown"></i>
-            <span>Membership</span>
+            <span>{% trans "Membership" %}</span>
         </a>
 
-        <a href="{% url 'account:security' %}" class="nav-item">
+        <a href="{% url 'account:security' %}"
+           class="nav-item{% if active_page == 'security' %} active{% endif %}"
+           {% if active_page == 'security' %}aria-current="page"{% endif %}>
             <i class="fas fa-shield-alt"></i>
-            <span>Security</span>
+            <span>{% trans "Security" %}</span>
         </a>
 
-        <a href="{% url 'account:settings' %}" class="nav-item">
+        <a href="{% url 'account:settings' %}"
+           class="nav-item{% if active_page == 'settings' %} active{% endif %}"
+           {% if active_page == 'settings' %}aria-current="page"{% endif %}>
             <i class="fas fa-cog"></i>
-            <span>Account Settings</span>
+            <span>{% trans "Account Settings" %}</span>
         </a>
 
     </nav>
@@ -139,10 +156,9 @@
             {% csrf_token %}
             <button type="submit" class="logout-button">
                 <i class="fas fa-sign-out-alt"></i>
-                <span>Logout</span>
+                <span>{% trans "Logout" %}</span>
             </button>
         </form>
     </div>
 
 </aside>
-
