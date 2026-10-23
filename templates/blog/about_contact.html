@@ -1,7 +1,9 @@
 {% load static %}
+{% load i18n %}
+{% get_current_language as CURRENT_LANGUAGE %}
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ CURRENT_LANGUAGE }}" dir="ltr">
 
 <head>
 
@@ -17,7 +19,7 @@
         content="Persian Oxygen - About Us and Contact"
     >
 
-    <title>About Us & Contact | Persian Oxygen</title>
+    <title>{% trans "About Us & Contact" %} | Persian Oxygen</title>
 
     <!-- Font Awesome -->
     <link
@@ -85,48 +87,85 @@
                 href="{% url 'blog:home' %}"
                 class="oxygen-about-nav-link"
             >
-                Home
+                {% trans "Home" %}
             </a>
 
             <a
                 href="{% url 'blog:tv_shows' %}"
                 class="oxygen-about-nav-link"
             >
-                TV Shows
+                {% trans "TV Shows" %}
             </a>
 
             <a
                 href="{% url 'blog:movies' %}"
                 class="oxygen-about-nav-link"
             >
-                Movies
+                {% trans "Movies" %}
             </a>
 
             <a
                 href="{% url 'blog:about_contact' %}"
                 class="oxygen-about-nav-link active"
             >
-                About Us & Contact
+                {% trans "About Us & Contact" %}
             </a>
 
             <a
                 href="#"
                 class="oxygen-about-nav-link oxygen-about-my-list-trigger"
             >
-                My List
+                {% trans "My List" %}
             </a>
 
         </nav>
 
-
+  
         <!-- HEADER ACTIONS -->
         <div class="oxygen-about-actions">
 
+            <!-- LANGUAGE SWITCHER -->
+            <form
+                action="{% url 'set_language' %}"
+                method="post"
+                class="oxygen-about-language-form"
+                style="display:inline-flex;align-items:center;gap:8px;margin-right:12px;"
+            >
+                {% csrf_token %}
+
+                <input
+                    type="hidden"
+                    name="next"
+                    value="{{ request.get_full_path }}"
+                >
+
+                <button
+                    type="submit"
+                    name="language"
+                    value="fa"
+                    style="background:none;border:0;color:inherit;cursor:pointer;"
+                >
+                    فارسی
+                </button>
+
+                <span aria-hidden="true">|</span>
+
+                <button
+                    type="submit"
+                    name="language"
+                    value="en"
+                    style="background:none;border:0;color:inherit;cursor:pointer;"
+                >
+                    EN
+                </button>
+            </form>
+
+            <!-- ACCOUNT ICON -->
             <a
-                href="http://127.0.0.1:8000/login/"
+                href="{% url 'login' %}"
                 class="oxygen-about-profile-link"
-                aria-label="Account"
-                title="Account"
+                aria-label="{% trans 'Account' %}"
+                title="{% trans 'Account' %}"
             >
                 <i class="fa-solid fa-user"></i>
             </a>
@@ -136,7 +175,6 @@
     </div>
 
 </header>
-
 
 
 <!-- =========================================================
@@ -159,17 +197,15 @@
             </span>
 
             <h1>
-                About Us & Contact
+                {% trans "About Us & Contact" %}
             </h1>
 
             <h2>
-                Your Home for Movies & Series
+                {% trans "Your Home for Movies & Series" %}
             </h2>
 
             <p>
-                Discover movies, TV shows, series and unforgettable stories
-                in one place. Persian Oxygen is designed to make discovering
-                and enjoying your favorite content simple and enjoyable.
+                {% trans "Discover movies, TV shows, series and unforgettable stories in one place. Persian Oxygen is designed to make discovering and enjoying your favorite content simple and enjoyable." %}
             </p>
 
         </div>
@@ -191,16 +227,15 @@
         <div class="section-heading">
 
             <span class="section-heading-small">
-                GET IN TOUCH
+                {% trans "GET IN TOUCH" %}
             </span>
 
             <h2>
-                Contact Persian Oxygen
+                {% trans "Contact Persian Oxygen" %}
             </h2>
 
             <p>
-                Have a question, suggestion, or need help?
-                We're here to hear from you.
+                {% trans "Have a question, suggestion, or need help? We're here to hear from you." %}
             </p>
 
         </div>
@@ -219,11 +254,11 @@
                 <div class="contact-card-content">
 
                     <span class="contact-card-label">
-                        EMAIL
+                        {% trans "EMAIL" %}
                     </span>
 
                     <h3>
-                        Email Us
+                        {% trans "Email Us" %}
                     </h3>
 
                     <a href="mailto:contact@persianoxygen.com">
@@ -245,16 +280,15 @@
                 <div class="contact-card-content">
 
                     <span class="contact-card-label">
-                        SUPPORT
+                        {% trans "SUPPORT" %}
                     </span>
 
                     <h3>
-                        Customer Support
+                        {% trans "Customer Support" %}
                     </h3>
 
                     <p>
-                        Need help with the website?
-                        Contact our support team.
+                        {% trans "Need help with the website? Contact our support team." %}
                     </p>
 
                 </div>
@@ -272,16 +306,15 @@
                 <div class="contact-card-content">
 
                     <span class="contact-card-label">
-                        SOCIAL
+                        {% trans "SOCIAL" %}
                     </span>
 
                     <h3>
-                        Follow Us
+                        {% trans "Follow Us" %}
                     </h3>
 
                     <p>
-                        Stay connected with Persian Oxygen
-                        and discover new updates.
+                        {% trans "Stay connected with Persian Oxygen and discover new updates." %}
                     </p>
 
                 </div>
@@ -313,16 +346,15 @@
                 <div class="section-heading">
 
                     <span class="section-heading-small">
-                        AVAILABILITY
+                        {% trans "AVAILABILITY" %}
                     </span>
 
                     <h2>
-                        Working Hours
+                        {% trans "Working Hours" %}
                     </h2>
 
                     <p>
-                        Our support team is available during
-                        the following hours.
+                        {% trans "Our support team is available during the following hours." %}
                     </p>
 
                 </div>
@@ -333,7 +365,7 @@
                     <div class="hours-row">
 
                         <span class="hours-day">
-                            Monday
+                            {% trans "Monday" %}
                         </span>
 
                         <span class="hours-time">
@@ -346,7 +378,7 @@
                     <div class="hours-row">
 
                         <span class="hours-day">
-                            Tuesday
+                            {% trans "Tuesday" %}
                         </span>
 
                         <span class="hours-time">
@@ -359,7 +391,7 @@
                     <div class="hours-row">
 
                         <span class="hours-day">
-                            Wednesday
+                            {% trans "Wednesday" %}
                         </span>
 
                         <span class="hours-time">
@@ -372,7 +404,7 @@
                     <div class="hours-row">
 
                         <span class="hours-day">
-                            Thursday
+                            {% trans "Thursday" %}
                         </span>
 
                         <span class="hours-time">
@@ -385,7 +417,7 @@
                     <div class="hours-row">
 
                         <span class="hours-day">
-                            Friday
+                            {% trans "Friday" %}
                         </span>
 
                         <span class="hours-time">
@@ -398,7 +430,7 @@
                     <div class="hours-row">
 
                         <span class="hours-day">
-                            Saturday
+                            {% trans "Saturday" %}
                         </span>
 
                         <span class="hours-time">
@@ -411,11 +443,11 @@
                     <div class="hours-row">
 
                         <span class="hours-day">
-                            Sunday
+                            {% trans "Sunday" %}
                         </span>
 
                         <span class="hours-time">
-                            Closed
+                            {% trans "Closed" %}
                         </span>
 
                     </div>
@@ -432,16 +464,15 @@
                 <div class="section-heading">
 
                     <span class="section-heading-small">
-                        LOCATION
+                        {% trans "LOCATION" %}
                     </span>
 
                     <h2>
-                        Find Us
+                        {% trans "Find Us" %}
                     </h2>
 
                     <p>
-                        Persian Oxygen is an online movie and
-                        series platform.
+                        {% trans "Persian Oxygen is an online movie and series platform." %}
                     </p>
 
                 </div>
@@ -483,17 +514,15 @@
             <div class="message-introduction">
 
                 <span class="section-heading-small">
-                    SEND US A MESSAGE
+                    {% trans "SEND US A MESSAGE" %}
                 </span>
 
                 <h2>
-                    We'd Love to Hear From You
+                    {% trans "We'd Love to Hear From You" %}
                 </h2>
 
                 <p>
-                    Whether you have a question about Persian Oxygen,
-                    want to report an issue, or simply want to share
-                    your feedback, feel free to send us a message.
+                    {% trans "Whether you have a question about Persian Oxygen, want to report an issue, or simply want to share your feedback, feel free to send us a message." %}
                 </p>
 
                 <div class="message-introduction-points">
@@ -501,21 +530,21 @@
                     <div>
                         <i class="fa-solid fa-check"></i>
                         <span>
-                            Questions and suggestions are welcome.
+                            {% trans "Questions and suggestions are welcome." %}
                         </span>
                     </div>
 
                     <div>
                         <i class="fa-solid fa-check"></i>
                         <span>
-                            Report website problems.
+                            {% trans "Report website problems." %}
                         </span>
                     </div>
 
                     <div>
                         <i class="fa-solid fa-check"></i>
                         <span>
-                            Share your feedback with us.
+                            {% trans "Share your feedback with us." %}
                         </span>
                     </div>
 
@@ -552,14 +581,14 @@
                     <div class="form-group">
 
                         <label for="contactName">
-                            Name
+                            {% trans "Name" %}
                         </label>
 
                         <input
                             type="text"
                             id="contactName"
                             name="name"
-                            placeholder="Your name"
+                            placeholder="{% trans 'Your name' %}"
                             autocomplete="name"
                         >
 
@@ -569,14 +598,14 @@
                     <div class="form-group">
 
                         <label for="contactEmail">
-                            Email
+                            {% trans "Email" %}
                         </label>
 
                         <input
                             type="email"
                             id="contactEmail"
                             name="email"
-                            placeholder="Your email address"
+                            placeholder="{% trans 'Your email address' %}"
                             autocomplete="email"
                         >
 
@@ -586,14 +615,14 @@
                     <div class="form-group">
 
                         <label for="contactSubject">
-                            Subject
+                            {% trans "Subject" %}
                         </label>
 
                         <input
                             type="text"
                             id="contactSubject"
                             name="subject"
-                            placeholder="What is your message about?"
+                            placeholder="{% trans 'What is your message about?' %}"
                         >
 
                     </div>
@@ -602,14 +631,14 @@
                     <div class="form-group">
 
                         <label for="contactMessage">
-                            Message
+                            {% trans "Message" %}
                         </label>
 
                         <textarea
                             id="contactMessage"
                             name="message"
                             rows="6"
-                            placeholder="Write your message here..."
+                            placeholder="{% trans 'Write your message here...' %}"
                         ></textarea>
 
                     </div>
@@ -621,7 +650,7 @@
                     >
 
                         <span>
-                            Send Message
+                            {% trans "Send Message" %}
                         </span>
 
                         <i class="fa-solid fa-paper-plane"></i>
@@ -651,16 +680,15 @@
         <div class="section-heading center-heading">
 
             <span class="section-heading-small">
-                FOLLOW US
+                {% trans "FOLLOW US" %}
             </span>
 
             <h2>
-                Stay Connected
+                {% trans "Stay Connected" %}
             </h2>
 
             <p>
-                Follow Persian Oxygen for the latest updates,
-                releases and announcements.
+                {% trans "Follow Persian Oxygen for the latest updates, releases and announcements." %}
             </p>
 
         </div>
@@ -751,8 +779,7 @@
 
 
                 <p>
-                    Your destination for discovering movies,
-                    TV shows and unforgettable stories.
+                    {% trans "Your destination for discovering movies, TV shows and unforgettable stories." %}
                 </p>
 
 
@@ -780,7 +807,7 @@
             <div class="about-footer-column">
 
                 <h3>
-                    Explore
+                    {% trans "Explore" %}
                 </h3>
 
                 <a href="{% url 'blog:home' %}">
@@ -807,7 +834,7 @@
             <div class="about-footer-column about-footer-contact">
 
                 <h3>
-                    Contact
+                    {% trans "Contact" %}
                 </h3>
 
                 <a href="mailto:contact@persianoxygen.com">
@@ -822,7 +849,7 @@
                     <span>
                         Persian Oxygen
                         <br>
-                        Online Movie & Series Platform
+                        {% trans "Online Movie & Series Platform" %}
                     </span>
 
                 </div>
@@ -837,11 +864,11 @@
         <div class="about-footer-bottom">
 
             <span>
-                © 2026 Persian Oxygen. All rights reserved.
+                {% trans "© 2026 Persian Oxygen. All rights reserved." %}
             </span>
 
             <span>
-                Movies • Series • Entertainment
+                {% trans "Movies • Series • Entertainment" %}
             </span>
 
         </div>
@@ -887,8 +914,7 @@
 
 
         <p>
-            Sign in to create your personal list
-            of favorite movies and TV shows.
+            {% trans "Sign in to create your personal list of favorite movies and TV shows." %}
         </p>
 
 
@@ -896,7 +922,7 @@
             href="http://127.0.0.1:8000/login/"
             class="oxygen-about-my-list-login"
         >
-            Sign In
+            {% trans "Sign In" %}
         </a>
 
     </div>
