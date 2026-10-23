@@ -1,12 +1,13 @@
 
-{% load static %}
+{% load static i18n %}
 <!DOCTYPE html>
-<html lang="en">
+{% get_current_language as CURRENT_LANGUAGE %}
+<html lang="{{ CURRENT_LANGUAGE }}" dir="ltr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>My Comments | Persian Oxygen</title>
+    <title>{% trans "My Comments" %} | Persian Oxygen</title>
 
     <link rel="stylesheet"
           href="{% static 'blog/vendor/fontawesome-free/css/all.min.css' %}">
@@ -26,14 +27,14 @@
         <!-- PAGE HEADER -->
         <header class="comments-page-header">
             <div>
-                <span class="comments-eyebrow">YOUR ACTIVITY</span>
-                <h1>My Comments</h1>
-                <p>Keep track of your thoughts, reviews, and conversations.</p>
+                <span class="comments-eyebrow">{% trans "YOUR ACTIVITY" %}</span>
+                <h1>{% trans "My Comments" %}</h1>
+                <p>{% trans "Keep track of your thoughts, reviews, and conversations." %}</p>
             </div>
 
             <a href="{% url 'blog:movies' %}" class="comments-explore">
                 <i class="fas fa-film"></i>
-                Explore Movies
+                {% trans "Explore Movies" %}
             </a>
         </header>
 
@@ -45,10 +46,10 @@
                     <i class="fas fa-comments"></i>
                 </div>
                 <div>
-                    <span>Total Comments</span>
+                    <span>{% trans "Total Comments" %}</span>
                     <!--<strong>{{ comments|length }}</strong>-->
                     <strong>{{ comments_count }}</strong>
-                    <small>Your contributions</small>
+                    <small>{% trans "Your contributions" %}</small>
                 </div>
             </article>
 
@@ -57,9 +58,9 @@
                     <i class="fas fa-check-circle"></i>
                 </div>
                 <div>
-                    <span>Approved</span>
+                    <span>{% trans "Approved" %}</span>
                     <strong>{{ approved_count|default:0 }}</strong>
-                    <small>Published comments</small>
+                    <small>{% trans "Published comments" %}</small>
                 </div>
             </article>
 
@@ -68,9 +69,9 @@
                     <i class="fas fa-clock"></i>
                 </div>
                 <div>
-                    <span>Pending</span>
+                    <span>{% trans "Pending" %}</span>
                     <strong>{{ pending_count|default:0 }}</strong>
-                    <small>Awaiting review</small>
+                    <small>{% trans "Awaiting review" %}</small>
                 </div>
             </article>
 
@@ -79,9 +80,9 @@
                     <i class="fas fa-film"></i>
                 </div>
                 <div>
-                    <span>Discussions</span>
+                    <span>{% trans "Discussions" %}</span>
                     <strong>{{ discussion_count|default:0 }}</strong>
-                    <small>Titles you've discussed</small>
+                    <small>{% trans "Titles you've discussed" %}</small>
                 </div>
             </article>
 
@@ -92,16 +93,19 @@
 
             <div class="comments-panel-header">
                 <div>
-                    <span class="comments-eyebrow">YOUR CONVERSATIONS</span>
-                    <h2>Comment History</h2>
-                    <p>Every comment you've shared, all in one place.</p>
+                    <span class="comments-eyebrow">
+                        {% trans "YOUR CONVERSATIONS" %}
+                    </span>
+
+                    <h2>{% trans "Comment History" %}</h2>
+
+                    <p>
+                        {% trans "Every comment you've shared, all in one place." %}
+                    </p>
                 </div>
 
-                <!--<span class="comments-total">
-                    {{ comments|length }} total
-                </span>-->
                 <span class="comments-total">
-                    {{ comments_count }} total
+                    {% blocktrans with count=comments_count %}{{ count }} total{% endblocktrans %}
                 </span>
             </div>
 
@@ -113,18 +117,18 @@
                     <input
                         id="commentSearch"
                         type="search"
-                        placeholder="Search by movie or comment..."
+                        placeholder="{% trans 'Search by movie or comment...' %}"
                         autocomplete="off"
                     >
                 </label>
 
                 <label class="comments-filter">
-                    <span class="visually-hidden">Filter by status</span>
+                    <span class="visually-hidden">{% trans "Filter by status" %}</span>
                     <select id="commentStatus">
-                        <option value="all">All statuses</option>
-                        <option value="approved">Approved</option>
-                        <option value="pending">Pending</option>
-                        <option value="rejected">Rejected</option>
+                        <option value="all">{% trans "All statuses" %}</option>
+                        <option value="approved">{% trans "Approved" %}</option>
+                        <option value="pending">{% trans "Pending" %}</option>
+                        <option value="rejected">{% trans "Rejected" %}</option>
                     </select>
                     <i class="fas fa-chevron-down"></i>
                 </label>
@@ -144,7 +148,7 @@
 
                             <a class="comment-poster"
                             href="{% url 'blog:movie_detail' movie.slug %}"
-                            aria-label="View title">
+                            aria-label="{% trans 'View title' %}">
 
                                 {% if movie.poster %}
                                     <img
@@ -185,19 +189,19 @@
                                 {% if comment.contains_spoiler %}
                                     <span class="comment-spoiler">
                                         <i class="fas fa-eye-slash"></i>
-                                        Contains spoiler
+                                        {% trans "Contains spoiler" %}
                                     </span>
                                 {% endif %}
 
                                 <div class="comment-card-footer">
                                     <span class="comment-context">
                                         <i class="fas fa-comment-dots"></i>
-                                        Your comment
+                                        {% trans "Your comment" %}
                                     </span>
 
                                     <a class="comment-view-link"
                                     href="{% url 'blog:movie_detail' movie.slug %}">
-                                        View discussion
+                                        {% trans "View discussion" %}
                                         <i class="fas fa-arrow-right"></i>
                                     </a>
                                 </div>
@@ -213,30 +217,33 @@
                     <div class="comments-empty-icon">
                         <i class="far fa-comment-dots"></i>
                     </div>
-                    <h3>Your story starts here</h3>
+                    <h3>{% trans "Your story starts here" %}</h3>
+
                     <p>
-                        You haven't joined a conversation yet.
-                        Explore a movie or series and share your thoughts.
+                        {% trans "You haven't joined a conversation yet. Explore a movie or series and share your thoughts." %}
                     </p>
+
                     <a href="{% url 'blog:movies' %}" class="comments-explore">
                         <i class="fas fa-play"></i>
-                        Discover Movies
+                        {% trans "Discover Movies" %}
                     </a>
                 </div>
                 {% endfor %}
 
                 <div class="comments-no-results" id="commentsNoResults" hidden>
                     <i class="fas fa-search"></i>
-                    <h3>No comments found</h3>
-                    <p>Try changing your search or selected status.</p>
+                    <h3>{% trans "No comments found" %}</h3>
+                    <p>{% trans "Try changing your search or selected status." %}</p>
                 </div>
 
             </div>
         </section>
 
         <footer class="account-footer">
-            <span>© 2026 Persian Oxygen. All Rights Reserved.</span>
-            <a href="{% url 'blog:home' %}">Back to Home</a>
+            <span>{% trans "© 2026 Persian Oxygen. All Rights Reserved." %}</span>
+            <a href="{% url 'blog:home' %}">
+                {% trans "Back to Home" %}
+            </a>
         </footer>
 
     </main>

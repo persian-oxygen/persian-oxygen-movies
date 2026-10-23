@@ -33,6 +33,7 @@ from .models import (
 
 from django.contrib.contenttypes.models import ContentType
 from comment.models import Comment as AppComment
+from django.utils.translation import gettext as _
 
 
 # =========================================================
@@ -176,11 +177,6 @@ class HomeView(ListView):
         # 2. CONTINUE WATCHING
         # =====================================================
 
-        # -----------------------------------------------------
-        # فعلاً سیستم Continue Watching هنوز به progress
-        # واقعی کاربر وصل نشده است.
-        # -----------------------------------------------------
-
         continue_queryset = Movie.objects.none()
 
         context['continue_watching'] = (
@@ -251,11 +247,6 @@ class HomeView(ListView):
         # =====================================================
         # 5. POPULAR GENRES
         # =====================================================
-
-        # =====================================================
-        # 5. POPULAR GENRES
-        # =====================================================
-
         context['popular_genres'] = (
             Genre.objects
             .filter(status=True)
@@ -506,25 +497,15 @@ class HomeCollectionList(ListView):
         # =====================================================
 
         titles = {
-
-            'trending-movies':
-                'Trending Movies',
-
-            'continue-watching':
-                'Continue Watching',
-
-            'new-release-tv-shows':
-                'New Release TV Shows',
-
-            'award-winning-films':
-                'Award-Winning Films',
+            'trending-movies': _('Trending Movies'),
+            'continue-watching': _('Continue Watching'),
+            'new-release-tv-shows': _('New Release TV Shows'),
+            'award-winning-films': _('Award-Winning Films'),
         }
 
-        context['collection_title'] = (
-            titles.get(
-                section,
-                'Movies'
-            )
+        context['collection_title'] = titles.get(
+            section,
+            _('Movies')
         )
 
         context['collection_section'] = (
@@ -1157,7 +1138,7 @@ class AboutContactView(DetailView):
         if not name:
 
             context = self.get_context_data(
-                message_error="Please enter your name."
+                message_error=_("Please enter your name.")
             )
 
             return self.render_to_response(context)
@@ -1166,7 +1147,7 @@ class AboutContactView(DetailView):
         if not email:
 
             context = self.get_context_data(
-                message_error="Please enter your email."
+                message_error=_("Please enter your email.")
             )
 
             return self.render_to_response(context)
@@ -1175,7 +1156,7 @@ class AboutContactView(DetailView):
         if not message:
 
             context = self.get_context_data(
-                message_error="Please write your message."
+                message_error=_("Please write your message.")
             )
 
             return self.render_to_response(context)
@@ -1184,7 +1165,7 @@ class AboutContactView(DetailView):
         if len(name) > 150:
 
             context = self.get_context_data(
-                message_error="Name is too long."
+                message_error=_("Name is too long.")
             )
 
             return self.render_to_response(context)
@@ -1193,7 +1174,7 @@ class AboutContactView(DetailView):
         if len(subject) > 250:
 
             context = self.get_context_data(
-                message_error="Subject is too long."
+                message_error=_("Subject is too long.")
             )
 
             return self.render_to_response(context)
@@ -1202,7 +1183,7 @@ class AboutContactView(DetailView):
         if len(message) > 5000:
 
             context = self.get_context_data(
-                message_error="Message is too long."
+                message_error=_("Message is too long.")
             )
 
             return self.render_to_response(context)
@@ -1232,7 +1213,7 @@ class AboutContactView(DetailView):
         context = self.get_context_data(
 
             message_success=(
-                "Your message has been sent successfully."
+                _("Your message has been sent successfully.")
             )
 
         )
@@ -1255,7 +1236,7 @@ def report_broken_link(request):
         return JsonResponse(
             {
                 'success': False,
-                'message': 'Invalid request.'
+                'message': _('Invalid request.')
             },
             status=400
         )
@@ -1269,7 +1250,7 @@ def report_broken_link(request):
         return JsonResponse(
             {
                 'success': False,
-                'message': 'Movie was not specified.'
+                'message': _('Movie was not specified.')
             },
             status=400
         )
@@ -1279,7 +1260,7 @@ def report_broken_link(request):
         return JsonResponse(
             {
                 'success': False,
-                'message': 'Please describe the problem.'
+                'message': _('Please describe the problem.')
             },
             status=400
         )
@@ -1289,7 +1270,7 @@ def report_broken_link(request):
         return JsonResponse(
             {
                 'success': False,
-                'message': 'Report is too long.'
+                'message': _('Report is too long.')
             },
             status=400
         )
@@ -1320,7 +1301,7 @@ def report_broken_link(request):
     return JsonResponse(
         {
             'success': True,
-            'message': 'Report submitted successfully.'
+            'message': _('Report submitted successfully.')
         }
     )
 
@@ -1343,7 +1324,7 @@ def submit_movie_rating(request):
         return JsonResponse(
             {
                 'success': False,
-                'message': 'Please log in to rate this title.',
+                'message': _('Please log in to rate this title.'),
             },
             status=401,
         )
@@ -1354,7 +1335,7 @@ def submit_movie_rating(request):
         return JsonResponse(
             {
                 'success': False,
-                'message': 'Invalid request.',
+                'message': _('Invalid request.'),
             },
             status=400,
         )
@@ -1366,7 +1347,7 @@ def submit_movie_rating(request):
         return JsonResponse(
             {
                 'success': False,
-                'message': 'Movie was not specified.',
+                'message': _('Movie was not specified.'),
             },
             status=400,
         )
@@ -1381,7 +1362,7 @@ def submit_movie_rating(request):
         return JsonResponse(
             {
                 'success': False,
-                'message': 'Choose a rating from 1 to 10.',
+                'message': _('Choose a rating from 1 to 10.'),
             },
             status=400,
         )
@@ -1392,7 +1373,7 @@ def submit_movie_rating(request):
         return JsonResponse(
             {
                 'success': False,
-                'message': 'Choose a rating from 1 to 10.',
+                'message': _('Choose a rating from 1 to 10.'),
             },
             status=400,
         )
@@ -1416,9 +1397,9 @@ def submit_movie_rating(request):
             'created': created,
             'rating': user_rating.rating,
             'message': (
-                'Your rating has been saved.'
+                _('Your rating has been saved.')
                 if created
-                else 'Your rating has been updated.'
+                else _('Your rating has been updated.')
             ),
         }
     )
@@ -1435,7 +1416,7 @@ def submit_comment(request):
         return JsonResponse(
             {
                 "success": False,
-                "message": "Invalid request.",
+                "message": _("Invalid request."),
             },
             status=400,
         )
@@ -1456,37 +1437,37 @@ def submit_comment(request):
 
     if not movie_id:
         return JsonResponse(
-            {"success": False, "message": "Movie was not specified."},
+            {"success": False, "message": _("Movie was not specified.")},
             status=400,
         )
 
     if not name:
         return JsonResponse(
-            {"success": False, "message": "Please enter your name."},
+            {"success": False, "message": _("Please enter your name.")},
             status=400,
         )
 
     if not email:
         return JsonResponse(
-            {"success": False, "message": "Please enter your email."},
+            {"success": False, "message": _("Please enter your email.")},
             status=400,
         )
 
     if len(name) > 150:
         return JsonResponse(
-            {"success": False, "message": "Name is too long."},
+            {"success": False, "message": _("Name is too long.")},
             status=400,
         )
 
     if len(message) > 5000:
         return JsonResponse(
-            {"success": False, "message": "Comment is too long."},
+            {"success": False, "message": _("Comment is too long.")},
             status=400,
         )
 
     if not message:
         return JsonResponse(
-            {"success": False, "message": "Please write your comment."},
+            {"success": False, "message": _("Please write your comment.")},
             status=400,
         )
 
@@ -1512,8 +1493,8 @@ def submit_comment(request):
         {
             "success": True,
             "message": (
-                "Your comment has been submitted "
-                "and is awaiting moderation."
+                _("Your comment has been submitted "
+                "and is awaiting moderation.")
             ),
         }
     )
