@@ -1,17 +1,31 @@
-{% load static %}
+
+{% load static i18n %}
+
 <!DOCTYPE html>
-<html lang="en">
+{% get_current_language as CURRENT_LANGUAGE %}
+<html lang="{{ CURRENT_LANGUAGE }}" dir="ltr">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
     <meta name="theme-color" content="#080b12">
 
-    <title>{% block title-meta %}My Account | Persian Oxygen{% endblock %}</title>
+    <title>
+        {% block title-meta %}
+            {% trans "My Account" %} | Persian Oxygen
+        {% endblock %}
+    </title>
 
     <link
         rel="stylesheet"
         href="{% static 'blog/vendor/fontawesome-free/css/all.min.css' %}"
     >
+
     <link
         rel="stylesheet"
         href="{% static 'blog/css/account-dashboard.css' %}"
@@ -21,183 +35,64 @@
 </head>
 
 <body>
+
 <div class="account-page">
 
-    <!-- SIDEBAR -->
-    <aside class="account-sidebar">
+    <!-- =====================================================
+         SHARED ACCOUNT SIDEBAR
+         ===================================================== -->
 
-        <div class="sidebar-brand">
-            <a href="{% url 'blog:home' %}">
-                <span class="brand-persian">Persian</span>
-                <span class="brand-oxygen">Oxygen</span>
-            </a>
-        </div>
+    {% include "registration/includes/account_sidebar.html" %}
 
-        <div class="sidebar-user">
-            <div class="user-avatar">
-                {% if request.user.is_authenticated and request.user.profile_photo and request.user.profile_photo.image %}
-                    <img
-                        src="{{ request.user.profile_photo.image.url }}"
-                        alt="{{ request.user.username }}'s profile photo"
-                        class="account-user-avatar-image"
-                    >
-                {% else %}
-                    <i class="fas fa-user"></i>
-                {% endif %}
-            </div>
 
-            <div class="user-info">
-                <span class="user-name">{{ request.user.username }}</span>
-                <span class="user-email">{{ request.user.email }}</span>
-            </div>
-        </div>
+    <!-- =====================================================
+         MAIN CONTENT
+         ===================================================== -->
 
-        <nav class="account-nav" aria-label="Account navigation">
-
-            <div class="nav-section-title">MAIN</div>
-
-            <a class="nav-item" href="{% url 'blog:home' %}">
-                <i class="fas fa-home"></i>
-                <span>Home</span>
-            </a>
-
-            <a class="nav-item" href="{% url 'blog:movies' %}">
-                <i class="fas fa-film"></i>
-                <span>Movies</span>
-            </a>
-
-            <a class="nav-item" href="{% url 'blog:tv_shows' %}">
-                <i class="fas fa-tv"></i>
-                <span>Series</span>
-            </a>
-
-            <a class="nav-item" href="{% url 'blog:home' %}#popular-genres">
-                <i class="fas fa-th-large"></i>
-                <span>Genres</span>
-            </a>
-
-            <a class="nav-item" href="{% url 'blog:search' %}">
-                <i class="fas fa-search"></i>
-                <span>Search</span>
-            </a>
-
-            <div class="nav-section-title">YOUR ACCOUNT</div>
-
-            <a
-                class="nav-item {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}"
-                href="{% url 'account:dashboard' %}"
-            >
-                <i class="fas fa-th-large"></i>
-                <span>Dashboard</span>
-            </a>
-
-            <a class="nav-item" href="{% url 'account:favorites' %}">
-                <i class="fas fa-heart"></i>
-                <span>Favorites</span>
-                <span class="nav-badge">{{ favorite_count|default:0 }}</span>
-            </a>
-
-            <a class="nav-item" href="{% url 'account:watchlist' %}">
-                <i class="fas fa-bookmark"></i>
-                <span>Watchlist</span>
-                <span class="nav-badge">{{ watchlist_count|default:0 }}</span>
-            </a>
-
-            <a class="nav-item" href="{% url 'account:history' %}">
-                <i class="fas fa-history"></i>
-                <span>Watched History</span>
-                <span class="nav-badge">{{ history_count|default:0 }}</span>
-            </a>
-
-            <a class="nav-item" href="{% url 'account:comments' %}">
-                <i class="fas fa-comments"></i>
-                <span>My Comments</span>
-                <span class="nav-badge">{{ comment_count|default:0 }}</span>
-            </a>
-
-            <a class="nav-item" href="{% url 'account:ratings' %}">
-                <i class="fas fa-star"></i>
-                <span>My Ratings</span>
-                <span class="nav-badge">{{ rating_count|default:0 }}</span>
-            </a>
-
-            <div class="nav-section-title">SETTINGS</div>
-
-            <a
-                class="nav-item {% if request.resolver_match.url_name == 'profile' %}active{% endif %}"
-                href="{% url 'account:profile' %}"
-            >
-                <i class="fas fa-user-circle"></i>
-                <span>My Profile</span>
-            </a>
-
-            <a
-                class="nav-item {% if request.resolver_match.url_name == 'membership' %}active{% endif %}"
-                href="{% url 'account:membership' %}"
-            >
-                <i class="fas fa-crown"></i>
-                <span>Membership</span>
-            </a>
-
-            <a
-                class="nav-item {% if request.resolver_match.url_name == 'security' %}active{% endif %}"
-                href="{% url 'account:security' %}"
-            >
-                <i class="fas fa-shield-alt"></i>
-                <span>Security</span>
-            </a>
-
-            <a
-                class="nav-item {% if request.resolver_match.url_name == 'settings' %}active{% endif %}"
-                href="{% url 'account:settings' %}"
-            >
-                <i class="fas fa-cog"></i>
-                <span>Account Settings</span>
-            </a>
-
-        </nav>
-
-        <div class="sidebar-bottom">
-            <form method="post" action="{% url 'logout' %}">
-                {% csrf_token %}
-                <button type="submit" class="nav-item logout-link">
-                    <i class="fas fa-sign-out-alt"></i>
-                    <span>Logout</span>
-                </button>
-            </form>
-        </div>
-
-    </aside>
-
-    <!-- MAIN CONTENT -->
     <main class="account-main">
 
+        <!-- TOPBAR -->
         <header class="account-topbar">
 
             <div class="topbar-heading">
-                <span class="topbar-label">YOUR ACCOUNT</span>
-                <h1>{% block page_heading %}My Account{% endblock %}</h1>
+
+                <span class="topbar-label">
+                    {% trans "YOUR ACCOUNT" %}
+                </span>
+
+                <h1>
+                    {% block page_heading %}
+                        {% trans "My Account" %}
+                    {% endblock %}
+                </h1>
+
             </div>
 
+
+            <!-- TOPBAR ACTIONS -->
             <div class="dashboard-topbar-actions">
 
+                <!-- SEARCH -->
                 <div class="dashboard-search">
+
                     <form
                         id="dashboardSearchForm"
                         action="{% url 'blog:search' %}"
                         method="get"
                         role="search"
                     >
+
                         <i class="fas fa-search dashboard-search-icon"></i>
 
                         <input
                             id="dashboardSearchInput"
                             type="search"
                             name="q"
-                            placeholder="Search movies and series..."
+                            placeholder="{% trans 'Search movies and series...' %}"
                             autocomplete="off"
-                            aria-label="Search movies and series"
+                            aria-label="{% trans 'Search movies and series' %}"
                         >
+
                     </form>
 
                     <div
@@ -205,28 +100,63 @@
                         class="dashboard-search-results"
                         hidden
                     ></div>
+
                 </div>
 
-                <a href="{% url 'blog:home' %}" class="back-home">
+
+                <!-- BACK TO HOME -->
+                <a
+                    href="{% url 'blog:home' %}"
+                    class="back-home"
+                >
+
                     <i class="fas fa-arrow-left"></i>
-                    <span>Back to Home</span>
+
+                    <span>
+                        {% trans "Back to Home" %}
+                    </span>
+
                 </a>
 
             </div>
 
         </header>
 
+
+        <!-- =====================================================
+             PAGE CONTENT
+             ===================================================== -->
+
         {% block account_content %}{% endblock %}
 
+
+        <!-- =====================================================
+             FOOTER
+             ===================================================== -->
+
         <footer class="account-footer">
-            <span>© 2026 Persian Oxygen. All Rights Reserved.</span>
-            <a href="{% url 'blog:home' %}">Visit Website</a>
+
+            <span>
+                {% trans "© 2026 Persian Oxygen. All Rights Reserved." %}
+            </span>
+
+            <a href="{% url 'blog:home' %}">
+                {% trans "Visit Website" %}
+            </a>
+
         </footer>
 
     </main>
+
 </div>
 
+
+<!-- =====================================================
+     JAVASCRIPT
+     ===================================================== -->
+
 <script src="{% static 'blog/js/oxygen-search.js' %}"></script>
+
 <script src="{% static 'blog/js/account-dashboard.js' %}"></script>
 
 {% block extra_js %}{% endblock %}
