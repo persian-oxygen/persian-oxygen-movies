@@ -1,0 +1,1619 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-10-23 02:57-0500\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: fa\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: .\account\forms.py:52 .\templates\registration\login.html:933
+#: .\templates\registration\password_reset_form.html:311
+#: .\templates\registration\register.html:503
+msgid "Email address"
+msgstr "آدرس ایمیل"
+
+#: .\account\forms.py:53 .\templates\registration\login.html:1002
+#: .\templates\registration\register.html:541
+msgid "Password"
+msgstr "رمز عبور"
+
+#: .\account\forms.py:54 .\templates\registration\login.html:1126
+msgid "Remember me"
+msgstr "مرا به خاطر بسپار"
+
+#: .\account\forms.py:72
+msgid "The email or password is incorrect."
+msgstr "ایمیل یا رمز عبور نادرست است."
+
+#: .\account\forms.py:74
+msgid "This account has not yet been activated."
+msgstr "این حساب کاربری هنوز فعال نشده است."
+
+#: .\blog\models.py:51
+msgid "Persian Title"
+msgstr "عنوان فارسی"
+
+#: .\blog\models.py:59
+msgid "English Title"
+msgstr "عنوان انگلیسی"
+
+#: .\blog\models.py:65
+msgid "Slug"
+msgstr ""
+
+#: .\blog\models.py:70
+msgid "Active"
+msgstr "فعال"
+
+#: .\blog\models.py:74
+msgid "Genre"
+msgstr "ژانر"
+
+#: .\blog\models.py:75
+msgid "Genres"
+msgstr "ژانرها"
+
+#: .\blog\models.py:191
+msgid "Movie"
+msgstr "فیلم"
+
+#: .\blog\models.py:192
+msgid "TV Series"
+msgstr "مجموعه تلویزیونی"
+
+#: .\blog\models.py:193
+msgid "Anime"
+msgstr "انیمه"
+
+#: .\blog\models.py:194
+msgid "Animation"
+msgstr "انیمیشن"
+
+#: .\blog\models.py:195
+msgid "TV Show"
+msgstr "برنامه تلویزیونی"
+
+#: .\blog\models.py:196
+msgid "Documentary"
+msgstr "مستند"
+
+#: .\blog\models.py:197
+msgid "Talk Show"
+msgstr "برنامه گفت‌وگومحور"
+
+#: ⁨.\blog\views copy 2.py⁩:510 .\blog\views.py:500
+#: .\templates\blog\home.html:256
+msgid "Trending Movies"
+msgstr "فیلم‌های پرطرفدار"
+
+#: ⁨.\blog\views copy 2.py⁩:511 .\blog\views.py:501
+msgid "Continue Watching"
+msgstr "ادامه تماشا"
+
+#: ⁨.\blog\views copy 2.py⁩:512 .\blog\views.py:502
+#: .\templates\blog\home.html:354
+msgid "New Release TV Shows"
+msgstr "سریال‌های تازه منتشرشده"
+
+#: ⁨.\blog\views copy 2.py⁩:513 .\blog\views.py:503
+#: .\templates\blog\home.html:520
+msgid "Award-Winning Films"
+msgstr "فیلم‌های برنده جایزه"
+
+#: ⁨.\blog\views copy 2.py⁩:518 .\blog\views.py:508
+#: .\templates\blog\about_contact.html:104
+#: .\templates\blog\partials\category_navbar.html:32
+msgid "Movies"
+msgstr "فیلم‌ها"
+
+#: .\blog\views.py:1141 .\blog\views.py:1446
+msgid "Please enter your name."
+msgstr "لطفاً نام خود را وارد کنید."
+
+#: .\blog\views.py:1150 .\blog\views.py:1452
+msgid "Please enter your email."
+msgstr "لطفاً ایمیل خود را وارد کنید."
+
+#: .\blog\views.py:1159
+#, fuzzy
+#| msgid "Write your message here..."
+msgid "Please write your message."
+msgstr "پیام خود را اینجا بنویسید..."
+
+#: .\blog\views.py:1168 .\blog\views.py:1458
+msgid "Name is too long."
+msgstr "نام بیش از حد طولانی است."
+
+#: .\blog\views.py:1177
+msgid "Subject is too long."
+msgstr "موضوع بیش از حد طولانی است."
+
+#: .\blog\views.py:1186
+msgid "Message is too long."
+msgstr "پیام بیش از حد طولانی است."
+
+#: .\blog\views.py:1216
+#, fuzzy
+#| msgid "Your reaction has been updated successfully"
+msgid "Your message has been sent successfully."
+msgstr "واکنش شما با موفقیت به‌روزرسانی شد"
+
+#: .\blog\views.py:1239 .\blog\views.py:1338 .\blog\views.py:1419
+msgid "Invalid request."
+msgstr "درخواست نامعتبر."
+
+#: .\blog\views.py:1253 .\blog\views.py:1350 .\blog\views.py:1440
+msgid "Movie was not specified."
+msgstr "فیلم مشخص نشده بود."
+
+#: .\blog\views.py:1263
+#, fuzzy
+#| msgid "Report website problems."
+msgid "Please describe the problem."
+msgstr "مشکلات وب‌سایت را گزارش دهید."
+
+#: .\blog\views.py:1273
+msgid "Report is too long."
+msgstr "گزارش بیش از حد طولانی است."
+
+#: .\blog\views.py:1304
+#, fuzzy
+#| msgid "Your reaction has been updated successfully"
+msgid "Report submitted successfully."
+msgstr "واکنش شما با موفقیت به‌روزرسانی شد"
+
+#: .\blog\views.py:1327
+msgid "Please log in to rate this title."
+msgstr "لطفاً برای امتیاز دادن به این عنوان، وارد شوید."
+
+#: .\blog\views.py:1365 .\blog\views.py:1376
+msgid "Choose a rating from 1 to 10."
+msgstr "امتیازی از ۱ تا ۱۰ انتخاب کنید."
+
+#: .\blog\views.py:1400
+#, fuzzy
+#| msgid "Your reaction has been updated successfully"
+msgid "Your rating has been saved."
+msgstr "واکنش شما با موفقیت به‌روزرسانی شد"
+
+#: .\blog\views.py:1402
+#, fuzzy
+#| msgid "Your reaction has been updated successfully"
+msgid "Your rating has been updated."
+msgstr "واکنش شما با موفقیت به‌روزرسانی شد"
+
+#: .\blog\views.py:1464
+msgid "Comment is too long."
+msgstr "نظر بیش از حد طولانی است."
+
+#: .\blog\views.py:1470
+msgid "Please write your comment."
+msgstr "لطفاً نظر خود را بنویسید."
+
+#: .\blog\views.py:1496
+msgid "Your comment has been submitted and is awaiting moderation."
+msgstr "دیدگاه شما ثبت شده و در انتظار بررسی است."
+
+#: .\comment\managers\flags.py:21
+msgid "Spam | Exists only to promote a service"
+msgstr "هرزنامه (اسپم) | صرفاً با هدف تبلیغ یک خدمت وجود دارد"
+
+#: .\comment\managers\flags.py:22
+msgid "Abusive | Intended at promoting hatred"
+msgstr "توهین‌آمیز | با هدف ترویج نفرت"
+
+#: .\comment\managers\flags.py:24
+msgid "Something else"
+msgstr "چیز دیگر"
+
+#: .\comment\managers\flags.py:35
+#, python-format
+msgid "%(reason)s is an invalid reason"
+msgstr "%(reason)s دلیل نامعتبری است"
+
+#: .\comment\managers\flags.py:56
+msgid "Please supply some information as the reason for flagging"
+msgstr "لطفاً اطلاعاتی را به عنوان دلیلِ علامت‌گذاری (گزارش‌دهی) ارائه دهید."
+
+#: .\comment\managers\flags.py:64
+#, python-format
+msgid "This comment is already flagged by this user (%(user)s)"
+msgstr "این دیدگاه پیش‌تر توسط این کاربر (%(user)s) نشان‌گذاری شده است."
+
+#: .\comment\managers\flags.py:76
+#, python-format
+msgid "This comment was not flagged by this user (%(user)s)"
+msgstr "این دیدگاه توسط این کاربر (%(user)s) نشان‌گذاری نشده است."
+
+#: .\comment\managers\reactions.py:25
+#, python-format
+msgid "%(reaction)s is an invalid reaction"
+msgstr "%(reaction)s یک واکنش نامعتبر است"
+
+#: .\comment\models\flags.py:66 .\comment\models\flags.py:79
+#, python-format
+msgid "%(state)s is an invalid state"
+msgstr "%(state)s یک وضعیت نامعتبر است"
+
+#: .\comment\templates\comment\comments\comment_content.html:19
+msgid "Edited"
+msgstr "ویرایش‌شده"
+
+#: .\comment\templates\comment\comments\comment_content.html:19
+#, python-format
+msgid "Edited: %(edited_time)s ago"
+msgstr "ویرایش شده: %(edited_time)s قبل"
+
+#: .\comment\templates\comment\comments\comment_content.html:21
+msgid "Posted"
+msgstr "منتشر شد"
+
+#: .\comment\templates\comment\comments\comment_content.html:21
+#, fuzzy, python-format
+#| msgid "%(posted_time)s"
+msgid "%(posted_time)s Before"
+msgstr "%(post_time)s قبل از"
+
+#: .\comment\templates\comment\flags\flag_modal.html:7
+msgid "Please select a reason for flagging"
+msgstr "لطفاً دلیلی برای گزارش کردن انتخاب کنید"
+
+#: .\comment\templates\comment\flags\flag_modal.html:8
+msgid "Close"
+msgstr "بستن"
+
+#: .\comment\templates\comment\flags\flag_modal.html:24
+#: .\comment\templates\comment\flags\flags.html:9
+msgid "Flag"
+msgstr "پرچم"
+
+#: .\comment\templates\comment\reactions\reactions.html:5
+msgid "like"
+msgstr "لایک"
+
+#: .\comment\templates\comment\reactions\reactions.html:16
+msgid "dislike"
+msgstr "دوست نداشتن"
+
+#: .\comment\views\flags.py:18
+msgid "Flagging system must be enabled"
+msgstr "سیستم نشان‌گذاری باید فعال باشد"
+
+#: .\comment\views\flags.py:21 .\comment\views\reactions.py:19
+msgid "Only AJAX request are allowed"
+msgstr "فقط درخواست‌های AJAX مجاز هستند"
+
+#: .\comment\views\flags.py:36
+msgid "Comment flagged"
+msgstr "دیدگاه نشان‌گذاری شد"
+
+#: .\comment\views\flags.py:39
+msgid "Comment flag removed"
+msgstr "پرچم‌گذاری نظر حذف شد"
+
+#: .\comment\views\reactions.py:33
+msgid "Your reaction has been updated successfully"
+msgstr "واکنش شما با موفقیت به‌روزرسانی شد"
+
+#: .\templates\blog\about_contact.html:22
+#: .\templates\blog\about_contact.html:111
+#: .\templates\blog\about_contact.html:200
+#: .\templates\blog\partials\category_navbar.html:41
+msgid "About Us & Contact"
+msgstr "درباره ما و تماس با ما"
+
+#: .\templates\blog\about_contact.html:90 .\templates\blog\home.html:8
+#: .\templates\blog\partials\category_navbar.html:14
+msgid "Home"
+msgstr "خانه"
+
+#: .\templates\blog\about_contact.html:97
+#: .\templates\blog\partials\category_navbar.html:23
+#: .\templates\blog\tv_shows.html:7 .\templates\blog\tv_shows.html:187
+msgid "TV Shows"
+msgstr "سریال‌ها"
+
+#: .\templates\blog\about_contact.html:118 .\templates\blog\home.html:94
+#: ⁨.\templates\blog\movie_detail copy.html⁩:122
+#: .\templates\blog\movie_detail.html:122
+msgid "My List"
+msgstr "فهرست من"
+
+#: .\templates\blog\about_contact.html:167
+#: .\templates\blog\about_contact.html:168
+msgid "Account"
+msgstr "حساب کاربری"
+
+#: .\templates\blog\about_contact.html:204
+msgid "Your Home for Movies & Series"
+msgstr "خانه شما برای فیلم‌ها و سریال‌ها"
+
+#: .\templates\blog\about_contact.html:208
+msgid ""
+"Discover movies, TV shows, series and unforgettable stories in one place. "
+"Persian Oxygen is designed to make discovering and enjoying your favorite "
+"content simple and enjoyable."
+msgstr ""
+"فیلم‌ها، سریال‌ها و داستان‌های فراموش‌نشدنی را در یک مکان کشف کنید. پرشین اکسیژن "
+"طراحی شده تا پیدا کردن و لذت بردن از محتوای محبوبتان ساده و دلپذیر باشد."
+
+#: .\templates\blog\about_contact.html:230
+msgid "GET IN TOUCH"
+msgstr "ارتباط با ما"
+
+#: .\templates\blog\about_contact.html:234
+msgid "Contact Persian Oxygen"
+msgstr "تماس با پرشین اکسیژن"
+
+#: .\templates\blog\about_contact.html:238
+msgid "Have a question, suggestion, or need help? We're here to hear from you."
+msgstr ""
+"پرسش یا پیشنهادی دارید یا به کمک نیاز دارید؟ خوشحال می‌شویم پیام شما را "
+"دریافت کنیم."
+
+#: .\templates\blog\about_contact.html:257
+msgid "EMAIL"
+msgstr "ایمیل"
+
+#: .\templates\blog\about_contact.html:261
+msgid "Email Us"
+msgstr "برای ما ایمیل بفرستید"
+
+#: .\templates\blog\about_contact.html:283
+msgid "SUPPORT"
+msgstr "پشتیبانی"
+
+#: .\templates\blog\about_contact.html:287
+msgid "Customer Support"
+msgstr "پشتیبانی مشتریان"
+
+#: .\templates\blog\about_contact.html:291
+msgid "Need help with the website? Contact our support team."
+msgstr ""
+"برای استفاده از وب‌سایت به کمک نیاز دارید؟ با تیم پشتیبانی ما تماس بگیرید."
+
+#: .\templates\blog\about_contact.html:309
+msgid "SOCIAL"
+msgstr "شبکه‌های اجتماعی"
+
+#: .\templates\blog\about_contact.html:313
+msgid "Follow Us"
+msgstr "ما را دنبال کنید"
+
+#: .\templates\blog\about_contact.html:317
+msgid "Stay connected with Persian Oxygen and discover new updates."
+msgstr "با پرشین اکسیژن همراه باشید و از تازه‌ترین به‌روزرسانی‌ها باخبر شوید."
+
+#: .\templates\blog\about_contact.html:349
+msgid "AVAILABILITY"
+msgstr "ساعات پاسخ‌گویی"
+
+#: .\templates\blog\about_contact.html:353
+msgid "Working Hours"
+msgstr "ساعات کاری"
+
+#: .\templates\blog\about_contact.html:357
+msgid "Our support team is available during the following hours."
+msgstr "تیم پشتیبانی ما در ساعات زیر پاسخ‌گوی شماست."
+
+#: .\templates\blog\about_contact.html:368
+msgid "Monday"
+msgstr "دوشنبه"
+
+#: .\templates\blog\about_contact.html:381
+msgid "Tuesday"
+msgstr "سه‌شنبه"
+
+#: .\templates\blog\about_contact.html:394
+msgid "Wednesday"
+msgstr "چهارشنبه"
+
+#: .\templates\blog\about_contact.html:407
+msgid "Thursday"
+msgstr "پنجشنبه"
+
+#: .\templates\blog\about_contact.html:420
+msgid "Friday"
+msgstr "جمعه"
+
+#: .\templates\blog\about_contact.html:433
+msgid "Saturday"
+msgstr "شنبه"
+
+#: .\templates\blog\about_contact.html:446
+msgid "Sunday"
+msgstr "یکشنبه"
+
+#: .\templates\blog\about_contact.html:450
+msgid "Closed"
+msgstr "تعطیل"
+
+#: .\templates\blog\about_contact.html:467
+msgid "LOCATION"
+msgstr "موقعیت مکانی"
+
+#: .\templates\blog\about_contact.html:471
+msgid "Find Us"
+msgstr "ما را پیدا کنید"
+
+#: .\templates\blog\about_contact.html:475
+msgid "Persian Oxygen is an online movie and series platform."
+msgstr "پرشین اکسیژن یک پلتفرم آنلاین فیلم و سریال است."
+
+#: .\templates\blog\about_contact.html:517
+msgid "SEND US A MESSAGE"
+msgstr "به ما پیام دهید"
+
+#: .\templates\blog\about_contact.html:521
+msgid "We'd Love to Hear From You"
+msgstr "خوشحال می‌شویم از شما بشنویم"
+
+#: .\templates\blog\about_contact.html:525
+msgid ""
+"Whether you have a question about Persian Oxygen, want to report an issue, "
+"or simply want to share your feedback, feel free to send us a message."
+msgstr ""
+"اگر درباره پرشین اکسیژن پرسشی دارید، می‌خواهید مشکلی را گزارش کنید یا نظرتان "
+"را با ما در میان بگذارید، برایمان پیام بفرستید."
+
+#: .\templates\blog\about_contact.html:533
+msgid "Questions and suggestions are welcome."
+msgstr "از پرسش‌ها و پیشنهادهای شما استقبال می‌کنیم."
+
+#: .\templates\blog\about_contact.html:540
+msgid "Report website problems."
+msgstr "مشکلات وب‌سایت را گزارش دهید."
+
+#: .\templates\blog\about_contact.html:547
+msgid "Share your feedback with us."
+msgstr "نظرات و پیشنهادهای خود را با ما در میان بگذارید."
+
+#: .\templates\blog\about_contact.html:584
+msgid "Name"
+msgstr "نام"
+
+#: .\templates\blog\about_contact.html:591
+msgid "Your name"
+msgstr "نام شما"
+
+#: .\templates\blog\about_contact.html:601
+msgid "Email"
+msgstr "ایمیل"
+
+#: .\templates\blog\about_contact.html:608
+msgid "Your email address"
+msgstr "آدرس ایمیل شما"
+
+#: .\templates\blog\about_contact.html:618
+msgid "Subject"
+msgstr "موضوع"
+
+#: .\templates\blog\about_contact.html:625
+msgid "What is your message about?"
+msgstr "موضوع پیام شما چیست؟"
+
+#: .\templates\blog\about_contact.html:634
+#: .\templates\registration\password_change_done.html:16
+msgid "Message"
+msgstr "پیام"
+
+#: .\templates\blog\about_contact.html:641
+msgid "Write your message here..."
+msgstr "پیام خود را اینجا بنویسید..."
+
+#: .\templates\blog\about_contact.html:653
+msgid "Send Message"
+msgstr "ارسال پیام"
+
+#: .\templates\blog\about_contact.html:683
+msgid "FOLLOW US"
+msgstr "ما را دنبال کنید"
+
+#: .\templates\blog\about_contact.html:687
+msgid "Stay Connected"
+msgstr "با ما در ارتباط باشید"
+
+#: .\templates\blog\about_contact.html:691
+msgid ""
+"Follow Persian Oxygen for the latest updates, releases and announcements."
+msgstr ""
+"برای اطلاع از تازه‌ترین به‌روزرسانی‌ها، آثار جدید و اطلاعیه‌ها پرشین اکسیژن را "
+"دنبال کنید."
+
+#: .\templates\blog\about_contact.html:782
+msgid ""
+"Your destination for discovering movies, TV shows and unforgettable stories."
+msgstr "مقصد شما برای کشف فیلم‌ها، سریال‌ها و داستان‌های فراموش‌نشدنی."
+
+#: .\templates\blog\about_contact.html:810
+msgid "Explore"
+msgstr "کاوش"
+
+#: .\templates\blog\about_contact.html:837
+msgid "Contact"
+msgstr "تماس"
+
+#: .\templates\blog\about_contact.html:852
+msgid "Online Movie & Series Platform"
+msgstr "پلتفرم آنلاین فیلم و سریال"
+
+#: .\templates\blog\about_contact.html:867
+msgid "© 2026 Persian Oxygen. All rights reserved."
+msgstr "© ۲۰۲۶ پرشین اکسیژن. تمامی حقوق محفوظ است."
+
+#: .\templates\blog\about_contact.html:871
+msgid "Movies • Series • Entertainment"
+msgstr "فیلم‌ها • سریال‌ها • سرگرمی"
+
+#: .\templates\blog\about_contact.html:917
+msgid "Sign in to create your personal list of favorite movies and TV shows."
+msgstr ""
+"برای ایجاد فهرست شخصی فیلم‌ها و سریال‌های محبوبتان وارد حساب کاربری شوید."
+
+#: .\templates\blog\about_contact.html:925
+msgid "Sign In"
+msgstr "ورود به حساب"
+
+#: .\templates\blog\home.html:87
+msgid "Play Now"
+msgstr "اکنون تماشا کنید"
+
+#: .\templates\blog\home.html:335
+#, fuzzy
+#| msgid "No matching movies found."
+msgid "No trending movies found."
+msgstr "فیلمی مطابق جست‌وجوی شما پیدا نشد."
+
+#: .\templates\blog\home.html:433
+#, fuzzy
+#| msgid "No matching movies found."
+msgid "No TV shows found."
+msgstr "فیلمی مطابق جست‌وجوی شما پیدا نشد."
+
+#: .\templates\blog\home.html:453
+msgid "Popular Genres"
+msgstr "ژانرهای محبوب"
+
+#: .\templates\blog\home.html:495
+#, fuzzy
+#| msgid "No matching movies found."
+msgid "No genres found."
+msgstr "فیلمی مطابق جست‌وجوی شما پیدا نشد."
+
+#: .\templates\blog\home.html:599
+#, fuzzy
+#| msgid "No matching movies found."
+msgid "No award-winning films found."
+msgstr "فیلمی مطابق جست‌وجوی شما پیدا نشد."
+
+#: ⁨.\templates\blog\movie_detail copy.html⁩:108
+#: .\templates\blog\movie_detail.html:108
+#, fuzzy
+#| msgid "Play Now"
+msgid "Play"
+msgstr "اکنون تماشا کنید"
+
+#: ⁨.\templates\blog\movie_detail copy.html⁩:169
+#: .\templates\blog\movie_detail.html:169
+msgid "Add to favorites"
+msgstr "افزودن به علاقه‌مندی‌ها"
+
+#: ⁨.\templates\blog\movie_detail copy.html⁩:239
+#: ⁨.\templates\blog\movie_detail copy.html⁩:243
+#: .\templates\blog\movie_detail.html:239
+#: .\templates\blog\movie_detail.html:243
+msgid "Title:"
+msgstr "عنوان:"
+
+#: ⁨.\templates\blog\movie_detail copy.html⁩:255
+#: .\templates\blog\movie_detail.html:255
+msgid "Casts:"
+msgstr "بازیگران:"
+
+#: ⁨.\templates\blog\movie_detail copy.html⁩:285
+#: .\templates\blog\movie_detail.html:285
+msgid "Creator:"
+msgstr "سازنده:"
+
+#: ⁨.\templates\blog\movie_detail copy.html⁩:315
+#: .\templates\blog\movie_detail.html:315
+msgid "Director:"
+msgstr "کارگردان:"
+
+#: ⁨.\templates\blog\movie_detail copy.html⁩:345
+#: .\templates\blog\movie_detail.html:345
+#, fuzzy
+#| msgid "Genre"
+msgid "Genre:"
+msgstr "ژانر"
+
+#: ⁨.\templates\blog\movie_detail copy.html⁩:425
+#: .\templates\blog\movie_detail.html:425
+msgid "OUT OF 100"
+msgstr "از ۱۰۰"
+
+#: ⁨.\templates\blog\movie_detail copy.html⁩:501
+#: .\templates\blog\movie_detail.html:501
+msgid "Film Information"
+msgstr "اطلاعات فیلم"
+
+#: ⁨.\templates\blog\movie_detail copy.html⁩:510
+#: ⁨.\templates\blog\movie_detail copy.html⁩:1259
+#: .\templates\blog\movie_detail.html:510
+#: .\templates\blog\movie_detail.html:1259
+msgid "Download Box"
+msgstr "بخش دانلود"
+
+#: ⁨.\templates\blog\movie_detail copy.html⁩:519
+#: .\templates\blog\movie_detail.html:519
+#, fuzzy
+#| msgid "Comment flagged"
+msgid "Comments"
+msgstr "دیدگاه نشان‌گذاری شد"
+
+#: ⁨.\templates\blog\movie_detail copy.html⁩:553
+#: .\templates\blog\movie_detail.html:553
+msgid "Description"
+msgstr "توضیحات"
+
+#: ⁨.\templates\blog\movie_detail copy.html⁩:614
+#: .\templates\blog\movie_detail.html:614
+msgid "Year of Publication"
+msgstr "سال انتشار"
+
+#: ⁨.\templates\blog\movie_detail copy.html⁩:654
+#: .\templates\blog\movie_detail.html:654
+#, fuzzy
+#| msgid "Update Rating"
+msgid "Age Rating"
+msgstr "به‌روزرسانی امتیاز"
+
+#: ⁨.\templates\blog\movie_detail copy.html⁩:696
+#: .\templates\blog\movie_detail.html:696
+msgid "Duration"
+msgstr "مدت زمان"
+
+#: ⁨.\templates\blog\movie_detail copy.html⁩:746
+#: .\templates\blog\movie_detail.html:746
+msgid "Country"
+msgstr "کشور"
+
+#: ⁨.\templates\blog\movie_detail copy.html⁩:753
+msgid "{{ movie.get_country_display }}"
+msgstr "{{ movie.get_country_display }}"
+
+#: ⁨.\templates\blog\movie_detail copy.html⁩:789
+#: .\templates\blog\movie_detail.html:789
+msgid "Language"
+msgstr "زبان"
+
+#: ⁨.\templates\blog\movie_detail copy.html⁩:796
+msgid "{{ movie.get_language_display }}"
+msgstr "{{ movie.get_language_display }}"
+
+#: ⁨.\templates\blog\movie_detail copy.html⁩:834
+#: .\templates\blog\movie_detail.html:834
+msgid "Network"
+msgstr "شبکه"
+
+#: ⁨.\templates\blog\movie_detail copy.html⁩:841
+msgid "{{ movie.network }}"
+msgstr "{{ فیلم.شبکه }}"
+
+#: ⁨.\templates\blog\movie_detail copy.html⁩:882
+#: .\templates\blog\movie_detail.html:882
+msgid "Next Episode"
+msgstr "قسمت بعدی"
+
+#: ⁨.\templates\blog\movie_detail copy.html⁩:931
+#: .\templates\blog\movie_detail.html:931
+msgid "End"
+msgstr "پایان"
+
+#: ⁨.\templates\blog\movie_detail copy.html⁩:938
+#, fuzzy
+#| msgid "{{ movie.end_date|date:}}"
+msgid "{{ movie.end_date|date:}}"
+msgstr "{{ movie.end_date|تاریخ:}}"
+
+#: ⁨.\templates\blog\movie_detail copy.html⁩:980
+#: .\templates\blog\movie_detail.html:980
+msgid "Airing"
+msgstr "پخش"
+
+#: ⁨.\templates\blog\movie_detail copy.html⁩:987
+#, fuzzy
+#| msgid "{{ movie.airing|date:}}"
+msgid "{{ movie.airing|date:}}"
+msgstr "{{ تاریخ پخش فیلم: }}"
+
+#: ⁨.\templates\blog\movie_detail copy.html⁩:1022
+#: .\templates\blog\movie_detail.html:1022
+msgid "Status"
+msgstr "وضعیت"
+
+#: ⁨.\templates\blog\movie_detail copy.html⁩:1029
+msgid "{{ movie.get_status_display }}"
+msgstr "{{ movie.get_status_display }}"
+
+#: ⁨.\templates\blog\movie_detail copy.html⁩:1049
+#: .\templates\blog\movie_detail.html:1049
+#, fuzzy
+#| msgid "Casts:"
+msgid "Cast"
+msgstr "بازیگران:"
+
+#: ⁨.\templates\blog\movie_detail copy.html⁩:1081
+msgid "{{ cast.character_name }}"
+msgstr "{{ نام_کاراکتر_را_نوشتن }}"
+
+#: ⁨.\templates\blog\movie_detail copy.html⁩:1088
+msgid "{{ cast.actor_name }}"
+msgstr "{{ نام بازیگر.actor_name }}"
+
+#: ⁨.\templates\blog\movie_detail copy.html⁩:1115
+#: ⁨.\templates\blog\movie_detail copy.html⁩:1147
+#: .\templates\blog\movie_detail.html:1115
+#: .\templates\blog\movie_detail.html:1147
+msgid "Creator"
+msgstr "سازنده"
+
+#: ⁨.\templates\blog\movie_detail copy.html⁩:1154
+msgid "{{ creator.name }}"
+msgstr "{{ نام خالق }}"
+
+#: ⁨.\templates\blog\movie_detail copy.html⁩:1181
+#: ⁨.\templates\blog\movie_detail copy.html⁩:1213
+#: .\templates\blog\movie_detail.html:1181
+#: .\templates\blog\movie_detail.html:1213
+msgid "Director"
+msgstr "کارگردان"
+
+#: ⁨.\templates\blog\movie_detail copy.html⁩:1220
+msgid "{{ director.name }}"
+msgstr "{{ نام مدیر }}"
+
+#: ⁨.\templates\blog\movie_detail copy.html⁩:1282
+#: .\templates\blog\movie_detail.html:1282
+msgid "Online streaming 1 is only available with the Chrome browser."
+msgstr "پخش آنلاین ۱ تنها با مرورگر کروم در دسترس است."
+
+#: ⁨.\templates\blog\movie_detail copy.html⁩:1298
+#: .\templates\blog\movie_detail.html:1298
+msgid "Online streaming 2 is available after installing KMPlayer."
+msgstr "پخش آنلاین ۲ پس از نصب KMPlayer در دسترس است."
+
+#: ⁨.\templates\blog\movie_detail copy.html⁩:1314
+#: .\templates\blog\movie_detail.html:1314
+msgid ""
+"If you encounter a 503 error while downloading, please turn off your VPN."
+msgstr "اگر هنگام دانلود با خطای ۵۰۳ مواجه شدید، لطفاً VPN خود را خاموش کنید."
+
+#: ⁨.\templates\blog\movie_detail copy.html⁩:1371
+#: .\templates\blog\movie_detail.html:1371
+msgid "Share"
+msgstr "اشتراک‌گذاری"
+
+#: ⁨.\templates\blog\movie_detail copy.html⁩:1416
+#: ⁨.\templates\blog\movie_detail copy.html⁩:2025
+#: .\templates\blog\movie_detail.html:1416
+#: .\templates\blog\movie_detail.html:2025
+msgid "Report Broken Link"
+msgstr "گزارش لینک خراب"
+
+#: ⁨.\templates\blog\movie_detail copy.html⁩:1461
+#: .\templates\blog\movie_detail.html:1461
+msgid "Download links for the movie or series are available below."
+msgstr "لینک‌های دانلود فیلم یا سریال در ادامه آمده‌اند."
+
+#: ⁨.\templates\blog\movie_detail copy.html⁩:1493
+#: .\templates\blog\movie_detail.html:1493
+msgid "Quality:"
+msgstr "کیفیت:"
+
+#: ⁨.\templates\blog\movie_detail copy.html⁩:1508
+#: .\templates\blog\movie_detail.html:1508
+msgid "Source:"
+msgstr "منبع:"
+
+#: ⁨.\templates\blog\movie_detail copy.html⁩:1512
+msgid "{{ download.get_source_display }}"
+msgstr "{{ دانلود.دریافت_منبع_نمایش }}"
+
+#: ⁨.\templates\blog\movie_detail copy.html⁩:1523
+#: .\templates\blog\movie_detail.html:1523
+msgid "Encoder:"
+msgstr "رمزگذار:"
+
+#: ⁨.\templates\blog\movie_detail copy.html⁩:1527
+msgid "{{ download.get_encoder_display }}"
+msgstr "{{ دانلود.دریافت_رمزگشای_نمایش }}"
+
+#: ⁨.\templates\blog\movie_detail copy.html⁩:1558
+#: ⁨.\templates\blog\movie_detail copy.html⁩:1568
+#: .\templates\blog\movie_detail.html:1558
+#: .\templates\blog\movie_detail.html:1568
+#, fuzzy
+#| msgid "Download Box"
+msgid "Download Directly"
+msgstr "بخش دانلود"
+
+#: ⁨.\templates\blog\movie_detail copy.html⁩:1587
+#: ⁨.\templates\blog\movie_detail copy.html⁩:1598
+#: .\templates\blog\movie_detail.html:1587
+#: .\templates\blog\movie_detail.html:1598
+msgid "Watch Online"
+msgstr "تماشای آنلاین"
+
+#: ⁨.\templates\blog\movie_detail copy.html⁩:1617
+#: .\templates\blog\movie_detail.html:1617
+msgid "No download links are currently available."
+msgstr "در حال حاضر هیچ لینک دانلودی در دسترس نیست."
+
+#: ⁨.\templates\blog\movie_detail copy.html⁩:1642
+#: .\templates\blog\movie_detail.html:1642
+msgid "User Reviews"
+msgstr "نظرات کاربران"
+
+#: ⁨.\templates\blog\movie_detail copy.html⁩:1648
+#: .\templates\blog\movie_detail.html:1648
+msgid "{{ approved_comments_count }} Comments"
+msgstr "{{ approved_comments_count }} دیدگاه"
+
+#: ⁨.\templates\blog\movie_detail copy.html⁩:1671
+#: .\templates\blog\movie_detail.html:1671
+msgid "YOUR OPINION MATTERS"
+msgstr "نظر شما مهم است"
+
+#: ⁨.\templates\blog\movie_detail copy.html⁩:1675
+#: .\templates\blog\movie_detail.html:1675
+msgid "Rate This Title"
+msgstr "به این عنوان امتیاز دهید"
+
+#: ⁨.\templates\blog\movie_detail copy.html⁩:1679
+#: .\templates\blog\movie_detail.html:1679
+msgid "Share your personal rating for this movie or series."
+msgstr "امتیاز شخصی خود را برای این فیلم یا سریال ثبت کنید."
+
+#: ⁨.\templates\blog\movie_detail copy.html⁩:1715
+#: .\templates\blog\movie_detail.html:1715
+msgid "Choose your score"
+msgstr "امتیاز خود را انتخاب کنید"
+
+#: ⁨.\templates\blog\movie_detail copy.html⁩:1743
+#: .\templates\blog\movie_detail.html:1743
+msgid "{{ value }}"
+msgstr "{{ مقدار }}"
+
+#: ⁨.\templates\blog\movie_detail copy.html⁩:1764
+#: .\templates\blog\movie_detail.html:1764
+msgid "Your current rating is"
+msgstr "امتیاز فعلی شما"
+
+#: ⁨.\templates\blog\movie_detail copy.html⁩:1766
+#: .\templates\blog\movie_detail.html:1766
+msgid "You can change it anytime."
+msgstr "هر زمان که بخواهید می‌توانید آن را تغییر دهید."
+
+#: ⁨.\templates\blog\movie_detail copy.html⁩:1768
+#: .\templates\blog\movie_detail.html:1768
+#, fuzzy
+#| msgid "Choose a rating from 1 to 10."
+msgid "Select a score from 1 to 10."
+msgstr "امتیازی از ۱ تا ۱۰ انتخاب کنید."
+
+#: ⁨.\templates\blog\movie_detail copy.html⁩:1778
+#: .\templates\blog\movie_detail.html:1778
+msgid "Update Rating"
+msgstr "به‌روزرسانی امتیاز"
+
+#: ⁨.\templates\blog\movie_detail copy.html⁩:1780
+#: .\templates\blog\movie_detail.html:1780
+msgid "Submit Rating"
+msgstr "ثبت امتیاز"
+
+#: ⁨.\templates\blog\movie_detail copy.html⁩:1793
+#: .\templates\blog\movie_detail.html:1793
+msgid "Log in to share your personal rating."
+msgstr "برای ثبت امتیاز شخصی خود، وارد شوید."
+
+#: ⁨.\templates\blog\movie_detail copy.html⁩:1800
+#: .\templates\blog\movie_detail.html:1800
+msgid "Log In"
+msgstr "ورود"
+
+#: ⁨.\templates\blog\movie_detail copy.html⁩:1823
+msgid "{{ comment.name }}"
+msgstr "{{ نظر.نام }}"
+
+#: ⁨.\templates\blog\movie_detail copy.html⁩:1827
+#, fuzzy
+#| msgid "{{ comment.posted|date:}}"
+msgid "{{ comment.posted|date:}}"
+msgstr "{{ نظر.ارسال شده|تاریخ:}}"
+
+#: ⁨.\templates\blog\movie_detail copy.html⁩:1848
+#: .\templates\blog\movie_detail.html:1848
+msgid "CONTAINS SPOILER"
+msgstr "حاوی افشای داستان (اسپویلر)"
+
+#: ⁨.\templates\blog\movie_detail copy.html⁩:1855
+#, fuzzy
+#| msgid "{{ comment.name }}"
+msgid "{{ comment.content }}"
+msgstr "{{ نظر.نام }}"
+
+#: ⁨.\templates\blog\movie_detail copy.html⁩:1864
+#: .\templates\blog\movie_detail.html:1864
+msgid "No comments yet."
+msgstr "هنوز نظری وجود ندارد."
+
+#: ⁨.\templates\blog\movie_detail copy.html⁩:1885
+#: .\templates\blog\movie_detail.html:1885
+msgid "Write Your Comment"
+msgstr "نظر خود را بنویسید"
+
+#: ⁨.\templates\blog\movie_detail copy.html⁩:1948
+#: .\templates\blog\movie_detail.html:1948
+msgid "Contains Spoiler"
+msgstr "حاوی اسپویلر"
+
+#: ⁨.\templates\blog\movie_detail copy.html⁩:1980
+#: .\templates\blog\movie_detail.html:1980
+msgid "Submit Comment"
+msgstr "ارسال نظر"
+
+#: ⁨.\templates\blog\movie_detail copy.html⁩:2067
+#: .\templates\blog\movie_detail.html:2067
+msgid "Cancel"
+msgstr "لغو"
+
+#: ⁨.\templates\blog\movie_detail copy.html⁩:2076
+#: .\templates\blog\movie_detail.html:2076
+msgid "Submit Report"
+msgstr "ارسال گزارش"
+
+#: .\templates\blog\movies.html:143 .\templates\blog\movies.html:154
+msgid "Watch Now"
+msgstr "هم‌اکنون تماشا کنید"
+
+#: .\templates\blog\movies.html:165
+msgid "Play Trailer"
+msgstr "پخش پیش‌نمایش"
+
+#: .\templates\blog\movies.html:202
+msgid "Recommended for you"
+msgstr "پیشنهادشده برای شما"
+
+#: .\templates\blog\partials\category_navbar.html:70
+#: .\templates\blog\partials\category_navbar.html:82
+msgid "Search"
+msgstr "جست‌وجو"
+
+#: .\templates\blog\partials\category_navbar.html:73
+msgid "Search movies"
+msgstr "جست و جوی فیلم"
+
+#: .\templates\blog\partials\category_navbar.html:105
+msgid "Searching..."
+msgstr "در حال جست‌وجو..."
+
+#: .\templates\blog\partials\category_navbar.html:124
+msgid "No matching movies found."
+msgstr "فیلمی مطابق جست‌وجوی شما پیدا نشد."
+
+#: .\templates\blog\partials\category_navbar.html:144
+#: .\templates\blog\partials\category_navbar.html:174
+msgid "Notifications"
+msgstr "اعلان‌ها"
+
+#: .\templates\blog\partials\category_navbar.html:181
+#, python-format
+msgid ""
+"\n"
+"                %(count)s notification\n"
+"              "
+msgid_plural ""
+"\n"
+"                %(count)s notifications\n"
+"              "
+msgstr[0] ""
+msgstr[1] ""
+
+#: .\templates\blog\partials\category_navbar.html:195
+msgid "Mark all as read"
+msgstr "علامت‌گذاری همه به‌عنوان خوانده‌شده"
+
+#: .\templates\blog\partials\category_navbar.html:220
+msgid "No notifications"
+msgstr "اعلانی وجود ندارد"
+
+#: .\templates\blog\partials\category_navbar.html:224
+msgid "You're all caught up."
+msgstr "همه اعلان‌ها را بررسی کرده‌اید."
+
+#: .\templates\blog\partials\category_navbar.html:245
+msgid "My Profile"
+msgstr "پروفایل من"
+
+#: .\templates\blog\partials\category_navbar.html:253
+msgid "Profile photo"
+msgstr "عکس پروفایل"
+
+#: .\templates\blog\partials\category_navbar.html:270
+#: .\templates\blog\partials\category_navbar.html:271
+#: .\templates\registration\login.html:1148
+msgid "Login"
+msgstr "ورود"
+
+#: .\templates\blog\tv_shows.html:380
+msgid "No content available"
+msgstr "محتوایی موجود نیست"
+
+#: .\templates\blog\tv_shows.html:384
+msgid "There are no published titles available yet."
+msgstr "هنوز عنوان منتشرشده‌ای موجود نیست."
+
+#: .\templates\registration\login.html:893
+msgid "Welcome back"
+msgstr "خوش برگشتید"
+
+#: .\templates\registration\login.html:898
+msgid "Sign in to continue your account"
+msgstr "برای ادامه وارد حساب کاربری خود شوید"
+
+#: .\templates\registration\login.html:981
+#: .\templates\registration\password_reset_form.html:328
+#: .\templates\registration\register.html:520
+msgid "Enter your email address"
+msgstr "آدرس ایمیل خود را وارد کنید"
+
+#: .\templates\registration\login.html:1056
+msgid "Enter your password"
+msgstr "رمز عبور خود را وارد کنید"
+
+#: .\templates\registration\login.html:1067
+#: .\templates\registration\password_reset_confirm.html:424
+#: .\templates\registration\password_reset_confirm.html:497
+#: .\templates\registration\register.html:607
+#: .\templates\registration\register.html:671
+msgid "Show password"
+msgstr "نمایش رمز عبور"
+
+#: .\templates\registration\login.html:1113
+msgid "Forgot password?"
+msgstr "رمز عبور را فراموش کرده‌اید؟"
+
+# msgid "Login"
+# msgstr "ورود"
+#: .\templates\registration\login.html:1160
+msgid "OR"
+msgstr "یا"
+
+#: .\templates\registration\login.html:1179
+#: .\templates\registration\login.html:1180
+#, fuzzy
+#| msgid "Continue Watching"
+msgid "Continue with Windows"
+msgstr "ادامه تماشا"
+
+#: .\templates\registration\login.html:1219
+#: .\templates\registration\login.html:1220
+#, fuzzy
+#| msgid "Continue Watching"
+msgid "Continue with Apple"
+msgstr "ادامه تماشا"
+
+#: .\templates\registration\login.html:1244
+#: .\templates\registration\login.html:1245
+#, fuzzy
+#| msgid "Continue Watching"
+msgid "Continue with Google"
+msgstr "ادامه تماشا"
+
+#: .\templates\registration\login.html:1291
+msgid "Don't have an account?"
+msgstr "حساب کاربری ندارید؟"
+
+#: .\templates\registration\login.html:1294
+msgid "Sign up"
+msgstr "ثبت‌نام"
+
+#: .\templates\registration\my-comments.html:10
+#: .\templates\registration\my-comments.html:31
+msgid "My Comments"
+msgstr "نظرات من"
+
+#: .\templates\registration\my-comments.html:30
+#: .\templates\registration\my-ratings.html:28
+msgid "YOUR ACTIVITY"
+msgstr "فعالیت‌های شما"
+
+#: .\templates\registration\my-comments.html:32
+msgid "Keep track of your thoughts, reviews, and conversations."
+msgstr "افکار، نقدها و گفتگوهای خود را پیگیری کنید."
+
+#: .\templates\registration\my-comments.html:37
+#: .\templates\registration\my-ratings.html:189
+#, fuzzy
+#| msgid "Explore"
+msgid "Explore Movies"
+msgstr "کاوش"
+
+#: .\templates\registration\my-comments.html:49
+msgid "Total Comments"
+msgstr "مجموع نظرات"
+
+#: .\templates\registration\my-comments.html:52
+#, fuzzy
+#| msgid "Your current rating is"
+msgid "Your contributions"
+msgstr "امتیاز فعلی شما"
+
+#: .\templates\registration\my-comments.html:61
+#: .\templates\registration\my-comments.html:129
+msgid "Approved"
+msgstr "تأییدشده"
+
+#: .\templates\registration\my-comments.html:63
+#, fuzzy
+#| msgid "Submit Comment"
+msgid "Published comments"
+msgstr "ارسال نظر"
+
+#: .\templates\registration\my-comments.html:72
+#: .\templates\registration\my-comments.html:130
+msgid "Pending"
+msgstr "در انتظار بررسی"
+
+#: .\templates\registration\my-comments.html:74
+msgid "Awaiting review"
+msgstr "در انتظار بررسی"
+
+#: .\templates\registration\my-comments.html:83
+msgid "Discussions"
+msgstr "گفت‌وگوها"
+
+#: .\templates\registration\my-comments.html:85
+msgid "Titles you've discussed"
+msgstr "عناوین مورد بحث شما"
+
+#: .\templates\registration\my-comments.html:97
+#, fuzzy
+#| msgid "YOUR COLLECTION"
+msgid "YOUR CONVERSATIONS"
+msgstr "مجموعه شما"
+
+#: .\templates\registration\my-comments.html:100
+msgid "Comment History"
+msgstr "تاریخچه نظرات"
+
+#: .\templates\registration\my-comments.html:103
+msgid "Every comment you've shared, all in one place."
+msgstr "تمام نظراتی که به اشتراک گذاشته‌اید، همگی در یک‌جا."
+
+#: .\templates\registration\my-comments.html:108
+#, python-format
+msgid "%(count)s total"
+msgstr "مجموعاً %(count)s مورد"
+
+#: .\templates\registration\my-comments.html:120
+#, fuzzy
+#| msgid "Please write your comment."
+msgid "Search by movie or comment..."
+msgstr "لطفاً نظر خود را بنویسید."
+
+#: .\templates\registration\my-comments.html:126
+msgid "Filter by status"
+msgstr "فیلتر بر اساس وضعیت"
+
+#: .\templates\registration\my-comments.html:128
+msgid "All statuses"
+msgstr "همه وضعیت‌ها"
+
+#: .\templates\registration\my-comments.html:131
+msgid "Rejected"
+msgstr "ردشده"
+
+#: .\templates\registration\my-comments.html:151
+msgid "View title"
+msgstr "عنوان نما"
+
+#: .\templates\registration\my-comments.html:192
+#, fuzzy
+#| msgid "Contains Spoiler"
+msgid "Contains spoiler"
+msgstr "حاوی اسپویلر"
+
+#: .\templates\registration\my-comments.html:199
+#, fuzzy
+#| msgid "Write Your Comment"
+msgid "Your comment"
+msgstr "نظر خود را بنویسید"
+
+#: .\templates\registration\my-comments.html:204
+#, fuzzy
+#| msgid "Discussions"
+msgid "View discussion"
+msgstr "گفت‌وگوها"
+
+#: .\templates\registration\my-comments.html:220
+msgid "Your story starts here"
+msgstr "داستان شما از اینجا آغاز می‌شود"
+
+#: .\templates\registration\my-comments.html:223
+msgid ""
+"You haven't joined a conversation yet. Explore a movie or series and share "
+"your thoughts."
+msgstr "" 
+"هنوز به گفتگویی نپیوسته‌اید. فیلم یا سریالی را بررسی کنید و به اشتراک بگذارید."
+"نظرات شما."
+
+#: .\templates\registration\my-comments.html:228
+msgid "Discover Movies"
+msgstr "کشف فیلم‌ها"
+
+#: .\templates\registration\my-comments.html:235
+msgid "No comments found"
+msgstr "هیچ نظری پیدا نشد"
+
+#: .\templates\registration\my-comments.html:236
+msgid "Try changing your search or selected status."
+msgstr "سعی کنید جستجو یا وضعیت انتخاب‌شده‌ی خود را تغییر دهید."
+
+#: .\templates\registration\my-comments.html:243
+#, fuzzy
+#| msgid "© 2026 Persian Oxygen. All rights reserved."
+msgid "© 2026 Persian Oxygen. All Rights Reserved."
+msgstr "© ۲۰۲۶ پرشین اکسیژن. تمامی حقوق محفوظ است."
+
+#: .\templates\registration\my-comments.html:245
+msgid "Back to Home"
+msgstr "بازگشت به صفحه اصلی"
+
+#: .\templates\registration\my-ratings.html:9
+#: .\templates\registration\my-ratings.html:29
+msgid "My Ratings"
+msgstr "امتیازهای من"
+
+#: .\templates\registration\my-ratings.html:34
+msgid "Back to Dashboard"
+msgstr "بازگشت به داشبورد"
+
+#: .\templates\registration\my-ratings.html:39
+msgid "YOUR PERSONAL SCORES"
+msgstr "امتیازهای شخصی شما"
+
+#: .\templates\registration\my-ratings.html:40
+msgid "Your taste. Your ratings."
+msgstr "سلیقه شما، امتیازهای شما"
+
+#: .\templates\registration\my-ratings.html:42
+msgid ""
+"Every movie and series you've rated, collected in one place. These are your "
+"personal scores, not the community ratings."
+msgstr ""
+"تمام فیلم‌ها و سریال‌هایی که به آن‌ها امتیاز داده‌اید، یک‌جا گردآوری شده‌اند. این‌ها امتیازهای شخصی شما هستند، نه امتیازهای ثبت‌شده توسط سایر کاربران."
+
+#: .\templates\registration\my-ratings.html:52
+msgid "Titles rated"
+msgstr "عناوین امتیازدهی‌شده"
+
+#: .\templates\registration\my-ratings.html:70
+msgid "Your average score"
+msgstr "میانگین امتیاز شما"
+
+#: .\templates\registration\my-ratings.html:80
+msgid "YOUR COLLECTION"
+msgstr "مجموعه شما"
+
+#: .\templates\registration\my-ratings.html:81
+msgid "Rated Titles"
+msgstr "عناوین امتیازدهی‌شده"
+
+#: .\templates\registration\my-ratings.html:85
+#, python-format
+msgid ""
+"\n"
+"                        %(count)s title\n"
+"                    "
+msgid_plural ""
+"\n"
+"                        %(count)s titles\n"
+"                    "
+msgstr[0] ""
+msgstr[1] ""
+
+#: .\templates\registration\my-ratings.html:149
+#, python-format
+msgid "Your rating: %(rating)s out of 10"
+msgstr "امتیاز شما: %(rating)s از ۱۰"
+
+#: .\templates\registration\my-ratings.html:161
+#, fuzzy
+#| msgid "Update Rating"
+msgid "Updated"
+msgstr "به‌روزرسانی امتیاز"
+
+#: .\templates\registration\my-ratings.html:166
+#, fuzzy
+#| msgid "Your average score"
+msgid "Your personal score"
+msgstr "میانگین امتیاز شما"
+
+#: .\templates\registration\my-ratings.html:182
+msgid "You haven't rated any titles yet"
+msgstr "هنوز به هیچ عنوانی امتیاز نداده‌اید"
+
+#: .\templates\registration\my-ratings.html:185
+msgid ""
+"Explore movies and series, give them your scores, and they'll appear in your "
+"personal collection."
+msgstr ""
+"«فیلم‌ها و سریال‌ها را کاوش کنید، امتیازهایتان را به آنها بدهید، و آنها در ... شما ظاهر می‌شوند.»"
+"«مجموعه شخصی.»"
+
+#: .\templates\registration\my-ratings.html:198
+#, fuzzy
+#| msgid "My Ratings"
+msgid "Rating pages"
+msgstr "امتیازهای من"
+
+#: .\templates\registration\my-ratings.html:203
+msgid "Previous page"
+msgstr "صفحهٔ قبل"
+
+#: .\templates\registration\my-ratings.html:227
+#, fuzzy
+#| msgid "Next Episode"
+msgid "Next page"
+msgstr "قسمت بعدی"
+
+#: .\templates\registration\my-ratings.html:240
+#, fuzzy
+#| msgid "Back to Home"
+msgid "Back to website"
+msgstr "بازگشت به صفحه اصلی"
+
+#: .\templates\registration\password_change_done.html:6
+#: .\templates\registration\password_change_done.html:22
+msgid "Password successfully changed."
+msgstr "رمز عبور با موفقیت تغییر کرد."
+
+#: .\templates\registration\password_change_form.html:6
+#: .\templates\registration\password_change_form.html:14
+#: .\templates\registration\password_change_form.html:30
+msgid "Change Password"
+msgstr "تغییر رمز عبور"
+
+#: .\templates\registration\password_reset_complete.html:6
+msgid "Password Reset Complete"
+msgstr "تکمیل بازیابی رمز عبور"
+
+#: .\templates\registration\password_reset_complete.html:223
+msgid "Password reset complete"
+msgstr "رمز عبور با موفقیت تغییر کرد"
+
+#: .\templates\registration\password_reset_complete.html:227
+msgid ""
+"Your password has been changed successfully. You can now sign in to your "
+"account using your new password."
+msgstr ""
+"رمز عبور شما با موفقیت تغییر کرد. اکنون می‌توانید با رمز عبور جدید وارد حساب "
+"کاربری خود شوید."
+
+#: .\templates\registration\password_reset_complete.html:231
+#: .\templates\registration\password_reset_confirm.html:473
+#: .\templates\registration\password_reset_done.html:236
+#: .\templates\registration\password_reset_form.html:350
+msgid "Back to Sign in"
+msgstr "بازگشت به صفحه ورود"
+
+#: .\templates\registration\password_reset_confirm.html:6
+msgid "Reset Password"
+msgstr "بازیابی رمز عبور"
+
+#: .\templates\registration\password_reset_confirm.html:355
+msgid "Create a new password"
+msgstr "ایجاد رمز عبور جدید"
+
+#: .\templates\registration\password_reset_confirm.html:359
+msgid "Enter your new password below."
+msgstr "رمز عبور جدید خود را در قسمت زیر وارد کنید."
+
+#: .\templates\registration\password_reset_confirm.html:372
+msgid "New password"
+msgstr "رمز عبور جدید"
+
+#: .\templates\registration\password_reset_confirm.html:406
+msgid "Confirm new password"
+msgstr "تأیید رمز عبور جدید"
+
+#: .\templates\registration\password_reset_confirm.html:440
+#, fuzzy
+#| msgid "Reset Password"
+msgid "Reset password"
+msgstr "بازیابی رمز عبور"
+
+#: .\templates\registration\password_reset_confirm.html:461
+msgid "Link expired"
+msgstr "لینک منقضی شده است"
+
+#: .\templates\registration\password_reset_confirm.html:465
+msgid ""
+"This password reset link is no longer valid. Please request a new password "
+"reset link."
+msgstr ""
+"این لینک بازیابی رمز عبور دیگر معتبر نیست. لطفاً لینک بازیابی جدیدی درخواست "
+"کنید."
+
+#: .\templates\registration\password_reset_confirm.html:469
+msgid "Request a new reset link"
+msgstr "درخواست لینک بازیابی جدید"
+
+#: .\templates\registration\password_reset_confirm.html:494
+#: .\templates\registration\register.html:662
+msgid "Hide password"
+msgstr "مخفی کردن رمز عبور"
+
+#: .\templates\registration\password_reset_done.html:6
+msgid "Check Your Email"
+msgstr "ایمیل خود را بررسی کنید"
+
+#: .\templates\registration\password_reset_done.html:224
+#, fuzzy
+#| msgid "Check Your Email"
+msgid "Check your email"
+msgstr "ایمیل خود را بررسی کنید"
+
+#: .\templates\registration\password_reset_done.html:228
+msgid ""
+"If an account exists for the email address you entered, we've sent "
+"instructions to reset your password."
+msgstr ""
+"اگر حساب کاربری با آدرس ایمیل واردشده وجود داشته باشد، دستورالعمل بازیابی "
+"رمز عبور برای آن ارسال شده است."
+
+#: .\templates\registration\password_reset_done.html:232
+msgid ""
+"If you don't receive an email, check your spam folder and make sure you "
+"entered the same email address used when creating your account."
+msgstr ""
+"اگر ایمیلی دریافت نکردید، پوشه هرزنامه (Spam) را بررسی کنید و مطمئن شوید "
+"همان آدرس ایمیلی را وارد کرده‌اید که هنگام ساخت حساب کاربری استفاده کرده‌اید."
+
+#: .\templates\registration\password_reset_email.html:9
+#, fuzzy
+#| msgid "Password Reset Complete"
+msgid "Password Reset"
+msgstr "تکمیل بازیابی رمز عبور"
+
+#: .\templates\registration\password_reset_email.html:114
+msgid "Reset your password"
+msgstr "بازیابی رمز عبور"
+
+#: .\templates\registration\password_reset_email.html:123
+#: .\templates\registration\password_reset_email.txt:4
+msgid ""
+"We received a request to reset the password for your Persian Oxygen account."
+msgstr ""
+"درخواستی برای بازیابی رمز عبور حساب کاربری شما در Persian Oxygen دریافت "
+"کرده‌ایم."
+
+#: .\templates\registration\password_reset_email.html:132
+msgid "Click the button below to create a new password."
+msgstr "برای ایجاد رمز عبور جدید، روی دکمه زیر کلیک کنید."
+
+#: .\templates\registration\password_reset_email.html:162
+msgid "Reset My Password"
+msgstr "بازیابی رمز عبور من"
+
+#: .\templates\registration\password_reset_email.html:178
+#: .\templates\registration\password_reset_email.txt:10
+msgid ""
+"If you did not request a password reset, you can safely ignore this email."
+msgstr ""
+"اگر شما درخواست بازیابی رمز عبور نداده‌اید، می‌توانید این ایمیل را نادیده "
+"بگیرید."
+
+#: .\templates\registration\password_reset_email.html:187
+#: .\templates\registration\password_reset_email.txt:12
+msgid ""
+"This password reset link is unique to your account and can only be used once."
+msgstr ""
+"این لینک بازیابی مخصوص حساب کاربری شماست و فقط یک بار قابل استفاده است."
+
+#: .\templates\registration\password_reset_email.txt:2
+msgid "Hello,"
+msgstr "سلام،"
+
+#: .\templates\registration\password_reset_email.txt:6
+#, fuzzy
+#| msgid "Reset your password"
+msgid "Reset your password:"
+msgstr "بازیابی رمز عبور"
+
+#: .\templates\registration\password_reset_form.html:6
+#, fuzzy
+#| msgid "Forgot password?"
+msgid "Forgot Password"
+msgstr "رمز عبور را فراموش کرده‌اید؟"
+
+#: .\templates\registration\password_reset_form.html:294
+msgid "Forgot your password?"
+msgstr "رمز عبورت را فراموش کرده‌ای؟"
+
+#: .\templates\registration\password_reset_form.html:298
+msgid "Enter your email address and we'll send you a reset link."
+msgstr ""
+"آدرس ایمیل خود را وارد کنید تا لینک بازیابی رمز عبور برایتان ارسال شود."
+
+#: .\templates\registration\password_reset_form.html:343
+msgid "Send reset link"
+msgstr "ارسال لینک بازیابی"
+
+#: .\templates\registration\password_reset_subject.txt:1
+msgid "Reset your Persian Oxygen password."
+msgstr "بازیابی رمز عبور حساب Persian Oxygen"
+
+#: .\templates\registration\register.html:7
+msgid "Create Account"
+msgstr "ایجاد حساب کاربری"
+
+#: .\templates\registration\register.html:444
+msgid "Create your account"
+msgstr "حساب کاربری خود را ایجاد کنید"
+
+#: .\templates\registration\register.html:448
+msgid "Join Persian Oxygen and start your journey."
+msgstr "به پرشین اکسیژن بپیوندید و سفر خود را آغاز کنید."
+
+#: .\templates\registration\register.html:465
+msgid "Username"
+msgstr "نام کاربری"
+
+#: .\templates\registration\register.html:482
+msgid "Choose a username"
+msgstr "یک نام کاربری انتخاب کنید"
+
+#: .\templates\registration\register.html:589
+msgid "Confirm password"
+msgstr "تأیید رمز عبور"
+
+#: .\templates\registration\register.html:627
+#, fuzzy
+#| msgid "Create Account"
+msgid "Create account"
+msgstr "ایجاد حساب کاربری"
+
+#: .\templates\registration\register.html:634
+msgid "Already have an account?"
+msgstr "قبلاً حساب کاربری ساخته‌اید؟"
+
+#: .\templates\registration\register.html:636
+#, fuzzy
+#| msgid "Sign In"
+msgid "Sign in"
+msgstr "ورود به حساب"
+
+#: .\templates\registration\movie_detail.html
+#~ msgid "{{ movie.duration }} minutes"
+#~ msgstr "{{ movie.duration }} دقیقه"
+
+
+#~ msgid "{{ movie.next_episode|date:}}"
+#~ msgstr "{{ movie.next_episode|تاریخ:}}"
+
+
