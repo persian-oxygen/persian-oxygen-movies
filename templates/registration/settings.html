@@ -1,15 +1,15 @@
-
-{% load static %}
+{% load static i18n %}
+{% get_current_language as CURRENT_LANGUAGE %}
 <!DOCTYPE html>
-<html lang="fa">
+<html lang="{{ CURRENT_LANGUAGE }}" dir="ltr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Account Settings | Persian Oxygen</title>
+    <title>{% trans "Account Settings" %} | Persian Oxygen</title>
 
     <meta name="theme-color" content="#080b12">
-    <meta name="description" content="Manage your Persian Oxygen account and movie playback preferences.">
+    <meta name="description" content="{% trans 'Manage your Persian Oxygen account and movie playback preferences.' %}">
 
     <link
         rel="stylesheet"
@@ -45,82 +45,82 @@
             </div>
         </div>
 
-        <nav class="settings-nav" aria-label="Account navigation">
+        <nav class="settings-nav" aria-label="{% trans 'Account navigation' %}">
 
-            <span class="nav-label">MAIN MENU</span>
+            <span class="nav-label">{% trans "MAIN MENU" %}</span>
 
             <a href="{% url 'blog:home' %}">
                 <i class="fas fa-home"></i>
-                <span>Home</span>
+                <span>{% trans "Home" %}</span>
             </a>
 
             <a href="{% url 'blog:movies' %}">
                 <i class="fas fa-film"></i>
-                <span>Movies</span>
+                <span>{% trans "Movies" %}</span>
             </a>
 
             <a href="{% url 'blog:tv_shows' %}">
                 <i class="fas fa-tv"></i>
-                <span>Series</span>
+                <span>{% trans "Series" %}</span>
             </a>
 
             <a href="{% url 'blog:home' %}#popular-genres">
                 <i class="fas fa-theater-masks"></i>
-                <span>Genres</span>
+                <span>{% trans "Genres" %}</span>
             </a>
 
             <a href="{% url 'blog:search' %}">
                 <i class="fas fa-search"></i>
-                <span>Search</span>
+                <span>{% trans "Search" %}</span>
             </a>
 
-            <span class="nav-label nav-label-spaced">MY LIBRARY</span>
+            <span class="nav-label nav-label-spaced">{% trans "MY LIBRARY" %}</span>
 
             <a href="{% url 'account:dashboard' %}">
                 <i class="fas fa-th-large"></i>
-                <span>Dashboard</span>
+                <span>{% trans "Dashboard" %}</span>
             </a>
 
             <a href="{% url 'account:favorites' %}">
                 <i class="fas fa-heart"></i>
-                <span>My Favorites</span>
+                <span>{% trans "My Favorites" %}</span>
             </a>
 
             <a href="{% url 'account:watchlist' %}">
                 <i class="fas fa-bookmark"></i>
-                <span>Watchlist</span>
+                <span>{% trans "Watchlist" %}</span>
             </a>
 
             <a href="{% url 'account:history' %}">
                 <i class="fas fa-history"></i>
-                <span>Watched History</span>
+                <span>{% trans "Watched History" %}</span>
             </a>
 
             <a href="{% url 'account:comments' %}">
                 <i class="fas fa-comments"></i>
-                <span>My Comments</span>
+                <span>{% trans "My Comments" %}</span>
             </a>
 
             <a href="{% url 'account:ratings' %}">
                 <i class="fas fa-star"></i>
-                <span>My Ratings</span>
+                <span>{% trans "My Ratings" %}</span>
             </a>
 
-            <span class="nav-label nav-label-spaced">ACCOUNT</span>
+            <span class="nav-label nav-label-spaced">{% trans "ACCOUNT" %}</span>
 
             <a href="{% url 'account:profile' %}">
                 <i class="fas fa-user-edit"></i>
-                <span>My Profile</span>
+                <span>{% trans "My Profile" %}</span>
             </a>
 
             <a href="{% url 'account:membership' %}">
                 <i class="fas fa-crown"></i>
-                <span>Membership</span>
+                <span>{% trans "Membership" %}</span>
             </a>
 
             <a href="{% url 'account:security' %}">
                 <i class="fas fa-shield-alt"></i>
-                <span>Security</span>
+                <span>{% trans "Security" %}</span>
             </a>
 
             <a
@@ -129,7 +129,7 @@
                 aria-current="page"
             >
                 <i class="fas fa-sliders-h"></i>
-                <span>Account Settings</span>
+                <span>{% trans "Account Settings" %}</span>
             </a>
 
         </nav>
@@ -145,14 +145,14 @@
 
                 <button type="submit" class="logout-button">
                     <i class="fas fa-sign-out-alt"></i>
-                    <span>Logout</span>
+                    <span>{% trans "Logout" %}</span>
                 </button>
             </form>
         </div>
 
         <a href="{% url 'blog:home' %}" class="back-to-site">
             <i class="fas fa-arrow-left"></i>
-            <span>Back to Persian Oxygen</span>
+            <span>{% trans "Back to Persian Oxygen" %}</span>
         </a>
 
     </aside>
@@ -165,12 +165,12 @@
         <header class="settings-topbar">
 
             <div class="settings-heading-copy">
-                <span class="eyebrow">PERSONALIZE YOUR EXPERIENCE</span>
+                <span class="eyebrow">{% trans "PERSONALIZE YOUR EXPERIENCE" %}</span>
 
-                <h1>Account Settings</h1>
+                <h1>{% trans "Account Settings" %}</h1>
 
                 <p>
-                    Make your movie experience feel more like yours.
+                    {% trans "Make your movie experience feel more like yours." %}
                 </p>
             </div>
 
@@ -179,7 +179,7 @@
                 class="dashboard-link"
             >
                 <i class="fas fa-th-large"></i>
-                <span>Dashboard</span>
+                <span>{% trans "Dashboard" %}</span>
             </a>
 
         </header>
@@ -225,9 +225,9 @@
                     </div>
 
                     <div>
-                        <h2>Language &amp; Experience</h2>
+                        <h2>{% trans "Language & Experience" %}</h2>
                         <p>
-                            Choose how you prefer to use Persian Oxygen.
+                            {% trans "Choose how you prefer to use Persian Oxygen." %}
                         </p>
                     </div>
 
@@ -237,11 +237,11 @@
 
                     <div class="field-copy">
                         <label for="{{ form.interface_language.id_for_label }}">
-                            Interface Language
+                            {% trans "Interface Language" %}
                         </label>
 
                         <p>
-                            Choose your preferred website language.
+                            {% trans "Choose your preferred website language." %}
                         </p>
                     </div>
 
@@ -264,9 +264,9 @@
                     </div>
 
                     <div>
-                        <h2>Playback Preferences</h2>
+                        <h2>{% trans "Playback Preferences" %}</h2>
                         <p>
-                            Set your preferred movie and series playback options.
+                            {% trans "Set your preferred movie and series playback options." %}
                         </p>
                     </div>
 
@@ -277,11 +277,11 @@
 
                     <div class="field-copy">
                         <label for="{{ form.preferred_quality.id_for_label }}">
-                            Default Video Quality
+                            {% trans "Default Video Quality" %}
                         </label>
 
                         <p>
-                            Choose your preferred playback quality.
+                            {% trans "Choose your preferred playback quality." %}
                         </p>
                     </div>
 
@@ -297,11 +297,11 @@
 
                     <div class="field-copy">
                         <label for="{{ form.subtitle_language.id_for_label }}">
-                            Default Subtitle Language
+                            {% trans "Default Subtitle Language" %}
                         </label>
 
                         <p>
-                            Select your preferred subtitle language.
+                            {% trans "Select your preferred subtitle language." %}
                         </p>
                     </div>
 
@@ -317,11 +317,11 @@
 
                     <div class="field-copy">
                         <label for="{{ form.autoplay_trailers.id_for_label }}">
-                            Autoplay Trailers
+                            {% trans "Autoplay Trailers" %}
                         </label>
 
                         <p>
-                            Allow trailers to start automatically where supported.
+                            {% trans "Allow trailers to start automatically where supported." %}
                         </p>
                     </div>
 
@@ -335,16 +335,17 @@
 
                 </div>
 
-                <!-- Autoplay next episode -->
+                <!-- Autoplay next episode (only if supported by the form) -->
+                {% if form.autoplay_next_episode %}
                 <div class="settings-field">
 
                     <div class="field-copy">
                         <label for="{{ form.autoplay_next_episode.id_for_label }}">
-                            Autoplay Next Episode
+                            {% trans "Autoplay Next Episode" %}
                         </label>
 
                         <p>
-                            Continue to the next episode automatically where supported.
+                            {% trans "Continue to the next episode automatically where supported." %}
                         </p>
                     </div>
 
@@ -357,6 +358,7 @@
                     </label>
 
                 </div>
+                {% endif %}
 
             </section>
 
@@ -366,13 +368,13 @@
                 <p>
                     <i class="fas fa-lock"></i>
                     <span>
-                        Your preferences are saved to your account.
+                        {% trans "Your preferences are saved to your account." %}
                     </span>
                 </p>
 
                 <button type="submit" class="save-settings-btn">
                     <i class="fas fa-save"></i>
-                    <span>Save Settings</span>
+                    <span>{% trans "Save Settings" %}</span>
                 </button>
 
             </div>
@@ -380,7 +382,7 @@
         </form>
 
         <footer class="settings-footer">
-            © 2026 Persian Oxygen. All Rights Reserved.
+            {% trans "© 2026 Persian Oxygen. All Rights Reserved." %}
         </footer>
 
     </main>
