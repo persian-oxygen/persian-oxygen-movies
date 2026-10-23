@@ -1,19 +1,18 @@
 {% extends "registration/account_base.html" %}
-{% load static %}
+{% load static i18n %}
 
-{% block title-meta %}Dashboard | Persian Oxygen{% endblock %}
-{% block page_heading %}Dashboard{% endblock %}
+{% block title-meta %}{% trans "Dashboard" %} | Persian Oxygen{% endblock %}
+{% block page_heading %}{% trans "Dashboard" %}{% endblock %}
 
 {% block account_content %}
 
 <!-- WELCOME -->
 <section class="welcome-section">
     <div class="welcome-content">
-        <span class="welcome-small">WELCOME BACK</span>
-        <h2>Hello, {{ request.user.username }}.</h2>
+        <span class="welcome-small">{% trans "WELCOME BACK" %}</span>
+        <h2>{% blocktrans with username=request.user.username %}Hello, {{ username }}.{% endblocktrans %}</h2>
         <p>
-            Manage your movies, watchlist, favorites and personal activity
-            from your account.
+            {% trans "Manage your movies, watchlist, favorites and personal activity from your account." %}
         </p>
     </div>
 
@@ -28,7 +27,7 @@
     <a href="{% url 'account:favorites' %}" class="stat-card">
         <div class="stat-icon"><i class="fas fa-heart"></i></div>
         <div class="stat-info">
-            <span>FAVORITES</span>
+            <span>{% trans "FAVORITES" %}</span>
             <strong>{{ favorite_count }}</strong>
         </div>
     </a>
@@ -36,7 +35,7 @@
     <a href="{% url 'account:watchlist' %}" class="stat-card">
         <div class="stat-icon"><i class="fas fa-bookmark"></i></div>
         <div class="stat-info">
-            <span>WATCHLIST</span>
+            <span>{% trans "WATCHLIST" %}</span>
             <strong>{{ watchlist_count }}</strong>
         </div>
     </a>
@@ -44,7 +43,7 @@
     <a href="{% url 'account:history' %}" class="stat-card">
         <div class="stat-icon"><i class="fas fa-history"></i></div>
         <div class="stat-info">
-            <span>WATCHED</span>
+            <span>{% trans "WATCHED" %}</span>
             <strong>{{ history_count }}</strong>
         </div>
     </a>
@@ -52,7 +51,7 @@
     <a href="{% url 'account:ratings' %}" class="stat-card">
         <div class="stat-icon"><i class="fas fa-star"></i></div>
         <div class="stat-info">
-            <span>MY RATINGS</span>
+            <span>{% trans "MY RATINGS" %}</span>
             <strong>{{ rating_count }}</strong>
         </div>
     </a>
@@ -63,12 +62,12 @@
 <section class="content-section continue-section">
     <div class="section-heading">
         <div>
-            <span class="section-label">YOUR ACTIVITY</span>
-            <h2>Continue Watching</h2>
+            <span class="section-label">{% trans "YOUR ACTIVITY" %}</span>
+            <h2>{% trans "Continue Watching" %}</h2>
         </div>
 
         <a href="{% url 'account:history' %}">
-            View All <i class="fas fa-arrow-right"></i>
+            {% trans "View All" %} <i class="fas fa-arrow-right"></i>
         </a>
     </div>
 
@@ -79,7 +78,7 @@
                 type="button"
                 class="continue-arrow"
                 data-scroll-direction="right"
-                aria-label="Show more watched movies"
+                aria-label="{% trans 'Show more watched movies' %}"
             >
                 <i class="fas fa-chevron-right"></i>
             </button>
@@ -138,10 +137,10 @@
                     <div class="empty-icon">
                         <i class="fas fa-film"></i>
                     </div>
-                    <h3>Nothing to continue yet</h3>
-                    <p>Movies you play will appear here.</p>
+                    <h3>{% trans "Nothing to continue yet" %}</h3>
+                    <p>{% trans "Movies you play will appear here." %}</p>
                     <a href="{% url 'blog:movies' %}">
-                        Explore Movies <i class="fas fa-arrow-right"></i>
+                        {% trans "Explore Movies" %} <i class="fas fa-arrow-right"></i>
                     </a>
                 </div>
             {% endfor %}
@@ -154,12 +153,12 @@
 <section class="content-section">
     <div class="section-heading">
         <div>
-            <span class="section-label">YOUR COLLECTION</span>
-            <h2>Favorites</h2>
+            <span class="section-label">{% trans "YOUR COLLECTION" %}</span>
+            <h2>{% trans "Favorites" %}</h2>
         </div>
 
         <a href="{% url 'account:favorites' %}">
-            View All <i class="fas fa-arrow-right"></i>
+            {% trans "View All" %} <i class="fas fa-arrow-right"></i>
         </a>
     </div>
 
@@ -196,10 +195,10 @@
         {% empty %}
             <div class="empty-state">
                 <div class="empty-icon"><i class="fas fa-heart"></i></div>
-                <h3>No favorites yet</h3>
-                <p>Add movies to your favorites to see them here.</p>
+                <h3>{% trans "No favorites yet" %}</h3>
+                <p>{% trans "Add movies to your favorites to see them here." %}</p>
                 <a href="{% url 'blog:movies' %}">
-                    Find Movies <i class="fas fa-arrow-right"></i>
+                    {% trans "Find Movies" %} <i class="fas fa-arrow-right"></i>
                 </a>
             </div>
         {% endfor %}
@@ -210,12 +209,12 @@
 <section class="content-section">
     <div class="section-heading">
         <div>
-            <span class="section-label">SAVED FOR LATER</span>
-            <h2>Watchlist</h2>
+            <span class="section-label">{% trans "SAVED FOR LATER" %}</span>
+            <h2>{% trans "Watchlist" %}</h2>
         </div>
 
         <a href="{% url 'account:watchlist' %}">
-            View All <i class="fas fa-arrow-right"></i>
+            {% trans "View All" %} <i class="fas fa-arrow-right"></i>
         </a>
     </div>
 
@@ -252,10 +251,10 @@
         {% empty %}
             <div class="empty-state">
                 <div class="empty-icon"><i class="fas fa-bookmark"></i></div>
-                <h3>Your watchlist is empty</h3>
-                <p>Save movies and series you want to watch later.</p>
+                <h3>{% trans "Your watchlist is empty" %}</h3>
+                <p>{% trans "Save movies and series you want to watch later." %}</p>
                 <a href="{% url 'blog:movies' %}">
-                    Browse Movies <i class="fas fa-arrow-right"></i>
+                    {% trans "Browse Movies" %} <i class="fas fa-arrow-right"></i>
                 </a>
             </div>
         {% endfor %}
@@ -266,12 +265,12 @@
 <section class="content-section">
     <div class="section-heading">
         <div>
-            <span class="section-label">DISCOVER</span>
-            <h2>Recent Movies</h2>
+            <span class="section-label">{% trans "DISCOVER" %}</span>
+            <h2>{% trans "Recent Movies" %}</h2>
         </div>
 
         <a href="{% url 'blog:movies' %}">
-            Browse All <i class="fas fa-arrow-right"></i>
+            {% trans "Browse All" %} <i class="fas fa-arrow-right"></i>
         </a>
     </div>
 
@@ -304,8 +303,8 @@
         {% empty %}
             <div class="empty-state">
                 <div class="empty-icon"><i class="fas fa-film"></i></div>
-                <h3>No movies available</h3>
-                <p>Movies will appear here when they are published.</p>
+                <h3>{% trans "No movies available" %}</h3>
+                <p>{% trans "Movies will appear here when they are published." %}</p>
             </div>
         {% endfor %}
     </div>
@@ -315,12 +314,12 @@
 <section class="content-section">
     <div class="section-heading">
         <div>
-            <span class="section-label">WHAT'S HOT</span>
-            <h2>Trending Now</h2>
+            <span class="section-label">{% trans "WHAT'S HOT" %}</span>
+            <h2>{% trans "Trending Now" %}</h2>
         </div>
 
         <a href="{% url 'blog:home' %}">
-            Explore <i class="fas fa-arrow-right"></i>
+            {% trans "Explore" %} <i class="fas fa-arrow-right"></i>
         </a>
     </div>
 
@@ -358,7 +357,7 @@
         {% empty %}
             <div class="empty-state">
                 <div class="empty-icon"><i class="fas fa-fire"></i></div>
-                <h3>Nothing trending yet</h3>
+                <h3>{% trans "Nothing trending yet" %}</h3>
             </div>
         {% endfor %}
     </div>
