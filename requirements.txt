@@ -10,4 +10,4 @@ Pillow
 python-decouple
 swapper
 six
-
+psycopg[binary]==3.3.10
