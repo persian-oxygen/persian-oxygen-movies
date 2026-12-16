@@ -45,7 +45,6 @@ INSTALLED_APPS = [
 
     'blog.apps.BlogConfig',
     'account.apps.AccountConfig',
-    'extensions',
     'widget_tweaks',
     'crispy_forms',
     'django_gravatar',
@@ -57,7 +56,7 @@ INSTALLED_APPS = [
     #'allauth',
     #'allauth_apps.apps.AllauthAccountConfig',
     #'allauth.socialaccount',
-
+    #'extensions',
     #'allauth.socialaccount.providers.google',
     #'allauth.socialaccount.providers.microsoft',
     #'allauth.socialaccount.providers.apple',
